@@ -2,6 +2,9 @@ import { Layout } from "@/components/site/Layout";
 import { CtaBand, Headline, PageHero, SectionHeader, TrustStrip } from "@/components/site/blocks";
 import { useI18n } from "@/i18n";
 
+// The founder's personal site: who is behind the studio, with their wider work.
+const FOUNDER_SITE = "https://chaitanyakhurana.com";
+
 export default function About() {
   const { t } = useI18n();
   const a = t.about;
@@ -28,6 +31,14 @@ export default function About() {
                 </div>
               </div>
               <p className="mt-4 text-[0.95rem] leading-relaxed t-secondary">{a.founderText}</p>
+              <a
+                href={FOUNDER_SITE}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold t-primary underline decoration-[#D6A77A]/50 underline-offset-4 hover:decoration-[#D6A77A]"
+              >
+                chaitanyakhurana.com <span aria-hidden="true">↗</span>
+              </a>
             </div>
             <div>
               <p className="text-sm font-semibold t-muted">{a.factsTitle}</p>
