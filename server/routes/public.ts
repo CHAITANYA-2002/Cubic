@@ -28,7 +28,7 @@ publicRoutes.post(api.contact.submit.path, async (c) => {
     ...input,
     status: "New",
     notes: "",
-    source: "Website form",
+    source: input.page.startsWith("chaitanyakhurana.com") ? "Portfolio form" : "Website form",
     assignedTo: await chooseAssignee(db),
     createdAt: stamp,
     updatedAt: stamp,

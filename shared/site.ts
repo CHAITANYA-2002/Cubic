@@ -69,7 +69,7 @@ export const DEFAULT_SITE: SiteSettings = {
   whatsapp: "917976989699",
   hours: "Mon–Sat, 10:00–19:00 IST",
   address: "India · remote-first, working with teams worldwide",
-  socials: { linkedin: "", instagram: "", github: "https://github.com/CHAITANYA-2002", x: "" },
+  socials: { linkedin: "https://www.linkedin.com/in/chaitanya-khurana10/", instagram: "", github: "https://github.com/CHAITANYA-2002", x: "" },
   fx: { EUR: 0.92, AED: 3.67 },
   prices: {
     diagnostic: { inr: [35_000, 35_000], usd: [1_200, 1_200], monthly: false },

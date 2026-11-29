@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { csrf } from "hono/csrf";
 import type { Area } from "../shared/team";
 import type { AppEnv } from "./env";
@@ -26,6 +27,15 @@ app.use("/api/*", async (c, next) => {
   await next();
   c.header("X-Content-Type-Options", "nosniff");
 });
+// The owner's portfolio (chaitanyakhurana.com) posts its contact form here, so both sites share
+// one inbox. Only that origin, only this endpoint, no cookies.
+const PORTFOLIO_ORIGINS = [
+  "https://chaitanyakhurana.com",
+  "https://www.chaitanyakhurana.com",
+  "http://localhost:4190",
+  "http://localhost:5173",
+];
+app.use("/api/contact", cors({ origin: PORTFOLIO_ORIGINS, allowMethods: ["POST", "OPTIONS"], allowHeaders: ["Content-Type"], maxAge: 86400 }));
 app.use("/api/*", csrf());
 app.use("/api/contact", limitBody(16 * 1024));
 app.use("/api/newsletter", limitBody(2 * 1024));
