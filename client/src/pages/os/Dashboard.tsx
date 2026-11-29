@@ -4,6 +4,7 @@ import { invoiceLabel } from "@shared/os";
 import { formatDate, formatInr, useDashboard } from "@/lib/os-api";
 import { istDateTime, nameOf, useMe, useTeam } from "@/lib/workspace-api";
 import { Badge, Empty, Panel, Stat } from "./ui";
+import { CompanySummary } from "./company/CompanySummary";
 
 const more = (href: string, label: string) => <Link href={href} className="text-xs t-muted hover:t-primary">{label} →</Link>;
 
@@ -47,6 +48,8 @@ export default function DashboardView() {
         {money && <Stat label="Spent this month" value={formatInr(data.expensesThisMonth)} />}
         {money && <Stat label="Cash profit this month" value={formatInr(data.profitThisMonth)} tone={data.profitThisMonth >= 0 ? "good" : "warn"} hint="Collected − expenses" />}
       </div>
+
+      <CompanySummary />
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="Tasks due" action={more("/admin/tasks", "Tasks")}>

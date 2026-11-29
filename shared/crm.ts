@@ -10,7 +10,7 @@ const rupees = z.coerce.number().int().min(0).max(1_000_000_000);
 const email = z.string().trim().toLowerCase().email("Enter a valid email").max(254);
 const phone = text(30).refine((value) => value === "" || value.replace(/\D/g, "").length >= 7, "Enter a valid phone number");
 
-export const LEAD_SOURCES = ["Website form", "Chatbot", "Call booking", "WhatsApp", "Phone", "Email", "Referral", "LinkedIn", "Event", "Other"] as const;
+export const LEAD_SOURCES = ["Website form", "Portfolio form", "Chatbot", "Call booking", "WhatsApp", "Phone", "Email", "Referral", "LinkedIn", "Event", "Other"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 /** A lead the team adds by hand (a WhatsApp message, a referral, a phone call). */

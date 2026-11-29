@@ -16,6 +16,9 @@ import { taskRoutes } from "./crm/tasks";
 import { timelineRoutes } from "./crm/timeline";
 import { expenseRoutes } from "./finance/expenses";
 import { teamRoutes } from "./team/routes";
+import { campaignRoutes } from "./company/campaigns";
+import { hiringRoutes } from "./company/hiring";
+import { peopleRoutes } from "./company/people";
 
 /**
  * The whole API. Runs on Cloudflare Pages Functions (functions/api/[[route]].ts) and, in local
@@ -89,6 +92,14 @@ const GUARDS: Array<[string, Area]> = [
   ["/api/os/chatbot/*", "knowledge"],
   ["/api/os/expenses", "expenses"],
   ["/api/os/expenses/*", "expenses"],
+  ["/api/os/openings", "hiring"],
+  ["/api/os/openings/*", "hiring"],
+  ["/api/os/candidates", "hiring"],
+  ["/api/os/candidates/*", "hiring"],
+  ["/api/os/people", "people"],
+  ["/api/os/people/*", "people"],
+  ["/api/os/campaigns", "campaigns"],
+  ["/api/os/campaigns/*", "campaigns"],
 ];
 GUARDS.forEach(([path, area]) => app.use(path, requireArea(area)));
 
@@ -102,6 +113,9 @@ app.route("/", bookingAdminRoutes);
 app.route("/", chatAdminRoutes);
 app.route("/", knowledgeRoutes);
 app.route("/", expenseRoutes);
+app.route("/", hiringRoutes);
+app.route("/", peopleRoutes);
+app.route("/", campaignRoutes);
 
 app.notFound((c) => c.json({ message: "Not found" }, 404));
 app.onError(errorResponse);

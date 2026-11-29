@@ -241,3 +241,17 @@ and `NOTIFY_EMAIL` to get new-lead / new-call mails and send booking confirmatio
 nothing is sent and everything else works.
 
 Tests: `npm test` (vitest — slots, chatbot retrieval and fallback, passwords, sessions, roles).
+
+### 10.2 Company — hiring, people, campaigns (migration `0003_company.sql`)
+
+| Tab | Does |
+|---|---|
+| Hiring | Openings (team, type, mode, pay range, headcount, hiring manager) and a candidate board Applied → Screening → Interview → Assignment → Offer → Hired / Rejected, with rating, resume / LinkedIn links, next step and notes. **Hire → People** creates the person with the onboarding checklist. An opening with candidates cannot be deleted (close it instead). |
+| People | Employees, interns, contractors: title, department, pay, manager, linked Cubic OS login, onboarding checklist. **Start exit** sets reason and last day, moves them to On notice / Exited, loads the offboarding checklist and (owner only) switches off their login and signs them out. Headcount and monthly payroll; CSV export. |
+| Campaigns | Campaigns for CubicTech, the portfolio, both or offline: channel, dates, budget vs spent, reach, clicks, owner. A `utm_campaign` code gives copyable tracked links; leads whose `utm` contains `campaign=<code>` are counted, with won-deal revenue, cost per lead and ROI. |
+
+Access: owner and admin see all three; sales sees Campaigns; delivery sees none (pay data stays with owner/admin).
+Dashboard shows a Company row (headcount, payroll, hiring, live campaigns) to roles that can open those areas.
+Code: `shared/company.ts` (+ `company.test.ts`), `server/company/`, `client/src/pages/os/{Hiring,People,Campaigns}.tsx`, `client/src/pages/os/company/`.
+Portfolio enquiries (chaitanyakhurana.com/contact) post to `/api/contact` (CORS for that origin only) and arrive as source **Portfolio form**.
+**Deploy needs** `npm run db:migrate:remote` before `npm run deploy`.

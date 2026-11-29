@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Booking, ChatbotSettings, ChatRecord, Expense, KbEntry, Task, TimelineEntity, TimelineEntry } from "@shared/crm";
 import type { Assignment, Me, Role, Scheduling, TeamUser } from "@shared/team";
+import type { CampaignWithResults, Candidate, Opening, Person } from "@shared/company";
 import { osFetch } from "./os-api";
 
 /** The signed-in person, provided by the admin shell to every view. */
@@ -26,6 +27,10 @@ export const useKb = () => useQuery({ queryKey: ["os", "kb"], queryFn: () => osF
 export const useChatbot = () =>
   useQuery({ queryKey: ["os", "chatbot"], queryFn: () => osFetch<{ settings: ChatbotSettings; usedToday: number; aiConnected: boolean }>("GET", "/api/os/chatbot") });
 export const useExpenses = () => useQuery({ queryKey: ["os", "expenses"], queryFn: () => osFetch<Expense[]>("GET", "/api/os/expenses") });
+export const useOpenings = () => useQuery({ queryKey: ["os", "openings"], queryFn: () => osFetch<Opening[]>("GET", "/api/os/openings") });
+export const useCandidates = () => useQuery({ queryKey: ["os", "candidates"], queryFn: () => osFetch<Candidate[]>("GET", "/api/os/candidates") });
+export const usePeople = () => useQuery({ queryKey: ["os", "people"], queryFn: () => osFetch<Person[]>("GET", "/api/os/people") });
+export const useCampaigns = () => useQuery({ queryKey: ["os", "campaigns"], queryFn: () => osFetch<CampaignWithResults[]>("GET", "/api/os/campaigns") });
 export const useAssignment = () => useQuery({ queryKey: ["os", "assignment"], queryFn: () => osFetch<Assignment>("GET", "/api/os/assignment") });
 
 export const nameOf = (team: TeamMember[] | undefined, id: number | null | undefined, fallback = "Unassigned") =>

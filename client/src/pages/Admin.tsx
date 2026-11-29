@@ -13,12 +13,15 @@ import {
   Inbox,
   LogOut,
   Mail,
+  Megaphone,
   MessagesSquare,
   Receipt,
   Settings as SettingsIcon,
   ShieldCheck,
   UserCircle,
+  UserPlus,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import { ROLE_LABELS, type Area } from "@shared/team";
@@ -39,6 +42,9 @@ import CallsView from "./os/Calls";
 import ChatsView from "./os/Chats";
 import KnowledgeView from "./os/Knowledge";
 import ExpensesView from "./os/Expenses";
+import HiringView from "./os/Hiring";
+import PeopleView from "./os/People";
+import CampaignsView from "./os/Campaigns";
 import TeamView from "./os/Team";
 import AccountView from "./os/Account";
 
@@ -51,10 +57,13 @@ const tabs: Tab[] = [
   { id: "pipeline", label: "Pipeline", icon: Briefcase, view: PipelineView, area: "pipeline", group: "Sales" },
   { id: "calls", label: "Calls", icon: CalendarClock, view: CallsView, area: "calls", group: "Sales" },
   { id: "chats", label: "Chats", icon: MessagesSquare, view: ChatsView, area: "chats", group: "Sales" },
+  { id: "campaigns", label: "Campaigns", icon: Megaphone, view: CampaignsView, area: "campaigns", group: "Sales" },
   { id: "clients", label: "Clients", icon: Users, view: ClientsView, area: "clients", group: "Delivery" },
   { id: "projects", label: "Projects", icon: FolderKanban, view: ProjectsView, area: "projects", group: "Delivery" },
   { id: "invoices", label: "Invoices & quotes", icon: FileText, view: InvoicesView, area: "invoices", group: "Money" },
   { id: "expenses", label: "Expenses", icon: Receipt, view: ExpensesView, area: "expenses", group: "Money" },
+  { id: "hiring", label: "Hiring", icon: UserPlus, view: HiringView, area: "hiring", group: "Company" },
+  { id: "people", label: "People", icon: UsersRound, view: PeopleView, area: "people", group: "Company" },
   { id: "chatbot", label: "Chatbot", icon: Bot, view: KnowledgeView, area: "knowledge", group: "Website" },
   { id: "site", label: "Site", icon: Globe, view: SiteView, area: "site", group: "Website" },
   { id: "subscribers", label: "Subscribers", icon: Mail, view: SubscribersView, area: "subscribers", group: "Website" },

@@ -23,6 +23,9 @@ export const AREAS = [
   "projects",
   "invoices",
   "expenses",
+  "hiring",
+  "people",
+  "campaigns",
   "subscribers",
   "knowledge",
   "site",
@@ -35,7 +38,7 @@ const EVERYTHING = new Set<Area>(AREAS);
 const ACCESS: Record<Role, ReadonlySet<Area>> = {
   owner: EVERYTHING,
   admin: new Set(AREAS.filter((area) => area !== "team")),
-  sales: new Set<Area>(["dashboard", "leads", "pipeline", "calls", "chats", "tasks", "clients"]),
+  sales: new Set<Area>(["dashboard", "leads", "pipeline", "calls", "chats", "tasks", "clients", "campaigns"]),
   delivery: new Set<Area>(["dashboard", "tasks", "clients", "projects", "calls"]),
 };
 
