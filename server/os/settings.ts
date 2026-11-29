@@ -9,7 +9,7 @@ export const defaultSettings: Settings = {
   address: "",
   email: "chaitanyakhurana10@gmail.com",
   phone: "+91 79769 89699",
-  website: "https://cubictech.in",
+  website: "https://cubictech.chaitanyakhurana.com",
   bankName: "",
   accountName: "",
   accountNumber: "",

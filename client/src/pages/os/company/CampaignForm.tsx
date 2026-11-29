@@ -25,9 +25,9 @@ const blank = (): Draft => ({
 });
 
 const SITE_URLS: Record<string, string[]> = {
-  CubicTech: ["https://cubictech.pages.dev/"],
+  CubicTech: ["https://cubictech.chaitanyakhurana.com/"],
   Portfolio: ["https://chaitanyakhurana.com/"],
-  Both: ["https://cubictech.pages.dev/", "https://chaitanyakhurana.com/"],
+  Both: ["https://cubictech.chaitanyakhurana.com/", "https://chaitanyakhurana.com/"],
   Offline: [],
 };
 

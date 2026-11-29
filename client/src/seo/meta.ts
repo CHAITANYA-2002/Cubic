@@ -4,7 +4,7 @@ import { LOCALES, LOCALE_META, localizedPath, type Locale } from "@/i18n/config"
 import { SERVICE_SLUGS, SERVICE_OFFER, type ServiceSlug } from "@/data/services";
 import { projects } from "@/data/work";
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.pages.dev";
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.chaitanyakhurana.com";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
 
 export type JsonLd = Record<string, unknown>;
