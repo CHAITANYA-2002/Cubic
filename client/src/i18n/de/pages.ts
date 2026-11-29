@@ -136,7 +136,7 @@ export const work: Dict["work"] = {
       summary: "Ein KI-Vertriebsmitarbeiter (SDR), der Interessenten recherchiert, persönliche Ansprachen schreibt, nachfasst und Termine bucht, die ein Mensch abschließt.",
       problem: "Gründer wissen, dass Outbound funktioniert, können aber nicht täglich Stunden mit Recherche, Schreiben und Nachfassen verbringen.",
       built: ["Recherche zu Interessenten und Fit-Scoring", "Personalisierte mehrstufige E-Mail-Sequenzen", "Klassifizierung von Antworten: interessiert, Einwand, nicht jetzt, Empfehlung", "11 Zustellbarkeits- und Compliance-Prüfungen vor jedem Versand"],
-      tryThis: "Öffnen Sie den Tab „The outreach“, um einen recherchierten Interessenten und die für ihn geschriebene E-Mail zu sehen.",
+      tryThis: "Klicken Sie auf „Run“, geben Sie die ersten Entwürfe frei und versuchen Sie dann, im „Gate lab“ eine schlechte E-Mail durchzuschmuggeln.",
     },
     "northwind-lifecycle": {
       sector: "Kredite & Finanzen",

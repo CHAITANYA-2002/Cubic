@@ -136,7 +136,7 @@ export const work: Dict["work"] = {
       summary: "Un commercial IA (SDR) qui étudie les prospects, rédige une prospection personnalisée, relance et décroche des rendez-vous qu'un humain se charge de conclure.",
       problem: "Les fondateurs savent que la prospection sortante fonctionne, mais ne peuvent pas passer des heures chaque jour à rechercher, écrire et relancer.",
       built: ["Recherche de prospects et score d'adéquation", "Séquences d'e-mails personnalisées en plusieurs étapes", "Classification des réponses : intéressé, objection, pas maintenant, recommandation", "11 contrôles de délivrabilité et de conformité avant chaque envoi"],
-      tryThis: "Ouvrez l'onglet « The outreach » pour voir un prospect étudié et l'e-mail rédigé pour lui.",
+      tryThis: "Cliquez sur « Run », approuvez les premiers brouillons, puis essayez de faire passer un mauvais e-mail dans le « Gate lab ».",
     },
     "northwind-lifecycle": {
       sector: "Crédit et finance",

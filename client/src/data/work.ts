@@ -122,8 +122,8 @@ export const projects: Project[] = [
     name: "FlowOps — AI sales outreach agent",
     kind: "demo",
     lines: ["ai", "marketing"],
-    stack: ["TypeScript", "LLM prompts", "Rules engine"],
-    image: "/images/work/flowops-sdr.webp",
+    stack: ["JavaScript", "Rules engine", "Simulation"],
+    image: "/images/work/flowops-sdr-v2.webp",
     liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html",
   },
   {

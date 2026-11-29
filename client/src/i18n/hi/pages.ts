@@ -136,7 +136,7 @@ export const work: Dict["work"] = {
       summary: "एक AI sales development rep जो prospects पर research करता है, personal outreach लिखता है, follow-up करता है और meetings बुक करता है, ताकि deal कोई इंसान close करे।",
       problem: "Founders जानते हैं कि outbound काम करता है, पर रोज़ घंटों research, लिखने और follow-up में नहीं लगा सकते।",
       built: ["Prospect research और fit scoring", "Personalised, कई चरणों वाले email sequences", "Replies का वर्गीकरण: interested, objection, अभी नहीं, referral", "हर send से पहले 11 deliverability और compliance जाँचें"],
-      tryThis: "किसी researched prospect और उसके लिए लिखा गया email देखने के लिए “The outreach” टैब खोलें।",
+      tryThis: "“Run” दबाएँ, पहले drafts approve करें, फिर “Gate lab” में कोई ख़राब email निकालने की कोशिश करें।",
     },
     "northwind-lifecycle": {
       sector: "लेंडिंग और फ़ाइनेंस",

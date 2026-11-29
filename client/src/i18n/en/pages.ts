@@ -134,7 +134,7 @@ export const work = {
       summary: "An AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close.",
       problem: "Founders know outbound works but cannot spend hours a day researching, writing and following up.",
       built: ["Prospect research and fit scoring", "Personalised multi-step email sequences", "Reply classification: interested, objection, not now, referral", "11 deliverability and compliance checks before every send"],
-      tryThis: "Open “The outreach” tab to see a researched prospect and the email written for them.",
+      tryThis: "Press Run, approve the first drafts, then try to sneak a bad email past the Gate lab.",
     },
     "northwind-lifecycle": {
       sector: "Lending & finance",
