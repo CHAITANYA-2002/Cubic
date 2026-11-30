@@ -41,6 +41,21 @@ export default function About() {
               </a>
             </div>
             <div>
+              <p className="text-sm font-semibold t-muted">{a.backgroundTitle}</p>
+              <ol className="mt-4 space-y-5 border-s border-[#D6A77A]/30 ps-5">
+                {a.background.map((step) => (
+                  <li key={`${step.org}-${step.period}`} className="relative">
+                    <span aria-hidden="true" className="absolute -start-[1.6rem] top-1.5 h-2 w-2 rounded-full bg-[#D6A77A]" />
+                    <p className="text-xs font-semibold uppercase tracking-wide t-muted">{step.period}</p>
+                    <p className="mt-1 font-semibold tracking-tight t-primary">
+                      {step.role} <span className="font-normal t-secondary">· {step.org}</span>
+                    </p>
+                    <p className="mt-1 text-[0.9rem] leading-relaxed t-secondary">{step.note}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div>
               <p className="text-sm font-semibold t-muted">{a.factsTitle}</p>
               <dl className="fact-list mt-4">
                 {a.facts.map((fact) => (

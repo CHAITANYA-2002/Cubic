@@ -65,6 +65,15 @@ export const about: Dict["about"] = {
   founderName: "Chaitanya Khurana",
   founderRole: "Gründer & leitender Entwickler",
   founderText: "Chaitanya plant, gestaltet und entwickelt jedes CubicTech-Projekt – von Websites bis zu KI-Agenten und kompletten Webanwendungen.",
+  backgroundTitle: "Werdegang des Gründers",
+  background: [
+    { period: "2024 – heute", role: "KI-Entwickler & technischer Produktmanager", org: "Selbstständig", note: "19 Produkte: KI-Agenten, Fintech, Gesundheitswesen, Daten und Web." },
+    { period: "2024", role: "Salesforce-QA-Praktikant", org: "Cyntexa", note: "QA für Salesforce-CRM-Releases; 95 % der Fehler vor dem Launch behoben." },
+    { period: "2023 – 24", role: "Data Scientist", org: "Aru Technologies", note: "Kreditrisiko-Scoring im produktiven Kreditgeschäft; Ausfälle um 20 % gesenkt." },
+    { period: "2023", role: "Cloud-SDE-Praktikant", org: "Celebal Technologies", note: "MERN-Lagerverwaltung mit Microservices; Backend 22 % schneller." },
+    { period: "2022", role: "Azure-Developer-Praktikant", org: "Microsoft", note: "CI/CD mit GitHub Actions; Deployments 15 % schneller." },
+    { period: "2021", role: "Praktikant Softwareentwicklung", org: "STPI", note: "Dateiverarbeitung in C++, 70 % schneller bei großen Datenmengen." },
+  ],
   factsTitle: "Auf einen Blick",
   facts: [
     { label: "Sitz", value: "Indien (IST, UTC+5:30)" },

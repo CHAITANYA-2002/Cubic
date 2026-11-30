@@ -65,6 +65,15 @@ export const about: Dict["about"] = {
   founderName: "Chaitanya Khurana",
   founderRole: "المؤسس وكبير المهندسين",
   founderText: "يتولى Chaitanya تحديد نطاق كل مشروع من مشاريع CubicTech وتصميمه وبناءه، من المواقع الإلكترونية إلى وكلاء الذكاء الاصطناعي وتطبيقات الويب المتكاملة.",
+  backgroundTitle: "مسيرة المؤسس",
+  background: [
+    { period: "2024 – الآن", role: "مطوّر ذكاء اصطناعي ومدير منتجات تقني", org: "عمل مستقل", note: "19 منتجًا في وكلاء الذكاء الاصطناعي والتقنية المالية والرعاية الصحية والبيانات والويب." },
+    { period: "2024", role: "متدرّب ضمان جودة Salesforce", org: "Cyntexa", note: "ضمان جودة إصدارات Salesforce CRM، مع إصلاح 95% من العيوب قبل الإطلاق." },
+    { period: "2023 – 24", role: "عالم بيانات", org: "Aru Technologies", note: "تقييم مخاطر الائتمان في قرارات الإقراض الفعلية، وخفض حالات التعثر بنسبة 20%." },
+    { period: "2023", role: "متدرّب تطوير برمجيات سحابية", org: "Celebal Technologies", note: "نظام إدارة مخزون MERN بخدمات مصغّرة، وواجهة خلفية أسرع بنسبة 22%." },
+    { period: "2022", role: "متدرّب تطوير Azure", org: "Microsoft", note: "CI/CD عبر GitHub Actions، ونشر أسرع بنسبة 15%." },
+    { period: "2021", role: "متدرّب تطوير برمجيات", org: "STPI", note: "معالجة ملفات بلغة C++ أسرع بنسبة 70% على البيانات الكبيرة." },
+  ],
   factsTitle: "لمحة سريعة",
   facts: [
     { label: "المقر", value: "الهند (IST، UTC+5:30)" },

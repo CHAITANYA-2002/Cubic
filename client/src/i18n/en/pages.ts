@@ -63,6 +63,15 @@ export const about = {
   founderName: "Chaitanya Khurana",
   founderRole: "Founder & principal engineer",
   founderText: "Chaitanya scopes, designs and builds every CubicTech project, from websites to AI agents and full web applications.",
+  backgroundTitle: "Founder's background",
+  background: [
+    { period: "2024 – now", role: "AI developer & technical product manager", org: "Self-employed", note: "19 products across AI agents, fintech, healthcare, data and the web." },
+    { period: "2024", role: "Salesforce QA intern", org: "Cyntexa", note: "Owned QA for Salesforce CRM releases; 95% of defects fixed before launch." },
+    { period: "2023 – 24", role: "Data scientist", org: "Aru Technologies", note: "Credit risk scoring in production lending; borrower defaults down 20%." },
+    { period: "2023", role: "Cloud SDE intern", org: "Celebal Technologies", note: "MERN inventory system on microservices; backend 22% faster." },
+    { period: "2022", role: "Azure developer intern", org: "Microsoft", note: "CI/CD on GitHub Actions; deployments 15% faster." },
+    { period: "2021", role: "Software development intern", org: "STPI", note: "C++ file handling, 70% faster on large datasets." },
+  ],
   factsTitle: "At a glance",
   facts: [
     { label: "Based in", value: "India (IST, UTC+5:30)" },
