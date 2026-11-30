@@ -61,8 +61,9 @@ export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 export type OfferPrice = z.infer<typeof offerPriceSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 
-// INR mirrors firm/playbooks/pricing.md Part 2 (Tier B). USD is the Tier C sheet — a draft that the
-// principal approves or edits in /admin/site before it goes in front of foreign buyers.
+// INR mirrors firm/playbooks/pricing.md Part 2: about 10% below the going rate for Indian
+// small and mid-size agencies (researched November 2026). USD is the Tier C sheet — a draft
+// that the principal approves or edits in /admin/site before it goes in front of foreign buyers.
 export const DEFAULT_SITE: SiteSettings = {
   email: "chaitanyakhurana10@gmail.com",
   phone: "+91 79769 89699",
@@ -73,13 +74,13 @@ export const DEFAULT_SITE: SiteSettings = {
   fx: { EUR: 0.92, AED: 3.67 },
   prices: {
     diagnostic: { inr: [35_000, 35_000], usd: [1_200, 1_200], monthly: false },
-    landing: { inr: [60_000, 120_000], usd: [3_000, 6_000], monthly: false },
-    website: { inr: [150_000, 400_000], usd: [7_500, 18_000], monthly: false },
-    webapp: { inr: [400_000, 1_500_000], usd: [18_000, 50_000], monthly: false },
-    ai: { inr: [200_000, 800_000], usd: [10_000, 35_000], monthly: false },
-    uiux: { inr: [150_000, 500_000], usd: [6_000, 20_000], monthly: false },
-    marketing: { inr: [50_000, 150_000], usd: [2_000, 5_000], monthly: true },
-    care: { inr: [40_000, 80_000], usd: [1_500, 3_500], monthly: true },
+    landing: { inr: [36_000, 135_000], usd: [3_000, 6_000], monthly: false },
+    website: { inr: [67_500, 225_000], usd: [7_500, 18_000], monthly: false },
+    webapp: { inr: [315_000, 1_350_000], usd: [18_000, 50_000], monthly: false },
+    ai: { inr: [135_000, 540_000], usd: [10_000, 35_000], monthly: false },
+    uiux: { inr: [90_000, 450_000], usd: [6_000, 20_000], monthly: false },
+    marketing: { inr: [31_500, 90_000], usd: [2_000, 5_000], monthly: true },
+    care: { inr: [13_500, 36_000], usd: [1_500, 3_500], monthly: true },
     fractional: { inr: [150_000, 300_000], usd: [6_000, 12_000], monthly: true },
   },
   testimonials: [],
