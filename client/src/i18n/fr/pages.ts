@@ -138,6 +138,20 @@ export const work: Dict["work"] = {
       built: ["Recherche de prospects et score d'adéquation", "Séquences d'e-mails personnalisées en plusieurs étapes", "Classification des réponses : intéressé, objection, pas maintenant, recommandation", "11 contrôles de délivrabilité et de conformité avant chaque envoi"],
       tryThis: "Cliquez sur « Run », approuvez les premiers brouillons, puis essayez de faire passer un mauvais e-mail dans le « Gate lab ».",
     },
+    "briefcase": {
+      sector: "Juridique",
+      summary: "Une application de bureau qui analyse contrats, actes de procédure, mises en demeure et jugements sur l'ordinateur de l'avocat, avec une IA locale et des contrôles de droit indien. Rien n'est envoyé en ligne.",
+      problem: "Un avocat ne peut pas coller les documents d'un client dans un chatbot en ligne, et lire chaque clause à la main prend du temps.",
+      built: ["Analyse du document entier par un modèle local, chaque citation vérifiée dans la source", "Contrôles de droit indien sans IA, dont s.27, arbitrage, s.138 et correspondance IPC vers BNS", "Calcul des délais de prescription, rédaction à partir des faits, dossiers de plaidoirie", "Modifications suivies écrites dans le fichier Word d'origine", "Mode équipe, chiffrement au repos et installateur Windows"],
+      tryThis: "Ouvrez la visite du produit et suivez une remarque jusqu'à la clause surlignée.",
+    },
+    "abharsh": {
+      sector: "Diagnostic",
+      summary: "Le site et le logiciel de gestion d'un laboratoire d'analyses à Jaipur. Les résultats arrivent des automates dans le logiciel, les comptes rendus y sont produits et chaque rôle se connecte au même portail.",
+      problem: "Un laboratoire, plusieurs automates d'analyse sanguine pour des échantillons humains et animaux, et beaucoup de personnes qui attendent les résultats.",
+      built: ["Résultats des automates d'analyse transmis au logiciel", "Comptes rendus d'analyses sanguines humaines et vétérinaires", "Connexion dédiée pour hôpitaux, employés, laboratoires, administrateurs et propriétaire", "Portail patient avec accès aux résultats par numéro de reçu", "Site public avec bilans, laboratoires, équipe et carrières"],
+      tryThis: "Ouvrez le « Patient Portal » et découvrez les trois façons d'accéder à un compte rendu.",
+    },
     "northwind-lifecycle": {
       sector: "Crédit et finance",
       summary: "Un agent e-mail pour un organisme de crédit qui rédige le bon message à chaque étape, de la première demande à la reconquête, avec un humain qui valide chaque envoi.",

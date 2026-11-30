@@ -138,6 +138,20 @@ export const work: Dict["work"] = {
       built: ["Recherche zu Interessenten und Fit-Scoring", "Personalisierte mehrstufige E-Mail-Sequenzen", "Klassifizierung von Antworten: interessiert, Einwand, nicht jetzt, Empfehlung", "11 Zustellbarkeits- und Compliance-Prüfungen vor jedem Versand"],
       tryThis: "Klicken Sie auf „Run“, geben Sie die ersten Entwürfe frei und versuchen Sie dann, im „Gate lab“ eine schlechte E-Mail durchzuschmuggeln.",
     },
+    "briefcase": {
+      sector: "Recht",
+      summary: "Eine Desktop-App, die Verträge, Schriftsätze, Abmahnungen und Urteile auf dem eigenen Rechner der Kanzlei prüft, mit lokaler KI und Prüfungen nach indischem Recht. Nichts wird online gesendet.",
+      problem: "Kanzleien können Mandantendokumente nicht in einen Cloud-Chatbot kopieren, und jede Klausel von Hand zu lesen dauert.",
+      built: ["Prüfung des ganzen Dokuments durch ein lokales Modell, jedes Zitat gegen die Quelle geprüft", "Prüfungen nach indischem Recht ohne KI: s.27, Schiedsverfahren, s.138, Zuordnung IPC zu BNS", "Fristenrechner, Entwürfe aus den Fakten, Gerichtsakten als PDF", "Änderungsverfolgung direkt in der Original-Word-Datei", "Teammodus, Verschlüsselung und Windows-Installer"],
+      tryThis: "Öffnen Sie die Produkttour und verfolgen Sie einen Befund bis zur markierten Klausel.",
+    },
+    "abharsh": {
+      sector: "Labordiagnostik",
+      summary: "Website und Laborsoftware für ein Pathologielabor in Jaipur: Ergebnisse kommen von den Analysegeräten in die Software, Befunde entstehen dort, und jede Rolle meldet sich im selben Portal an.",
+      problem: "Ein Labor, mehrere Blutanalysegeräte für menschliche und tierische Proben und viele Menschen, die die Ergebnisse brauchen.",
+      built: ["Ergebnisse der Blutanalysegeräte fließen in die Software", "Befunde für Blutuntersuchungen bei Mensch und Tier", "Eigene Anmeldung für Krankenhäuser, Mitarbeitende, Labore, Admins und Inhaber", "Patientenportal mit Abruf per Belegnummer", "Öffentliche Website mit Paketen, Laboren, Team und Karriere"],
+      tryThis: "Öffnen Sie das „Patient Portal“ und sehen Sie die drei Wege zu einem Befund.",
+    },
     "northwind-lifecycle": {
       sector: "Kredite & Finanzen",
       summary: "Ein E-Mail-Agent für einen Kreditgeber, der in jeder Phase die passende Nachricht schreibt – von der ersten Anfrage bis zur Rückgewinnung –, wobei ein Mensch jeden Versand freigibt.",

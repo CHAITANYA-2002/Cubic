@@ -136,6 +136,20 @@ export const work = {
       built: ["Prospect research and fit scoring", "Personalised multi-step email sequences", "Reply classification: interested, objection, not now, referral", "11 deliverability and compliance checks before every send"],
       tryThis: "Press Run, approve the first drafts, then try to sneak a bad email past the Gate lab.",
     },
+    "briefcase": {
+      sector: "Legal",
+      summary: "A desktop app that reviews contracts, pleadings, notices and judgments on the lawyer's own computer, with local AI and Indian-law checks. Nothing is sent online.",
+      problem: "Lawyers cannot paste client documents into a cloud chatbot, and reading every clause by hand is slow.",
+      built: ["Whole-document review by a local model, every quote checked against the source", "Indian-law checks without AI: s.27, arbitration, s.138, IPC to BNS mapping", "Limitation calculator, drafting from facts, court bundles", "Tracked changes written into the client's original Word file", "Team mode, encryption at rest and a Windows installer"],
+      tryThis: "Open the product tour and follow one finding back to the highlighted clause.",
+    },
+    "abharsh": {
+      sector: "Diagnostics",
+      summary: "The website and lab management software for a Jaipur pathology lab: results come in from the testing machines, reports are made in the software, and every role signs in to one portal.",
+      problem: "One lab, several blood-testing machines for human and animal samples, and many people who need the results.",
+      built: ["Results from the lab's blood-testing machines flow into the software", "Reports for human and veterinary blood tests", "Sign-in for hospitals, employees, labs, admins and the owner", "Patient portal with results by receipt number", "Public website with packages, labs, team and careers"],
+      tryThis: "Open the Patient Portal and see the three ways a patient reaches a report.",
+    },
     "northwind-lifecycle": {
       sector: "Lending & finance",
       summary: "An email agent for a lender that writes the right message at every stage, from first enquiry to win-back, with a human approving each send.",

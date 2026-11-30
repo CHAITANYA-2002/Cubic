@@ -138,6 +138,20 @@ export const work: Dict["work"] = {
       built: ["Prospect research और fit scoring", "Personalised, कई चरणों वाले email sequences", "Replies का वर्गीकरण: interested, objection, अभी नहीं, referral", "हर send से पहले 11 deliverability और compliance जाँचें"],
       tryThis: "“Run” दबाएँ, पहले drafts approve करें, फिर “Gate lab” में कोई ख़राब email निकालने की कोशिश करें।",
     },
+    "briefcase": {
+      sector: "Legal",
+      summary: "एक desktop app जो contracts, pleadings, notices और judgments को वकील के अपने computer पर review करता है, local AI और Indian-law जाँचों के साथ। कुछ भी online नहीं जाता।",
+      problem: "वकील client के documents किसी cloud chatbot में नहीं डाल सकते, और हर clause हाथ से पढ़ना धीमा है।",
+      built: ["Local model से पूरे document का review, हर quote source से मिलाकर", "बिना AI के Indian-law जाँचें: s.27, arbitration, s.138, IPC से BNS mapping", "Limitation calculator, facts से drafting, court bundles", "Client की original Word file में ही tracked changes", "Team mode, encryption at rest और Windows installer"],
+      tryThis: "Product tour खोलें और किसी एक finding को उसके highlighted clause तक follow करें।",
+    },
+    "abharsh": {
+      sector: "Diagnostics",
+      summary: "जयपुर की एक pathology lab की website और lab management software: testing machines से results software में आते हैं, reports वहीं बनती हैं, और हर role एक ही portal में sign in करता है।",
+      problem: "एक lab, इंसानों और जानवरों के samples के लिए कई blood-testing machines, और results चाहने वाले कई लोग।",
+      built: ["Lab की blood-testing machines से results सीधे software में", "इंसानों और जानवरों, दोनों के blood tests की reports", "Hospitals, employees, labs, admins और owner के लिए अलग sign-in", "Receipt number से results वाला patient portal", "Packages, labs, team और careers वाली public website"],
+      tryThis: "“Patient Portal” खोलें और देखें कि patient तीन तरीकों से report तक कैसे पहुँचता है।",
+    },
     "northwind-lifecycle": {
       sector: "लेंडिंग और फ़ाइनेंस",
       summary: "एक lender के लिए email agent, जो पहली पूछताछ से लेकर win-back तक हर चरण पर सही संदेश लिखता है — और हर send को इंसान मंज़ूरी देता है।",

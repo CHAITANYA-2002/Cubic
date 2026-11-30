@@ -37,6 +37,8 @@ export const PROJECT_SLUGS = [
   "aml-sentinel",
   "aria-frontdesk",
   "flowops-sdr",
+  "briefcase",
+  "abharsh",
   "northwind-lifecycle",
   "helix-analytics",
 ] as const;
@@ -59,7 +61,7 @@ export const projects: Project[] = [
     lines: ["apps", "ai"],
     stack: ["React", "Vite", "FastAPI", "Supabase", "Claude vision", "gpt-image-1", "Razorpay"],
     image: "/images/work/humorah.webp",
-    liveUrl: "https://www.humora.io",
+    liveUrl: "https://bedroom-ai.vercel.app",
   },
   {
     slug: "mani-doro",
@@ -69,6 +71,15 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript"],
     image: "/images/work/mani-doro.webp",
     liveUrl: "https://manidoroofficial.com",
+  },
+  {
+    slug: "abharsh",
+    name: "ABHARSH — lab website and software",
+    kind: "client",
+    lines: ["websites", "apps"],
+    stack: ["Django", "Python", "Role-based portals"],
+    image: "/images/work/abharsh.webp",
+    liveUrl: "https://www.abharsh.com",
   },
   {
     slug: "alsisar-haveli",
@@ -125,6 +136,16 @@ export const projects: Project[] = [
     stack: ["JavaScript", "Rules engine", "Simulation"],
     image: "/images/work/flowops-sdr-v2.webp",
     liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html",
+  },
+  {
+    slug: "briefcase",
+    name: "Briefcase — private AI legal review",
+    kind: "demo",
+    lines: ["ai", "apps"],
+    stack: ["Python", "FastAPI", "Ollama", "SQLCipher"],
+    image: "/images/work/briefcase.webp",
+    liveUrl: "https://chaitanyakhurana.com/briefcase/",
+    link: "writeup",
   },
   {
     slug: "northwind-lifecycle",
