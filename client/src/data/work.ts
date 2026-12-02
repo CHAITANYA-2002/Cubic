@@ -126,7 +126,7 @@ export const projects: Project[] = [
     lines: ["ai", "marketing"],
     stack: ["Next.js", "TypeScript", "Agent engine"],
     image: "/images/work/aria-frontdesk.webp",
-    liveUrl: "https://chaitanya-2002.github.io/client-work/aria/demo/",
+    liveUrl: "https://aria-frontdesk.vercel.app/",
   },
   {
     slug: "flowops-sdr",
