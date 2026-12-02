@@ -52,7 +52,7 @@ export const projects: Project[] = [
     lines: ["websites", "apps", "ai", "marketing"],
     stack: ["React", "TypeScript", "Node API", "PostgreSQL", "Vercel"],
     image: "/images/work/superfox-roam.webp",
-    liveUrl: "https://superfox-roam.superfoxroam.workers.dev",
+    liveUrl: "https://superfox-roam-demo.superfoxroam.workers.dev",
   },
   {
     slug: "humorah",
