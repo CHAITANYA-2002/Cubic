@@ -8,6 +8,7 @@ export const common = {
     work: "Work",
     pricing: "Pricing",
     about: "About",
+    insights: "Insights",
     faq: "FAQ",
     contact: "Contact",
     menu: "Menu",

@@ -20,6 +20,8 @@ import Privacy from "@/pages/Privacy";
 import Cookies from "@/pages/Cookies";
 import NotFound from "@/pages/not-found";
 import Book from "@/pages/Book";
+import Insights from "@/pages/Insights";
+import InsightArticle from "@/pages/InsightArticle";
 
 // The workspace (admin OS and client portals) is never prerendered and most visitors never
 // open it, so it loads on demand.
@@ -43,6 +45,8 @@ function PublicRoutes() {
         <Route path="/pricing" component={Pricing} />
         <Route path="/about" component={About} />
         <Route path="/faq" component={Faq} />
+        <Route path="/insights" component={Insights} />
+        <Route path="/insights/:slug" component={InsightArticle} />
         <Route path="/contact" component={Contact} />
         <Route path="/book" component={Book} />
         <Route path="/book/manage/:token">

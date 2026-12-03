@@ -3,9 +3,10 @@ import path from "node:path";
 import { DEFAULT_SITE, OFFER_IDS } from "../shared/site";
 import { en } from "../client/src/i18n/en";
 import { projects } from "../client/src/data/work";
+import { articles, INSIGHT_PATHS } from "../client/src/data/insights";
 
 // Published in English only: one sitemap entry, no hreflang set (locale copies canonicalise to English).
-const ENGLISH_ONLY = new Set(["/terms", "/privacy", "/cookies"]);
+const ENGLISH_ONLY = new Set(["/terms", "/privacy", "/cookies", ...INSIGHT_PATHS]);
 // Pages that show the live-work screenshots, for Google Images.
 const WITH_SCREENSHOTS = new Set(["/", "/work"]);
 
@@ -26,7 +27,7 @@ function sitemap(siteUrl: string, locales: readonly string[], paths: string[]): 
         ? []
         : [...locales.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${url(siteUrl, pagePath, alt)}"/>`),
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${url(siteUrl, pagePath, "en")}"/>`];
-      const priority = pagePath === "/" ? "1.0" : pagePath.startsWith("/services") || pagePath === "/work" || pagePath === "/pricing" ? "0.8" : ENGLISH_ONLY.has(pagePath) ? "0.3" : "0.5";
+      const priority = pagePath === "/" ? "1.0" : pagePath.startsWith("/services") || pagePath === "/work" || pagePath === "/pricing" ? "0.8" : pagePath.startsWith("/insights") ? "0.6" : ENGLISH_ONLY.has(pagePath) ? "0.3" : "0.5";
       const lines = [
         `    <loc>${url(siteUrl, pagePath, locale)}</loc>`,
         `    <lastmod>${today}</lastmod>`,
@@ -98,6 +99,9 @@ ${services.join("\n")}
 ## Pricing (published ranges; each proposal names one fixed price)
 ${offers.join("\n")}
 EUR and AED prices are derived from the USD card. Details: ${siteUrl}/pricing
+
+## Insights (guides written by the founder)
+${articles.map((article) => `- [${article.title}](${siteUrl}/insights/${article.slug}): ${article.description}`).join("\n")}
 
 ## Live work
 - ${siteUrl}/work — live builds with links; product demos are labelled as demos and run on sample data.

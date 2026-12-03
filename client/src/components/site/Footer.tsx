@@ -54,6 +54,7 @@ export function Footer() {
           <li><Link href="/work" className={linkClass}>{t.common.nav.work}</Link></li>
           <li><Link href="/pricing" className={linkClass}>{t.common.nav.pricing}</Link></li>
           <li><Link href="/about" className={linkClass}>{t.common.nav.about}</Link></li>
+          <li><Link href="/insights" className={linkClass}>{t.common.nav.insights}</Link></li>
           <li><Link href="/faq" className={linkClass}>{t.common.nav.faq}</Link></li>
           <li><Link href="/contact" className={linkClass}>{t.common.nav.contact}</Link></li>
         </Column>

@@ -459,3 +459,38 @@
   scale: 1.12;
   translate: calc(var(--shift, 0) * -10%) 0;
 }
+
+/* ---------- Insights ---------- */
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--card-padding, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  transition: border-color 0.3s ease, transform 0.5s var(--ease-out);
+}
+.insight-card:hover { border-color: var(--t-muted); transform: translateY(-3px); }
+.article-h2 {
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--t-primary);
+}
+.article-p { margin-top: 1rem; font-size: 1.05rem; line-height: 1.75; color: var(--t-secondary); }
+.article-list { margin-top: 1rem; padding-inline-start: 1.35rem; font-size: 1.05rem; line-height: 1.7; color: var(--t-secondary); }
+.article-list > li { margin-top: 0.6rem; padding-inline-start: 0.25rem; }
+.article-list > li::marker { color: var(--t-muted); }
+.article-link {
+  color: var(--t-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--t-muted);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+.article-link:hover { text-decoration-color: var(--t-primary); }
+.article-toc a { min-height: 0; padding-block: 0.45rem; line-height: 1.4; }

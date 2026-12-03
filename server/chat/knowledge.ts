@@ -1,5 +1,6 @@
 import { en } from "../../client/src/i18n/en";
 import { projects } from "../../client/src/data/work";
+import { articleLines, articles } from "../../client/src/data/insights";
 import type { KbEntry } from "../../shared/crm";
 import { OFFER_IDS, type SiteSettings } from "../../shared/site";
 
@@ -93,6 +94,13 @@ function serviceChunks(): Chunk[] {
   );
 }
 
+/** The Insights guides, one set of chunks per article, each titled with its link. */
+function insightChunks(): Chunk[] {
+  return articles.flatMap((article) =>
+    split(`insight-${article.slug}`, `Guide: ${article.title} (/insights/${article.slug})`, [article.description, ...articleLines(article)]),
+  );
+}
+
 /** Static website knowledge. Built once per isolate. */
 let staticChunks: Chunk[] | null = null;
 function websiteChunks(): Chunk[] {
@@ -103,6 +111,7 @@ function websiteChunks(): Chunk[] {
     ...split("pricing-page", "How pricing works", flatten(en.pricing)),
     ...en.faq.categories.flatMap((category) => split(`faq-${category.id}`, `FAQ: ${category.title}`, flatten(category.items))),
     ...workChunks(),
+    ...insightChunks(),
   ];
   return staticChunks;
 }

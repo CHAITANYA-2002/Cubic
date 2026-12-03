@@ -3,6 +3,7 @@ import type { Dict } from "@/i18n";
 import { LOCALES, LOCALE_META, localizedPath, type Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, SERVICE_OFFER, type ServiceSlug } from "@/data/services";
 import { projects } from "@/data/work";
+import { articleLines, articles, findArticle, INSIGHT_PATHS, type Article } from "@/data/insights";
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.chaitanyakhurana.com";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
@@ -16,6 +17,9 @@ export type PageMetaData = {
   noindex?: boolean;
   /** False for pages that exist only in English (legal): canonical points at the English URL and no hreflang set is emitted. */
   localized: boolean;
+  /** Open Graph type; articles also carry their publish date. */
+  ogType?: "website" | "article";
+  published?: string;
   jsonLd: JsonLd[];
 };
 
@@ -27,8 +31,8 @@ const LEGAL: Record<string, { title: string; description: string }> = {
 
 export const absoluteUrl = (path: string, locale: Locale) => `${SITE_URL}${localizedPath(path, locale)}`;
 
-/** Legal pages are published in English only; their locale copies carry a note and defer to the English URL. */
-export const isLocalized = (path: string) => !LEGAL[path];
+/** Legal pages and Insights are published in English only; their locale copies carry a note and defer to the English URL. */
+export const isLocalized = (path: string) => !LEGAL[path] && path !== "/insights" && !path.startsWith("/insights/");
 
 export const canonicalUrl = (meta: Pick<PageMetaData, "path" | "locale" | "localized">) =>
   absoluteUrl(meta.path, meta.localized ? meta.locale : "en");
@@ -89,6 +93,7 @@ const PAGE_TYPE: Record<string, string> = {
   "/contact": "ContactPage",
   "/work": "CollectionPage",
   "/services": "CollectionPage",
+  "/insights": "CollectionPage",
 };
 
 const webPage = (path: string, locale: Locale, title: string, description: string): JsonLd => {
@@ -161,6 +166,44 @@ function serviceLd(slug: ServiceSlug, t: Dict, locale: Locale, site: SiteSetting
   };
 }
 
+const blogPosting = (article: Article): JsonLd => {
+  const url = absoluteUrl(`/insights/${article.slug}`, "en");
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    datePublished: article.published,
+    dateModified: article.updated ?? article.published,
+    inLanguage: "en",
+    articleSection: article.topic,
+    wordCount: articleLines(article).join(" ").split(/\s+/).filter(Boolean).length,
+    image: OG_IMAGE,
+    author: { "@type": "Person", name: "Chaitanya Khurana", jobTitle: "Founder", url: absoluteUrl("/about", "en") },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+};
+
+/** The Insights index: every article, newest first. */
+const blog = (): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${SITE_URL}/insights#blog`,
+  name: "CubicTech Insights",
+  url: absoluteUrl("/insights", "en"),
+  inLanguage: "en",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  blogPost: articles.map((article) => ({
+    "@type": "BlogPosting",
+    headline: article.title,
+    url: absoluteUrl(`/insights/${article.slug}`, "en"),
+    datePublished: article.published,
+  })),
+});
+
 /** Title, description and structured data for a page. Shared by the prerenderer and the client. */
 export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSettings = DEFAULT_SITE): PageMetaData {
   const base = { path, locale, localized: isLocalized(path), jsonLd: [organization(site, t), website(locale)] };
@@ -197,6 +240,18 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
     const all = t.faq.categories.flatMap((category) => category.items);
     return page(t.faq.metaTitle, t.faq.metaDescription, [faqPage(all)], [{ name: t.common.nav.faq, path }]);
   }
+  if (path === "/insights") return page(t.insights.metaTitle, t.insights.metaDescription, [blog()], [{ name: t.common.nav.insights, path }]);
+  const article = path.startsWith("/insights/") ? findArticle(path.slice("/insights/".length)) : undefined;
+  if (article) {
+    return {
+      ...page(`${article.title} | CubicTech`, article.description, [blogPosting(article), ...(article.faqs.length ? [faqPage(article.faqs)] : [])], [
+        { name: t.common.nav.insights, path: "/insights" },
+        { name: article.title, path },
+      ]),
+      ogType: "article" as const,
+      published: article.published,
+    };
+  }
   if (LEGAL[path]) return page(LEGAL[path].title, LEGAL[path].description);
   return { ...page(`${t.common.notFound.title} | CubicTech`, t.common.notFound.text), noindex: true };
 }
@@ -211,6 +266,7 @@ export const PUBLIC_PATHS = [
   "/faq",
   "/contact",
   "/book",
+  ...INSIGHT_PATHS,
   "/terms",
   "/privacy",
   "/cookies",

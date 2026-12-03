@@ -10,6 +10,7 @@ export const common: Dict["common"] = {
     work: "हमारा काम",
     pricing: "कीमतें",
     about: "हमारे बारे में",
+    insights: "लेख",
     faq: "सवाल-जवाब",
     contact: "संपर्क",
     menu: "मेन्यू",

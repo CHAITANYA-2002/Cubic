@@ -5,5 +5,6 @@ import { services } from "./services";
 import { pricing, about, contact, work } from "./pages";
 import { faq } from "./faq";
 import { booking, chat } from "./assist";
+import { insights } from "./insights";
 
-export const en = { common, home, services, pricing, about, contact, work, faq, visuals, booking, chat };
+export const en = { common, home, services, pricing, about, contact, work, faq, visuals, booking, chat, insights };
