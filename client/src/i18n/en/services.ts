@@ -31,7 +31,7 @@ export const services = {
       short: "Fast, credible websites that turn visitors into enquiries.",
       title: "A website that brings in business — not just one that exists.",
       intro: "Most business websites are slow, vague about what the company sells, and impossible for the team to update. We plan the message with you, design for mobile first, and build a fast site with the SEO foundation and enquiry tracking in place from day one.",
-      timeline: "2–6 weeks",
+      timeline: "2–6 weeks · prototype in 48 hours",
       forWho: [
         "Your site is old, slow, or embarrassing to send to a prospect.",
         "Visitors arrive but don't call, book or fill in the form.",
@@ -64,7 +64,7 @@ export const services = {
       short: "Custom software for the way your business actually runs.",
       title: "Replace spreadsheets and copy-paste with software built for your process.",
       intro: "When a business grows, the work spreads across WhatsApp groups, Excel sheets and one person who knows how everything fits together. We turn that process into a secure web application — with logins, roles, a real database and the dashboards your team needs to run the day.",
-      timeline: "6–16 weeks",
+      timeline: "6–16 weeks · prototype in 48 hours",
       forWho: [
         "Someone on your team spends hours a week copying data between systems.",
         "Customers or partners need a portal instead of email threads.",
@@ -97,7 +97,7 @@ export const services = {
       short: "AI that takes repetitive work off your team, safely.",
       title: "AI agents that do the repetitive work — with a human in control.",
       intro: "AI is useful when it removes a specific, repetitive task: answering the same questions, qualifying leads, drafting follow-ups, reading documents. We find those tasks, build agents around them, and add the guardrails, approval steps and logs that make them safe to run in a real business.",
-      timeline: "3–10 weeks",
+      timeline: "3–10 weeks · prototype in 48 hours",
       forWho: [
         "Your team answers the same customer questions dozens of times a day.",
         "Leads go cold because nobody followed up fast enough.",
@@ -163,7 +163,7 @@ export const services = {
       short: "Clear products, designed and tested before code is written.",
       title: "Make your product obvious to use — before you spend on building it.",
       intro: "Confusing products lose users quietly: drop-offs at sign-up, support tickets, features nobody finds. We design the flows, test them as clickable prototypes, and deliver a design system your developers can build from without guesswork.",
-      timeline: "3–8 weeks",
+      timeline: "3–8 weeks · prototype in 48 hours",
       forWho: [
         "Your product works, but users find it confusing.",
         "Sign-up or checkout drop-off is costing you customers.",

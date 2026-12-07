@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n";
 import { useSite } from "@/lib/site";
 
 const ROWS: Array<Exclude<OfferId, "diagnostic">> = ["landing", "website", "webapp", "ai", "uiux", "marketing", "care", "fractional"];
+const PROTOTYPE_ROWS: ReadonlySet<OfferId> = new Set<OfferId>(["website", "webapp", "ai", "uiux"]);
 
 export default function Pricing() {
   const { t } = useI18n();
@@ -37,6 +38,19 @@ export default function Pricing() {
         </div>
       </section>
 
+      <section className="pt-0">
+        <div className="container-w">
+          <div className="reveal grid gap-8 rounded-[var(--card-radius)] border border-[var(--accent)] bg-[var(--surface)] p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
+            <div>
+              <p className="label mb-3 text-[var(--accent)]">⚡ {p.speed.eyebrow}</p>
+              <h2 className="display-2"><Headline text={p.speed.title} /></h2>
+              <p className="mt-4 leading-relaxed t-secondary">{p.speed.text}</p>
+            </div>
+            <CheckList items={p.speed.points} className="self-center" />
+          </div>
+        </div>
+      </section>
+
       <section className="section-pad">
         <div className="container-w">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -61,7 +75,12 @@ export default function Pricing() {
                       <span className="mt-1 block text-sm t-secondary">{p.offers[offer].detail}</span>
                     </th>
                     <td className="md:px-7 md:py-6"><OfferPrice offer={offer} className="text-lg font-semibold t-primary" /></td>
-                    <td className="text-sm t-secondary md:px-7 md:py-6">{p.offers[offer].timeline}</td>
+                    <td className="text-sm t-secondary md:px-7 md:py-6">
+                      <span className={offer === "landing" ? "font-semibold text-[var(--accent)]" : undefined}>{p.offers[offer].timeline}</span>
+                      {PROTOTYPE_ROWS.has(offer) && (
+                        <span className="mt-1.5 block w-fit whitespace-nowrap rounded-full border border-[var(--accent)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">⚡ {p.speed.badge}</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

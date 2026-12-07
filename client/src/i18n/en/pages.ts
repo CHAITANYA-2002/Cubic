@@ -17,8 +17,15 @@ export const pricing = {
     timeline: "Timeline",
     detail: "What it is",
   },
+  speed: {
+    eyebrow: "Built fast",
+    title: "See it working in 48 hours.",
+    text: "A landing page goes live in 48 hours. For a website, app or AI agent, you get a clickable, working prototype in 48 hours — so you judge real software, not a slide deck, before the full build starts.",
+    points: ["Landing page live in 48 hours", "Working prototype of any build in 48 hours", "Daily progress you can open and click", "Full build continues on the timeline below"],
+    badge: "Prototype in 48 hrs",
+  },
   offers: {
-    landing: { timeline: "~2 weeks", detail: "One focused conversion page with copy, analytics and a clear call to action." },
+    landing: { timeline: "48 hours", detail: "One focused conversion page with copy, analytics and a clear call to action." },
     website: { timeline: "3–6 weeks", detail: "Multi-page site with a CMS, SEO foundation and the integrations you actually use." },
     webapp: { timeline: "6–16 weeks", detail: "Logins, database, roles, dashboards and APIs — internal tools or customer-facing products." },
     ai: { timeline: "3–10 weeks", detail: "AI agents, LLM integrations, document pipelines and internal copilots, with human approval built in." },

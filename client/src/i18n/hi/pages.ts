@@ -19,8 +19,15 @@ export const pricing: Dict["pricing"] = {
     timeline: "टाइमलाइन",
     detail: "यह क्या है",
   },
+  speed: {
+    eyebrow: "तेज़ काम",
+    title: "48 घंटे में चलता हुआ देखिए।",
+    text: "Landing page 48 घंटे में live। Website, app या AI agent के लिए 48 घंटे में एक clickable, चलता हुआ prototype — ताकि पूरा build शुरू होने से पहले आप slide deck नहीं, असली software देखकर फ़ैसला करें।",
+    points: ["Landing page 48 घंटे में live", "किसी भी build का working prototype 48 घंटे में", "रोज़ की progress, जिसे आप खोलकर देख सकें", "पूरा build नीचे दी गई टाइमलाइन पर"],
+    badge: "Prototype 48 घंटे में",
+  },
   offers: {
-    landing: { timeline: "~2 हफ़्ते", detail: "एक फ़ोकस्ड conversion पेज — copy, analytics और साफ़ call to action के साथ।" },
+    landing: { timeline: "48 घंटे", detail: "एक फ़ोकस्ड conversion पेज — copy, analytics और साफ़ call to action के साथ।" },
     website: { timeline: "3–6 हफ़्ते", detail: "CMS, SEO की बुनियाद और आपके असल में इस्तेमाल होने वाले integrations के साथ कई पेजों वाली साइट।" },
     webapp: { timeline: "6–16 हफ़्ते", detail: "Logins, database, roles, dashboards और APIs — internal tools या ग्राहकों के लिए products।" },
     ai: { timeline: "3–10 हफ़्ते", detail: "AI agents, LLM integrations, document pipelines और internal copilots, इंसान की मंज़ूरी के साथ।" },

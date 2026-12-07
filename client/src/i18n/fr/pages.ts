@@ -19,8 +19,15 @@ export const pricing: Dict["pricing"] = {
     timeline: "Délai",
     detail: "En quoi cela consiste",
   },
+  speed: {
+    eyebrow: "Livré vite",
+    title: "Du concret en 48 heures.",
+    text: "Une landing page est en ligne en 48 heures. Pour un site, une application ou un agent IA, vous recevez un prototype cliquable et fonctionnel en 48 heures — vous jugez un vrai logiciel, pas des slides, avant le développement complet.",
+    points: ["Landing page en ligne en 48 heures", "Prototype fonctionnel de tout projet en 48 heures", "Avancement quotidien à ouvrir et tester", "Le développement complet suit le délai ci-dessous"],
+    badge: "Prototype en 48 h",
+  },
   offers: {
-    landing: { timeline: "~2 semaines", detail: "Une page de conversion ciblée, avec rédaction, analytics et un appel à l'action clair." },
+    landing: { timeline: "48 heures", detail: "Une page de conversion ciblée, avec rédaction, analytics et un appel à l'action clair." },
     website: { timeline: "3 à 6 semaines", detail: "Site multipage avec CMS, bases SEO et les intégrations que vous utilisez réellement." },
     webapp: { timeline: "6 à 16 semaines", detail: "Authentification, base de données, rôles, tableaux de bord et API — outils internes ou produits destinés à vos clients." },
     ai: { timeline: "3 à 10 semaines", detail: "Agents IA, intégrations de LLM, traitement de documents et copilotes internes, avec validation humaine intégrée." },

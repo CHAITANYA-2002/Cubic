@@ -33,7 +33,7 @@ export const services: Dict["services"] = {
       short: "Des sites rapides et crédibles qui transforment les visiteurs en demandes de contact.",
       title: "Un site qui vous apporte des affaires — pas un site qui se contente d'exister.",
       intro: "La plupart des sites d'entreprise sont lents, flous sur ce que l'entreprise vend, et impossibles à mettre à jour par l'équipe. Nous construisons le message avec vous, concevons d'abord pour le mobile, et livrons un site rapide avec les bases SEO et le suivi des demandes en place dès le premier jour.",
-      timeline: "2 à 6 semaines",
+      timeline: "2 à 6 semaines · prototype en 48 heures",
       forWho: [
         "Votre site est ancien, lent, ou gênant à envoyer à un prospect.",
         "Les visiteurs arrivent mais n'appellent pas, ne réservent pas et ne remplissent pas le formulaire.",
@@ -66,7 +66,7 @@ export const services: Dict["services"] = {
       short: "Un logiciel sur mesure, adapté à la façon dont votre entreprise fonctionne vraiment.",
       title: "Remplacez tableurs et copier-coller par un logiciel conçu pour vos processus.",
       intro: "Quand une entreprise grandit, le travail se disperse entre groupes WhatsApp, fichiers Excel et une seule personne qui sait comment tout s'articule. Nous transformons ce processus en application web sécurisée — avec authentification, rôles, une vraie base de données et les tableaux de bord dont votre équipe a besoin au quotidien.",
-      timeline: "6 à 16 semaines",
+      timeline: "6 à 16 semaines · prototype en 48 heures",
       forWho: [
         "Quelqu'un dans votre équipe passe des heures chaque semaine à recopier des données d'un système à l'autre.",
         "Vos clients ou partenaires ont besoin d'un portail plutôt que de fils d'e-mails.",
@@ -99,7 +99,7 @@ export const services: Dict["services"] = {
       short: "Une IA qui décharge votre équipe des tâches répétitives, en toute sécurité.",
       title: "Des agents IA pour le travail répétitif — sous contrôle humain.",
       intro: "L'IA est utile lorsqu'elle supprime une tâche précise et répétitive : répondre aux mêmes questions, qualifier des leads, rédiger des relances, lire des documents. Nous identifions ces tâches, construisons des agents autour d'elles, et ajoutons les garde-fous, étapes de validation et journaux qui permettent de les utiliser en toute sécurité dans une vraie entreprise.",
-      timeline: "3 à 10 semaines",
+      timeline: "3 à 10 semaines · prototype en 48 heures",
       forWho: [
         "Votre équipe répond aux mêmes questions clients des dizaines de fois par jour.",
         "Des leads refroidissent faute d'avoir été relancés assez vite.",
@@ -165,7 +165,7 @@ export const services: Dict["services"] = {
       short: "Des produits clairs, conçus et testés avant d'écrire le code.",
       title: "Rendez votre produit évident à utiliser — avant d'investir dans son développement.",
       intro: "Les produits confus perdent leurs utilisateurs en silence : abandons à l'inscription, tickets de support, fonctionnalités que personne ne trouve. Nous concevons les parcours, les testons sous forme de prototypes cliquables, et livrons un design system que vos développeurs peuvent suivre sans approximation.",
-      timeline: "3 à 8 semaines",
+      timeline: "3 à 8 semaines · prototype en 48 heures",
       forWho: [
         "Votre produit fonctionne, mais les utilisateurs le trouvent confus.",
         "Les abandons à l'inscription ou au paiement vous coûtent des clients.",

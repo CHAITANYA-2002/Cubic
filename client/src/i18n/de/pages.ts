@@ -19,8 +19,15 @@ export const pricing: Dict["pricing"] = {
     timeline: "Dauer",
     detail: "Beschreibung",
   },
+  speed: {
+    eyebrow: "Schnell gebaut",
+    title: "In 48 Stunden funktionsfähig.",
+    text: "Eine Landingpage ist in 48 Stunden live. Für Website, App oder KI-Agent erhalten Sie in 48 Stunden einen klickbaren, funktionierenden Prototyp – Sie beurteilen echte Software statt Folien, bevor der volle Build beginnt.",
+    points: ["Landingpage in 48 Stunden live", "Funktionierender Prototyp jedes Projekts in 48 Stunden", "Täglicher Fortschritt zum Anklicken", "Der volle Build folgt dem Zeitplan unten"],
+    badge: "Prototyp in 48 Std.",
+  },
   offers: {
-    landing: { timeline: "ca. 2 Wochen", detail: "Eine fokussierte Conversion-Seite mit Texten, Analytics und einem klaren Call-to-Action." },
+    landing: { timeline: "48 Stunden", detail: "Eine fokussierte Conversion-Seite mit Texten, Analytics und einem klaren Call-to-Action." },
     website: { timeline: "3–6 Wochen", detail: "Mehrseitige Website mit CMS, SEO-Grundlage und den Integrationen, die Sie tatsächlich nutzen." },
     webapp: { timeline: "6–16 Wochen", detail: "Logins, Datenbank, Rollen, Dashboards und APIs – interne Tools oder Produkte für Ihre Kunden." },
     ai: { timeline: "3–10 Wochen", detail: "KI-Agenten, LLM-Integrationen, Dokumenten-Pipelines und interne Copilots – mit eingebauter menschlicher Freigabe." },

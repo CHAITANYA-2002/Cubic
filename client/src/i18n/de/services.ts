@@ -33,7 +33,7 @@ export const services: Dict["services"] = {
       short: "Schnelle, glaubwürdige Websites, die Besucher zu Anfragen machen.",
       title: "Eine Website, die Geschäft bringt – nicht nur eine, die existiert.",
       intro: "Die meisten Unternehmenswebsites sind langsam, bleiben vage darin, was das Unternehmen verkauft, und lassen sich vom eigenen Team nicht pflegen. Wir erarbeiten die Botschaft gemeinsam mit Ihnen, gestalten zuerst für Mobilgeräte und bauen eine schnelle Website, bei der SEO-Grundlage und Anfrage-Tracking vom ersten Tag an stehen.",
-      timeline: "2–6 Wochen",
+      timeline: "2–6 Wochen · Prototyp in 48 Stunden",
       forWho: [
         "Ihre Website ist alt, langsam oder Ihnen unangenehm, wenn Sie sie einem Interessenten schicken.",
         "Besucher kommen, rufen aber nicht an, buchen nicht und füllen kein Formular aus.",
@@ -66,7 +66,7 @@ export const services: Dict["services"] = {
       short: "Individuelle Software für die Art, wie Ihr Unternehmen tatsächlich arbeitet.",
       title: "Ersetzen Sie Tabellen und Copy-and-paste durch Software, die für Ihren Prozess gebaut ist.",
       intro: "Wenn ein Unternehmen wächst, verteilt sich die Arbeit auf WhatsApp-Gruppen, Excel-Tabellen und eine einzige Person, die weiß, wie alles zusammenhängt. Wir machen aus diesem Prozess eine sichere Webanwendung – mit Logins, Rollen, einer echten Datenbank und den Dashboards, die Ihr Team für den Tagesbetrieb braucht.",
-      timeline: "6–16 Wochen",
+      timeline: "6–16 Wochen · Prototyp in 48 Stunden",
       forWho: [
         "Jemand in Ihrem Team verbringt jede Woche Stunden damit, Daten zwischen Systemen zu kopieren.",
         "Kunden oder Partner brauchen ein Portal statt endloser E-Mail-Verläufe.",
@@ -99,7 +99,7 @@ export const services: Dict["services"] = {
       short: "KI, die Ihrem Team wiederkehrende Arbeit sicher abnimmt.",
       title: "KI-Agenten erledigen die Routinearbeit – der Mensch behält die Kontrolle.",
       intro: "KI ist dann nützlich, wenn sie eine konkrete, wiederkehrende Aufgabe übernimmt: immer gleiche Fragen beantworten, Leads qualifizieren, Follow-ups entwerfen, Dokumente lesen. Wir finden diese Aufgaben, bauen Agenten dafür und ergänzen die Schutzmechanismen, Freigabeschritte und Protokolle, die einen sicheren Einsatz im echten Geschäftsbetrieb ermöglichen.",
-      timeline: "3–10 Wochen",
+      timeline: "3–10 Wochen · Prototyp in 48 Stunden",
       forWho: [
         "Ihr Team beantwortet dieselben Kundenfragen Dutzende Male am Tag.",
         "Leads kühlen ab, weil niemand schnell genug nachgefasst hat.",
@@ -165,7 +165,7 @@ export const services: Dict["services"] = {
       short: "Klare Produkte – gestaltet und getestet, bevor Code entsteht.",
       title: "Machen Sie Ihr Produkt selbsterklärend – bevor Sie in die Entwicklung investieren.",
       intro: "Unverständliche Produkte verlieren Nutzer leise: Abbrüche bei der Registrierung, Support-Tickets, Funktionen, die niemand findet. Wir gestalten die Abläufe, testen sie als klickbare Prototypen und liefern ein Designsystem, nach dem Ihre Entwickler ohne Rätselraten bauen können.",
-      timeline: "3–8 Wochen",
+      timeline: "3–8 Wochen · Prototyp in 48 Stunden",
       forWho: [
         "Ihr Produkt funktioniert, aber Nutzer finden es verwirrend.",
         "Abbrüche bei Registrierung oder Checkout kosten Sie Kunden.",
