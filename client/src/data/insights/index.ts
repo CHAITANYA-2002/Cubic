@@ -3,11 +3,20 @@ import { websiteCostIndia } from "./website-cost-india";
 import { whatsappExcelToSoftware } from "./whatsapp-excel-to-software";
 import { aiAgentsSmallBusiness } from "./ai-agents-small-business";
 import { hiringDeveloperQuestions } from "./hiring-developer-questions";
+import { aiRareEvents } from "./ai-rare-events";
+import { privateAiOnALaptop } from "./private-ai-on-a-laptop";
 
-export type { Article, Block, Section } from "./types";
+export type { Article, Block, Cover, Section } from "./types";
 
 /** Newest first. */
-export const articles: Article[] = [websiteCostIndia, whatsappExcelToSoftware, aiAgentsSmallBusiness, hiringDeveloperQuestions]
+export const articles: Article[] = [
+  websiteCostIndia,
+  whatsappExcelToSoftware,
+  aiAgentsSmallBusiness,
+  hiringDeveloperQuestions,
+  aiRareEvents,
+  privateAiOnALaptop,
+]
   .slice()
   .sort((a, b) => b.published.localeCompare(a.published));
 
@@ -21,6 +30,7 @@ export const plainText = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g
 const blockText = (block: Block): string[] => {
   if (block.type === "list") return block.items.map(plainText);
   if (block.type === "prices") return [];
+  if (block.type === "figure") return block.caption ? [plainText(block.caption)] : [];
   return [plainText(block.text)];
 };
 

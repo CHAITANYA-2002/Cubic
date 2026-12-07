@@ -8,6 +8,7 @@ export const aiAgentsSmallBusiness: Article = {
   topic: "AI",
   published: "2026-12-03",
   service: "ai-solutions",
+  cover: { src: "/images/photos/code-screens.webp", alt: "Several screens showing code in a dark room." },
   takeaways: [
     "AI agents are good at reading, writing, sorting and drafting, at volume and at any hour.",
     "They are not reliable on their own. Anything that reaches a customer or touches money needs rules, checks and, at first, a human approval.",
@@ -105,6 +106,6 @@ export const aiAgentsSmallBusiness: Article = {
     { q: "Will an AI agent replace my staff?", a: "In a small business it usually takes over the repetitive part of a job (the same answers, the same drafts, the same data entry) so people spend their time on the work that needs judgement." },
     { q: "Is my data safe?", a: "It depends on how the agent is built. Options range from cloud models under business terms to models that run entirely on your own computer. Decide this before the build, not after." },
     { q: "Which AI model do you use?", a: "The one that fits the job. This site's assistant runs on open Llama models on Cloudflare; Interviewly uses Gemini; Briefcase runs a local model so documents never leave the computer." },
-    { q: "How long does an AI project take?", a: "Usually 3–10 weeks, depending on how many systems the agent connects to and how much testing it needs." },
+    { q: "How long does an AI project take?", a: "Usually 3–10 weeks, depending on how many systems the agent connects to and how much testing it needs. A working prototype is ready to try within 48 hours." },
   ],
 };

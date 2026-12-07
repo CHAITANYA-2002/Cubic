@@ -13,6 +13,7 @@ function ArticleCard({ article }: { article: Article }) {
   return (
     <li className="reveal">
       <Link href={`/insights/${article.slug}`} className="insight-card group">
+        <img src={article.cover.src} alt="" className="insight-card-img" loading="lazy" decoding="async" />
         <p className="label mb-4">
           <span>{article.topic}</span>
           <span aria-hidden="true"> · </span>

@@ -8,6 +8,7 @@ export const websiteCostIndia: Article = {
   topic: "Pricing",
   published: "2026-12-03",
   service: "web-development",
+  cover: { src: "/images/photos/laptop-glow.webp", alt: "A laptop lit up on a dark desk." },
   takeaways: [
     "A one-page landing site, a ten-page business website and a web app with logins are three different products with three different prices.",
     "The price is driven by unique designs, custom features, content, integrations and languages, not by the technology.",
@@ -27,7 +28,7 @@ export const websiteCostIndia: Article = {
         {
           type: "list",
           items: [
-            "**Landing page or microsite.** One page, one goal: enquiries, sign-ups or a launch. Fast to build and easy to test.",
+            "**Landing page or microsite.** One page, one goal: enquiries, sign-ups or a launch. Fast to build (ours go live in 48 hours) and easy to test.",
             "**Business website.** Several pages (services, work, about, contact) that explain what you do, earn trust and turn visitors into enquiries.",
             "**Web application.** Logins, data and workflows: bookings, customer portals, dashboards, internal tools. This is software, not a brochure.",
             "**AI agent or automation.** Software that reads, writes and acts: answers enquiries, drafts follow-ups, pulls fields out of documents.",
@@ -115,7 +116,7 @@ export const websiteCostIndia: Article = {
   ],
   faqs: [
     { q: "Is a very cheap website worth it?", a: "It can be, if you need a simple online presence and accept a template. Before you pay, check who owns the domain and hosting, whether you can edit the site yourself, and who fixes it when something breaks." },
-    { q: "How long does a business website take?", a: "Typically 2–6 weeks, depending on the number of pages, how ready the content is and how quickly feedback comes back. Web applications usually take 6–16 weeks." },
+    { q: "How long does a business website take?", a: "Usually 3–6 weeks, depending on the number of pages, how ready the content is and how quickly feedback comes back. You see a working prototype within 48 hours. Web applications usually take 6–16 weeks." },
     { q: "Do I have to pay every month?", a: "Not for the build. The recurring costs are the domain, hosting, email and any maintenance you choose. Our care plan is optional." },
     { q: "Do I own the website?", a: "You should, and you should get it in writing. With CubicTech the code is yours on full payment." },
   ],

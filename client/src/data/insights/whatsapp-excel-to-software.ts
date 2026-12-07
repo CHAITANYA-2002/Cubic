@@ -8,6 +8,7 @@ export const whatsappExcelToSoftware: Article = {
   topic: "Operations",
   published: "2026-12-03",
   service: "web-applications",
+  cover: { src: "/images/photos/dashboard.webp", alt: "A business dashboard with charts on a screen." },
   takeaways: [
     "WhatsApp and Excel are a fine way to start. They become expensive when someone's job is copying data between them.",
     "Custom software pays back fastest on one painful workflow, not on an all-in-one system.",
@@ -81,7 +82,7 @@ export const whatsappExcelToSoftware: Article = {
           items: [
             "Write down one workflow end to end: who does what, in which app, and where the data lives.",
             "Pick the single step that wastes the most hours or causes the most mistakes.",
-            "Build only that, as a small first version your real team can use.",
+            "Build only that, as a small first version your team can use for real work.",
             "Run it for a month. Fix what people complain about.",
             "Then move the next workflow in.",
           ],
@@ -95,6 +96,6 @@ export const whatsappExcelToSoftware: Article = {
     { q: "Will my team actually use new software?", a: "They will if it saves them time from the first week. That is why we start with the most painful step, build it with the people who do the work, and keep the first version small." },
     { q: "Can it work with WhatsApp?", a: "Yes, through the official WhatsApp Business Platform. Message templates need Meta's approval and Meta charges per conversation, so it is worth planning which messages are automatic." },
     { q: "Can my existing Excel data come across?", a: "Usually, yes. Cleaning and importing existing sheets is part of the build plan, and it is a good moment to fix duplicate and inconsistent records." },
-    { q: "How long does a web application take?", a: "Usually 6–16 weeks, depending on how many workflows and roles are in the first version." },
+    { q: "How long does a web application take?", a: "Usually 6–16 weeks, depending on how many workflows and roles are in the first version. You can click through a working prototype within 48 hours of the start." },
   ],
 };

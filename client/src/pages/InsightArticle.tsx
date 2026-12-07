@@ -34,6 +34,7 @@ export default function InsightArticle() {
             <span aria-hidden="true">·</span>
             <span>{readingMinutes(article)} {i.minRead}</span>
           </p>
+          <img src={article.cover.src} alt={article.cover.alt} className="article-cover rise rise-3 mt-10" fetchPriority="high" decoding="async" />
         </header>
 
         <div className="container-w grid gap-12 pb-[var(--section-space)] lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20">
@@ -80,6 +81,7 @@ export default function InsightArticle() {
               {related.map((other) => (
                 <li key={other.slug}>
                   <Link href={`/insights/${other.slug}`} className="insight-card group">
+                    <img src={other.cover.src} alt="" className="insight-card-img" loading="lazy" decoding="async" />
                     <p className="label mb-4">{other.topic} · {readingMinutes(other)} {i.minRead}</p>
                     <h3 lang="en" dir="ltr" className="text-xl font-semibold leading-snug t-primary">{other.title}</h3>
                     <p lang="en" dir="ltr" className="mt-3 leading-relaxed t-secondary">{other.excerpt}</p>

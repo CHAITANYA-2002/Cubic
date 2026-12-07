@@ -64,6 +64,15 @@ function BlockView({ block }: { block: Block }): ReactNode {
           </table>
         </div>
       );
+    case "figure":
+      return (
+        <figure className="article-figure">
+          <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+          {block.caption && <figcaption><Inline text={block.caption} /></figcaption>}
+        </figure>
+      );
+    case "quote":
+      return <blockquote className="article-quote"><Inline text={block.text} /></blockquote>;
     case "note":
       return <p className="my-6 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5 text-sm leading-relaxed t-secondary"><Inline text={block.text} /></p>;
   }

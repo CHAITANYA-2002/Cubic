@@ -8,6 +8,7 @@ export const hiringDeveloperQuestions: Article = {
   topic: "Hiring",
   published: "2026-12-03",
   service: "web-development",
+  cover: { src: "/images/photos/code-laptop.webp", alt: "Code open in an editor on a laptop." },
   takeaways: [
     "Ask to open live work, not screenshots.",
     "Never pay 100% upfront. Tie payments to milestones you can see.",
@@ -25,7 +26,7 @@ export const hiringDeveloperQuestions: Article = {
       heading: "The 10 questions",
       blocks: [
         { type: "h3", text: "1. Can I open something live that you built?" },
-        { type: "p", text: "Not a screenshot, not a Behance mock-up: a working link you can open on your phone and click through. For us, that is [our work page](/work), where every project opens live." },
+        { type: "p", text: "Not a screenshot or a Behance mock-up, but a working link you can open on your phone and click through. For us, that is [our work page](/work), where every project opens live." },
         { type: "h3", text: "2. Who will actually build it?" },
         { type: "p", text: "Many agencies sell the project and pass it to a subcontractor you never meet. Ask who writes the code and whether you can talk to them directly." },
         { type: "h3", text: "3. Is the price fixed, and what exactly does it include?" },
@@ -43,7 +44,7 @@ export const hiringDeveloperQuestions: Article = {
         { type: "h3", text: "9. How will people find it, and how will we measure it?" },
         { type: "p", text: "A website nobody visits is a cost. Ask what search setup and analytics are included, and what “SEO” actually means in the quote." },
         { type: "h3", text: "10. What do you need from me, and by when?" },
-        { type: "p", text: "Most delays come from waiting on content, logins and feedback. A good developer will tell you exactly what they need up front." },
+        { type: "p", text: "Most delays come from waiting on content, logins and feedback. A good developer tells you exactly what they need, up front." },
       ],
     },
     {

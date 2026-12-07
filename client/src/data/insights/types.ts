@@ -10,7 +10,13 @@ export type Block =
   | { type: "list"; items: string[]; ordered?: boolean }
   /** Live price ranges from the site settings, so articles never disagree with /pricing. */
   | { type: "prices"; offers: OfferId[] }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  /** An image from /public with alt text for screen readers and an optional visible caption. */
+  | { type: "figure"; src: string; alt: string; caption?: string }
+  /** A pull quote: one short line worth remembering. */
+  | { type: "quote"; text: string };
+
+export type Cover = { src: string; alt: string };
 
 export type Section = { heading: string; blocks: Block[] };
 
@@ -26,6 +32,8 @@ export type Article = {
   published: string;
   updated?: string;
   service: ServiceSlug;
+  /** Header image, also shown on the index card and used as the share image. */
+  cover: Cover;
   takeaways: string[];
   sections: Section[];
   faqs: Array<{ q: string; a: string }>;

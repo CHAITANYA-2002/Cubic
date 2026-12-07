@@ -181,7 +181,7 @@ const blogPosting = (article: Article): JsonLd => {
     inLanguage: "en",
     articleSection: article.topic,
     wordCount: articleLines(article).join(" ").split(/\s+/).filter(Boolean).length,
-    image: OG_IMAGE,
+    image: `${SITE_URL}${article.cover.src}`,
     author: { "@type": "Person", name: "Chaitanya Khurana", jobTitle: "Founder", url: absoluteUrl("/about", "en") },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };

@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OFFER_IDS } from "../../shared/site";
 import { SERVICE_SLUGS } from "../../client/src/data/services";
@@ -12,7 +14,12 @@ const ROUTES = new Set([
   ...INSIGHT_PATHS,
 ]);
 
-const texts = (block: Block): string[] => (block.type === "list" ? block.items : block.type === "prices" ? [] : [block.text]);
+const texts = (block: Block): string[] => {
+  if (block.type === "list") return block.items;
+  if (block.type === "prices") return [];
+  if (block.type === "figure") return block.caption ? [block.caption] : [];
+  return [block.text];
+};
 const allText = (slug: string) => {
   const article = findArticle(slug)!;
   return [
@@ -58,6 +65,17 @@ describe("insights articles", () => {
   it("never hard-code a rupee or dollar figure (prices come from the live list)", () => {
     for (const article of articles) {
       allText(article.slug).forEach((text) => expect(text, article.slug).not.toMatch(/[₹$]\s?\d/));
+    }
+  });
+
+  it("have a cover and figures served from /public, each with alt text", () => {
+    for (const article of articles) {
+      const figures = article.sections.flatMap((section) => section.blocks).filter((block) => block.type === "figure");
+      [article.cover, ...figures].forEach((image) => {
+        expect(image.src, article.slug).toMatch(/^\/images\/.+\.(webp|svg|png|jpg)$/);
+        expect(existsSync(join("client/public", image.src)), `${article.slug} -> ${image.src}`).toBe(true);
+        expect(image.alt.length, article.slug).toBeGreaterThan(10);
+      });
     }
   });
 
