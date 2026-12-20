@@ -168,6 +168,13 @@ export const work: Dict["work"] = {
       built: ["Lab की blood-testing machines से results सीधे software में", "इंसानों और जानवरों, दोनों के blood tests की reports", "Hospitals, employees, labs, admins और owner के लिए अलग sign-in", "Receipt number से results वाला patient portal", "Packages, labs, team और careers वाली public website"],
       tryThis: "“Patient Portal” खोलें और देखें कि patient तीन तरीकों से report तक कैसे पहुँचता है।",
     },
+    packgrid: {
+      sector: "ऑटोमोटिव लॉजिस्टिक्स",
+      summary: "भारत की ऑटोमोटिव सप्लाई चेन के लिए Packgrid की दोबारा इस्तेमाल होने वाली पॉलीप्रोपाइलीन पैकेजिंग और प्रति ट्रिप लॉजिस्टिक्स सेवा का वेबसाइट डेमो।",
+      problem: "खरीदारों को समझना है कि क्रेट पुर्ज़ों को कैसे सुरक्षित रखते हैं, कौन-सी पैकेजिंग सही है और खाली क्रेट कौन वापस लाता है।",
+      built: ["पैकेजिंग सामग्री की तुलना और दोबारा इस्तेमाल होने वाले विकल्पों की सूची", "चार पड़ावों में क्रेट की वापसी का पूरा चक्र", "लॉजिस्टिक्स नेटवर्क और रूट के बारे में पूछताछ का पेज"],
+      tryThis: "“How it works” खोलें और चारों पड़ावों पर एक क्रेट का सफ़र देखें।",
+    },
     "northwind-lifecycle": {
       sector: "लेंडिंग और फ़ाइनेंस",
       summary: "एक lender के लिए email agent, जो पहली पूछताछ से लेकर win-back तक हर चरण पर सही संदेश लिखता है — और हर send को इंसान मंज़ूरी देता है।",

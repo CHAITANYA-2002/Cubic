@@ -168,6 +168,13 @@ export const work: Dict["work"] = {
       built: ["Résultats des automates d'analyse transmis au logiciel", "Comptes rendus d'analyses sanguines humaines et vétérinaires", "Connexion dédiée pour hôpitaux, employés, laboratoires, administrateurs et propriétaire", "Portail patient avec accès aux résultats par numéro de reçu", "Site public avec bilans, laboratoires, équipe et carrières"],
       tryThis: "Ouvrez le « Patient Portal » et découvrez les trois façons d'accéder à un compte rendu.",
     },
+    packgrid: {
+      sector: "Logistique automobile",
+      summary: "Démo du site de Packgrid sur les emballages réutilisables en polypropylène et le service logistique facturé par trajet pour les filières automobiles en Inde.",
+      problem: "Les acheteurs doivent comprendre comment les bacs protègent les pièces, quel emballage choisir et qui prend en charge le retour.",
+      built: ["Comparatif des matériaux et catalogue des emballages réutilisables", "Parcours d’un bac en quatre étapes", "Présentation du réseau et page de demande pour un trajet"],
+      tryThis: "Ouvrez « How it works » et suivez un bac au fil des quatre étapes.",
+    },
     "northwind-lifecycle": {
       sector: "Crédit et finance",
       summary: "Un agent e-mail pour un organisme de crédit qui rédige le bon message à chaque étape, de la première demande à la reconquête, avec un humain qui valide chaque envoi.",

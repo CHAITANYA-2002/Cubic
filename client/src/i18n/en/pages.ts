@@ -166,6 +166,13 @@ export const work = {
       built: ["Results from the lab's blood-testing machines flow into the software", "Reports for human and veterinary blood tests", "Sign-in for hospitals, employees, labs, admins and the owner", "Patient portal with results by receipt number", "Public website with packages, labs, team and careers"],
       tryThis: "Open the Patient Portal and see the three ways a patient reaches a report.",
     },
+    packgrid: {
+      sector: "Automotive logistics",
+      summary: "A website demo for Packgrid’s reusable polypropylene packaging and per-trip logistics service for automotive supply chains in India.",
+      problem: "Buyers need to understand how the crates protect parts, which packaging fits and who handles the return trip.",
+      built: ["Material comparison and a reusable packaging catalog", "Four-stop walkthrough of the crate return loop", "Network overview and route enquiry page"],
+      tryThis: "Open “How it works” and follow a crate through the four stops.",
+    },
     "northwind-lifecycle": {
       sector: "Lending & finance",
       summary: "An email agent for a lender that writes the right message at every stage, from first enquiry to win-back, with a human approving each send.",

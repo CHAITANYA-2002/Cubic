@@ -39,6 +39,7 @@ export const PROJECT_SLUGS = [
   "flowops-sdr",
   "briefcase",
   "abharsh",
+  "packgrid",
   "northwind-lifecycle",
   "helix-analytics",
 ] as const;
@@ -80,6 +81,15 @@ export const projects: Project[] = [
     stack: ["Django", "Python", "Role-based portals"],
     image: "/images/work/abharsh.webp",
     liveUrl: "https://www.abharsh.com",
+  },
+  {
+    slug: "packgrid",
+    name: "Packgrid",
+    kind: "demo",
+    lines: ["websites"],
+    stack: ["React", "Vercel"],
+    image: "/images/work/packgrid.webp",
+    liveUrl: "https://packgrid-demo.vercel.app/",
   },
   {
     slug: "alsisar-haveli",

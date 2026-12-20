@@ -168,6 +168,13 @@ export const work: Dict["work"] = {
       built: ["Ergebnisse der Blutanalysegeräte fließen in die Software", "Befunde für Blutuntersuchungen bei Mensch und Tier", "Eigene Anmeldung für Krankenhäuser, Mitarbeitende, Labore, Admins und Inhaber", "Patientenportal mit Abruf per Belegnummer", "Öffentliche Website mit Paketen, Laboren, Team und Karriere"],
       tryThis: "Öffnen Sie das „Patient Portal“ und sehen Sie die drei Wege zu einem Befund.",
     },
+    packgrid: {
+      sector: "Automobillogistik",
+      summary: "Website-Demo für Packgrids wiederverwendbare Polypropylen-Verpackungen und die pro Fahrt abgerechnete Logistik für automobile Lieferketten in Indien.",
+      problem: "Einkaufsteams müssen verstehen, wie die Behälter Teile schützen, welche Verpackung passt und wer die Rückführung übernimmt.",
+      built: ["Materialvergleich und Katalog für Mehrwegverpackungen", "Kreislauf eines Behälters in vier Stationen", "Netzwerkübersicht und Anfrage zu einer Route"],
+      tryThis: "Öffnen Sie „How it works“ und verfolgen Sie einen Behälter über alle vier Stationen.",
+    },
     "northwind-lifecycle": {
       sector: "Kredite & Finanzen",
       summary: "Ein E-Mail-Agent für einen Kreditgeber, der in jeder Phase die passende Nachricht schreibt – von der ersten Anfrage bis zur Rückgewinnung –, wobei ein Mensch jeden Versand freigibt.",
