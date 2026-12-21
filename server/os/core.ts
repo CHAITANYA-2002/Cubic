@@ -8,6 +8,7 @@ import { HttpError, readJson } from "../http";
 import { loadSite } from "../site/settings";
 import { scopeWhere } from "../crm/access";
 import { buildDashboard } from "./dashboard";
+import { runRecurring } from "./extras";
 import { defaultSettings, loadSettings, saveSettings } from "./settings";
 
 /** State, dashboard, backup export and firm settings. Mounted behind requireUser. */
@@ -81,6 +82,8 @@ coreRoutes.get("/api/os/dashboard", async (c) => {
   const user = c.get("user");
   const dealScope = scopeWhere(user);
   const leadScope = scopeWhere(user);
+  // Monthly care-plan drafts are issued lazily, on the first dashboard load of the day they fall due.
+  if (can(user.role, "invoices")) await runRecurring(db);
   const [dealRows, projectRows, invoiceRows, recent, settings, fresh] = await Promise.all([
     deals.all(db, dealScope.where, dealScope.params),
     can(user.role, "projects") || seesEverything(user.role) ? projects.all(db, "status IN ('Active', 'Planning', 'Review')") : Promise.resolve([]),
@@ -126,6 +129,16 @@ coreRoutes.get("/api/os/export", async (c) => {
       db.prepare("SELECT key, data FROM app_docs").all<{ key: string; data: string }>(),
     ]);
   const seq = Object.fromEntries(counters.results.map((row) => [row.key, row.value]));
+  // Company and extras tables are exported as stored rows so the backup covers everything.
+  const raw = async (table: string) => (await db.prepare(`SELECT * FROM ${table} ORDER BY id`).all()).results ?? [];
+  const [openingRows, candidateRows, peopleRows, campaignRows, clientDocRows, recurringRows] = await Promise.all([
+    raw("openings"),
+    raw("candidates"),
+    raw("people"),
+    raw("campaigns"),
+    raw("client_documents"),
+    db.prepare("SELECT * FROM recurring_invoices").all().then((r) => r.results ?? []),
+  ]);
   c.header("Content-Disposition", `attachment; filename="cubic-os-backup-${todayIso()}.json"`);
   return c.json({
     leads: leadRows,
@@ -146,6 +159,11 @@ coreRoutes.get("/api/os/export", async (c) => {
     knowledge: kbRows,
     expenses: expenseRows,
     documents: Object.fromEntries(docs.results.map((row) => [row.key, JSON.parse(row.data)])),
+    hiring: { openings: openingRows, candidates: candidateRows },
+    people: peopleRows,
+    campaigns: campaignRows,
+    clientDocuments: clientDocRows,
+    recurringInvoices: recurringRows,
   });
 });
 

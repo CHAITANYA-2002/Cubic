@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'" />
+  <title>Quick add</title>
+  <link rel="stylesheet" href="shell.css" />
+  <link rel="stylesheet" href="quick.css" />
+</head>
+<body class="quick">
+  <main class="panel">
+    <div class="tabs" role="tablist">
+      <button class="btn primary" data-kind="lead" role="tab">New lead</button>
+      <button class="btn ghost" data-kind="task" role="tab">New task</button>
+    </div>
+    <form id="lead" class="form">
+      <label>Name *<input name="name" required minlength="2" autofocus /></label>
+      <label>Phone / WhatsApp<input name="phone" /></label>
+      <label>Email<input name="email" type="email" /></label>
+      <label>Company<input name="company" /></label>
+      <label>Came from
+        <select name="source">
+          <option>WhatsApp</option><option>Phone</option><option>Email</option><option>Referral</option><option>LinkedIn</option><option>Event</option><option>Other</option>
+        </select>
+      </label>
+      <label>What do they need?<textarea name="message" rows="3"></textarea></label>
+      <div class="btns"><button class="btn primary">Save lead</button><span class="msg muted"></span></div>
+    </form>
+    <form id="task" class="form" hidden>
+      <label>Task *<input name="title" required minlength="2" /></label>
+      <label>Due date<input name="dueDate" type="date" /></label>
+      <label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label>
+      <label>Notes<textarea name="notes" rows="3"></textarea></label>
+      <div class="btns"><button class="btn primary">Save task</button><span class="msg muted"></span></div>
+    </form>
+  </main>
+  <script src="quick.js"></script>
+</body>
+</html>

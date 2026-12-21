@@ -47,6 +47,7 @@ import PeopleView from "./os/People";
 import CampaignsView from "./os/Campaigns";
 import TeamView from "./os/Team";
 import AccountView from "./os/Account";
+import CommandBar from "./os/CommandBar";
 
 type Tab = { id: string; label: string; icon: LucideIcon; view: () => JSX.Element; area: Area | null; group: string };
 
@@ -187,7 +188,8 @@ export default function Admin() {
             </button>
           </div>
         </aside>
-        <main className="min-w-0 px-4 py-8 md:px-8 lg:px-10">
+        <main className="min-w-0 px-4 py-6 md:px-8 lg:px-10">
+          <CommandBar />
           <View />
         </main>
       </div>

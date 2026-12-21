@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { invoiceTotals, type Client, type ClientInput } from "@shared/os";
 import { formatInr, osFetch, useOsMutation, useOsState } from "@/lib/os-api";
+import ClientDocuments from "./ClientDocuments";
 import { Actions, dangerButton, Empty, Field, FormError, ghostButton, inputClass, Modal, Panel, primaryButton } from "./ui";
 
 const blankClient = (): ClientInput => ({ name: "", company: "", email: "", phone: "", gstin: "", address: "", notes: "" });
@@ -42,6 +43,7 @@ export default function ClientsView() {
   const { data, isLoading } = useOsState();
   const [editing, setEditing] = useState<Client | null | "new">(null);
   const [copied, setCopied] = useState<number | null>(null);
+  const [docsFor, setDocsFor] = useState<Client | null>(null);
   const rotate = useOsMutation((id: number) => osFetch("POST", `/api/os/clients/${id}/rotate-portal`));
 
   if (isLoading || !data) return <p className="t-muted">Loading…</p>;
@@ -91,6 +93,7 @@ export default function ClientsView() {
                   <div><p className="text-[11px] uppercase tracking-wider t-muted">Paid</p><p className="t-primary">{formatInr(paid)}</p></div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-4">
+                  <button onClick={() => setDocsFor(client)} className={ghostButton}>Documents</button>
                   <button onClick={() => copyPortal(client)} className={ghostButton}>{copied === client.id ? "Link copied" : "Copy portal link"}</button>
                   <a href={portalUrl(client)} target="_blank" rel="noreferrer" className={ghostButton}>Preview portal</a>
                   <button onClick={() => confirm("Revoke the current portal link and issue a new one?") && rotate.mutate(client.id)} className="px-2 text-xs t-muted hover:t-primary">Reset link</button>
@@ -100,6 +103,10 @@ export default function ClientsView() {
           })}
         </div>
       )}
+
+      <Modal open={docsFor !== null} onClose={() => setDocsFor(null)} title={docsFor ? `Documents · ${docsFor.company || docsFor.name}` : ""} wide>
+        {docsFor && <ClientDocuments clientId={docsFor.id} />}
+      </Modal>
 
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "new" ? "New client" : "Edit client"} wide>
         {editing !== null && <ClientForm client={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}

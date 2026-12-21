@@ -1,0 +1,33 @@
+{
+  "name": "cubic-desk",
+  "productName": "Cubic Desk",
+  "version": "1.0.0",
+  "description": "CubicTech's desktop workspace: Cubic OS, both websites, notifications and backups in one app.",
+  "author": "CubicTech",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/index.js && node --check src/main/settings.js && node --check src/main/sites.js && node --check src/main/poller.js && node --check src/main/backup.js && node --check src/main/preload.js && node --check src/renderer/shell.js",
+    "test": "node --test src/main/logic.test.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.cubictech.desk",
+    "productName": "Cubic Desk",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cubic Desk"
+    }
+  }
+}

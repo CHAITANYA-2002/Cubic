@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'" />
+  <title>Cubic Desk</title>
+  <link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+  <nav class="rail" aria-label="Cubic Desk">
+    <img src="icon.png" alt="" class="logo" />
+    <button data-panel="os" class="nav" title="Cubic OS: leads, clients, projects, invoices, team"><span class="ico">◧</span><span>OS</span><b class="badge" id="badge" hidden></b></button>
+    <button data-panel="sites" class="nav" title="Both websites: status, git, deploy"><span class="ico">◉</span><span>Sites</span></button>
+    <button data-panel="content" class="nav" title="Edit website content"><span class="ico">✎</span><span>Content</span></button>
+    <button data-panel="backups" class="nav" title="Daily backups of Cubic OS"><span class="ico">⛁</span><span>Backups</span></button>
+    <span class="grow"></span>
+    <button id="quick" class="nav" title="Quick add a lead or task (Ctrl+Shift+L)"><span class="ico">＋</span><span>Add</span></button>
+    <button data-panel="help" class="nav" title="How to use Cubic Desk"><span class="ico">?</span><span>Help</span></button>
+    <button data-panel="settings" class="nav" title="Settings"><span class="ico">⚙</span><span>Settings</span></button>
+  </nav>
+
+  <main id="stage">
+    <section id="panel-os" class="panel os-hint">
+      <p>Loading Cubic OS…</p>
+      <p class="muted" id="offline" hidden>Cubic OS could not be reached. Check your internet, then <button id="retry" class="link">try again</button>.</p>
+    </section>
+
+    <section id="panel-sites" class="panel" hidden>
+      <header class="head">
+        <div><p class="eyebrow">Websites</p><h1>Your two websites</h1></div>
+        <button id="refresh-sites" class="btn">Check now</button>
+      </header>
+      <div id="sites" class="sites"></div>
+      <div class="card">
+        <div class="row"><h2>Activity log</h2><button id="clear-log" class="link">Clear</button></div>
+        <pre id="log" class="log" aria-live="polite">Deploy, pull and push output appears here.</pre>
+      </div>
+    </section>
+
+    <section id="panel-content" class="panel" hidden>
+      <header class="head"><div><p class="eyebrow">Content</p><h1>Edit website content</h1></div></header>
+      <div class="grid2">
+        <div class="card">
+          <h2>CubicTech studio site</h2>
+          <p class="muted">Contact details, socials, prices, testimonials, chatbot answers and the "accepting projects" switch are edited inside Cubic OS. Changes go live within a minute, no deploy needed.</p>
+          <div class="btns">
+            <button class="btn" data-go="/admin/site">Site settings</button>
+            <button class="btn" data-go="/admin/chatbot">Chatbot answers</button>
+            <button class="btn" data-go="/admin/settings">Invoice &amp; company details</button>
+          </div>
+          <p class="muted small">Page text, projects and articles live in the code. Open the folder in VS Code, edit, then deploy from Sites.</p>
+          <div class="btns"><button class="btn ghost" data-open="cubic:code">Open in VS Code</button><button class="btn ghost" data-open="cubic:folder">Open folder</button></div>
+        </div>
+        <div class="card">
+          <h2>Portfolio (chaitanyakhurana.com)</h2>
+          <p class="muted">The portfolio has no admin of its own. Its content lives in four data files. Open one, edit and save, then press <b>Build &amp; deploy</b>.</p>
+          <ul class="files" id="portfolio-files"></ul>
+          <div class="btns"><button class="btn primary" id="portfolio-deploy">Build &amp; deploy portfolio</button><button class="btn ghost" data-open="portfolio:code">Open in VS Code</button></div>
+          <p class="muted small">Enquiries from the portfolio contact form arrive in Cubic OS → Inbox as "Portfolio form".</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-backups" class="panel" hidden>
+      <header class="head">
+        <div><p class="eyebrow">Backups</p><h1>Cubic OS backups</h1></div>
+        <div class="btns"><button id="backup-now" class="btn primary">Back up now</button><button id="backup-folder" class="btn ghost">Open folder</button></div>
+      </header>
+      <p class="muted">A full copy of Cubic OS (leads, deals, clients, projects, invoices, tasks, calls, chats, hiring, people, campaigns, settings) is saved to this laptop once a day while the app is open and signed in. The newest 30 are kept.</p>
+      <p id="backup-last" class="muted"></p>
+      <div class="card"><table class="table"><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody id="backups"></tbody></table></div>
+      <div class="card" id="backup-detail" hidden><h2 id="backup-detail-title"></h2><div id="backup-counts" class="counts"></div></div>
+    </section>
+
+    <section id="panel-settings" class="panel" hidden>
+      <header class="head"><div><p class="eyebrow">Settings</p><h1>Cubic Desk settings</h1></div></header>
+      <form id="settings-form" class="card form">
+        <label>Cubic OS address<input name="osUrl" required /></label>
+        <label>Check for new leads every (seconds)<input name="pollSeconds" type="number" min="20" max="3600" required /></label>
+        <label class="check"><input name="startAtLogin" type="checkbox" /> Start Cubic Desk when Windows starts (in the tray)</label>
+        <label>Backup folder<span class="pick"><input name="backupDir" required /><button type="button" class="btn ghost" data-pick="backupDir">Choose…</button></span></label>
+        <label>Backups to keep<input name="backupKeep" type="number" min="3" max="365" required /></label>
+        <label>CubicTech repo folder<span class="pick"><input name="repo-cubic" required /><button type="button" class="btn ghost" data-pick="repo-cubic">Choose…</button></span></label>
+        <label>Portfolio repo folder<span class="pick"><input name="repo-portfolio" required /><button type="button" class="btn ghost" data-pick="repo-portfolio">Choose…</button></span></label>
+        <div class="btns"><button class="btn primary">Save settings</button><span id="settings-msg" class="muted"></span></div>
+      </form>
+      <p class="muted small" id="version"></p>
+    </section>
+
+    <section id="panel-help" class="panel" hidden>
+      <header class="head"><div><p class="eyebrow">Help</p><h1>How to use Cubic Desk</h1></div></header>
+      <div class="grid2">
+        <div class="card"><h2>Every morning (10 minutes)</h2><ol>
+          <li><b>OS → Dashboard</b>: new leads, follow-ups due, money owed.</li>
+          <li><b>OS → Inbox</b>: reply to every new lead the same day (WhatsApp or email buttons).</li>
+          <li><b>OS → Tasks</b>: clear what is due today.</li>
+          <li><b>Sites</b>: both websites green? If not, read the log.</li>
+        </ol></div>
+        <div class="card"><h2>Shortcuts</h2><ul>
+          <li><b>Ctrl+Shift+L</b> anywhere in Windows: quick add a lead or task.</li>
+          <li><b>Ctrl+K</b> inside Cubic OS: search everything.</li>
+          <li><b>Alt+←</b> / <b>Alt+→</b>: back and forward in Cubic OS. <b>F5</b>: reload.</li>
+          <li>Closing the window keeps Cubic Desk in the tray, so alerts still arrive. Quit from the tray icon.</li>
+        </ul></div>
+        <div class="card"><h2>A lead to cash</h2><ol>
+          <li>Lead arrives (website, portfolio, chatbot, call booking) → Windows alert.</li>
+          <li>Inbox → <b>Qualify → deal</b>. Move it across Pipeline as it progresses.</li>
+          <li><b>Mark won</b> creates the client and the project.</li>
+          <li>Projects → milestones → one-click milestone invoice → <b>Mark sent</b> → <b>Mark paid</b>.</li>
+          <li>Care plans: open the invoice row → <b>Repeat monthly</b>. A draft appears on the 1st of each month.</li>
+        </ol></div>
+        <div class="card"><h2>Full guide</h2><p class="muted">The detailed guide for every screen is in the repo at <code>docs/CUBIC-DESK-GUIDE.md</code>.</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="shell.js"></script>
+</body>
+</html>

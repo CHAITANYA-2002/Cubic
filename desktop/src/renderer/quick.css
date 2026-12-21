@@ -1,0 +1,5 @@
+body.quick { display: block; overflow: auto; }
+.quick .panel { padding: 20px 22px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.quick select, .quick textarea { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #0d0d0f; color: var(--text); font: inherit; }
+.quick .form label { margin-bottom: 10px; }

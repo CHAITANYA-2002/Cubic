@@ -1,3 +1,4 @@
+import { useRecurringRules } from "@/lib/extras-api";
 import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { GST_MODES, INVOICE_STATUSES, invoiceLabel, invoiceTotals, isInvoiceOverdue, todayIso, type Invoice, type InvoiceInput, type LineItem } from "@shared/os";
@@ -108,6 +109,9 @@ function InvoiceForm({ invoice, kind, state, onClose }: { invoice: Invoice | nul
 }
 
 export default function InvoicesView() {
+  const rules = useRecurringRules();
+  const setRepeat = useOsMutation(({ id, active }: { id: number; active: boolean }) => osFetch("PUT", `/api/os/invoices/${id}/recurring`, { active, dayOfMonth: 1 }));
+  const repeats = (id: number) => Boolean(rules.data?.find((rule) => rule.invoiceId === id && rule.active));
   const { data, isLoading } = useOsState();
   const [kind, setKind] = useState<Invoice["kind"]>("invoice");
   const [editing, setEditing] = useState<Invoice | null | "new">(null);
@@ -149,7 +153,7 @@ export default function InvoicesView() {
         ))}
       </div>
 
-      <FormError error={setStatus.error || convert.error} />
+      <FormError error={setStatus.error || convert.error || setRepeat.error} />
 
       {rows.length === 0 ? (
         <Panel><Empty>No {kind === "invoice" ? "invoices" : "quotes"} yet.</Empty></Panel>
@@ -175,6 +179,15 @@ export default function InvoicesView() {
                         <Link href={`/admin/print/${row.id}`} className="t-muted hover:t-primary">PDF</Link>
                         {row.status === "Draft" && <button onClick={() => setStatus.mutate({ id: row.id, status: "Sent" })} className="t-muted hover:t-primary">Mark sent</button>}
                         {row.kind === "invoice" && row.status === "Sent" && <button onClick={() => setStatus.mutate({ id: row.id, status: "Paid" })} className="text-emerald-300">Mark paid</button>}
+                        {row.kind === "invoice" && row.status !== "Cancelled" && (
+                          <button
+                            onClick={() => setRepeat.mutate({ id: row.id, active: !repeats(row.id) })}
+                            className={repeats(row.id) ? "text-sky-300" : "t-muted hover:t-primary"}
+                            title="Create a draft copy of this invoice on the 1st of every month (care plans, retainers)"
+                          >
+                            {repeats(row.id) ? "Repeats monthly ✓" : "Repeat monthly"}
+                          </button>
+                        )}
                         {row.kind === "quote" && <button onClick={() => convert.mutate(row, { onSuccess: () => setKind("invoice") })} className="text-[var(--accent-primary)]">→ Invoice</button>}
                       </span>
                     </td>

@@ -255,3 +255,18 @@ Dashboard shows a Company row (headcount, payroll, hiring, live campaigns) to ro
 Code: `shared/company.ts` (+ `company.test.ts`), `server/company/`, `client/src/pages/os/{Hiring,People,Campaigns}.tsx`, `client/src/pages/os/company/`.
 Portfolio enquiries (chaitanyakhurana.com/contact) post to `/api/contact` (CORS for that origin only) and arrive as source **Portfolio form**.
 **Deploy needs** `npm run db:migrate:remote` before `npm run deploy`.
+
+### 10.3 Extras and the Cubic Desk app (migration `0004_extras.sql`)
+
+| Feature | Where |
+|---|---|
+| Ctrl+K search across leads, deals, clients, projects, invoices, people, tasks (role-scoped) | `GET /api/os/search`, `client/src/pages/os/CommandBar.tsx` |
+| Notification bell (last 7 days: new leads, calls, chatbot leads, paid / overdue invoices, due tasks) | `GET /api/os/activity` |
+| Client documents (links to contracts, SOWs, folders; http(s) only) | `/api/os/clients/:id/documents`, `ClientDocuments.tsx` |
+| Recurring invoices (draft copy on the chosen day each month, issued on first dashboard load) | `PUT /api/os/invoices/:id/recurring`, `runRecurring` in `server/os/extras.ts` |
+| Backup now also covers hiring, people, campaigns, client documents, recurring rules | `GET /api/os/export` |
+
+**Cubic Desk** (`desktop/`, Electron) wraps Cubic OS with tray alerts, both websites' status and
+deploy, portfolio content shortcuts, daily backups to `Documents\CubicTech\backups` and a
+Ctrl+Shift+L quick add. Build the installer with `cd desktop && npm install && npm run dist`
+(output `desktop/release/`, gitignored). User guide: [docs/CUBIC-DESK-GUIDE.md](docs/CUBIC-DESK-GUIDE.md).
