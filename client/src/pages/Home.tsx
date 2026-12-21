@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/work/Testimonials";
 import { WorkRail } from "@/components/work/WorkRail";
 import { useActiveIndex } from "@/components/visuals/useActiveIndex";
 import { useScrollProgress } from "@/components/visuals/useScrollMotion";
-import { SERVICE_OFFER, SERVICE_PHOTO, SERVICE_SLUGS } from "@/data/services";
+import { SERVICE_ICON, SERVICE_OFFER, SERVICE_PHOTO, SERVICE_SLUGS, type ServiceSlug } from "@/data/services";
 import { projects } from "@/data/work";
 import { useI18n } from "@/i18n";
 
@@ -100,23 +100,59 @@ function Services() {
     <section className="theme-light section-pad">
       <div className="container-w">
         <SectionHeader eyebrow={t.home.services.eyebrow} title={t.home.services.title} subtitle={t.home.services.subtitle} />
-        <div className="service-bento">
-          {SERVICE_SLUGS.map((slug, index) => (
-            <Link key={slug} href={`/services/${slug}`} className="service-tile reveal" style={{ "--d": index % 3 } as CSSProperties}>
-              <div className="service-tile-copy">
-                <h3 className="display-3">{t.common.serviceNames[slug]}</h3>
-                <p className="mt-3 t-secondary">{t.services.items[slug].short}</p>
-                <OfferPrice offer={SERVICE_OFFER[slug]} prefix className="mt-5 block font-semibold t-primary" />
-                <span className="link-more mt-1">{t.services.index.details} <ChevronRight className="h-4 w-4" aria-hidden="true" /></span>
-              </div>
-              <div className="service-tile-media">
-                <Photo name={SERVICE_PHOTO[slug]} sizes="(min-width: 1024px) 560px, 100vw" className="h-full w-full object-cover" />
-              </div>
-            </Link>
+        <div className="service-strip reveal-img" aria-hidden="true">
+          {STRIP_SERVICES.map((slug) => (
+            <Photo key={slug} name={SERVICE_PHOTO[slug]} sizes="(min-width: 768px) 400px, 100vw" className="h-full w-full object-cover" />
           ))}
+        </div>
+        <ul className="service-grid">
+          {SERVICE_SLUGS.map((slug, index) => (
+            <ServiceCard key={slug} slug={slug} index={index} />
+          ))}
+        </ul>
+        <div className="service-actions reveal mt-10 flex flex-wrap items-center gap-3 md:mt-12">
+          <Link href="/book" className="btn btn-primary btn-lg">{t.common.cta.bookCall}</Link>
+          <Link href="/pricing" className="btn btn-ghost btn-lg">{t.common.cta.seePricing}</Link>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Three photos side by side, one band above the grid (only the first shows on phones). */
+const STRIP_SERVICES: readonly ServiceSlug[] = ["web-development", "web-applications", "ai-solutions"];
+
+/** Signature accent per service (HANDOFF.md §2), carried into each card's icon. */
+const SERVICE_ACCENT: Record<ServiceSlug, string> = {
+  "web-development": "#3b82f6",
+  "ui-ux-design": "#ec4899",
+  "web-applications": "#06b6d4",
+  maintenance: "#8b5cf6",
+  "ai-solutions": "#10b981",
+  "digital-marketing": "#f97316",
+};
+
+function ServiceCard({ slug, index }: { slug: ServiceSlug; index: number }) {
+  const { t } = useI18n();
+  const item = t.services.items[slug];
+  const Icon = SERVICE_ICON[slug];
+  const name = t.common.serviceNames[slug];
+  const style = { "--d": index % 3, "--svc": SERVICE_ACCENT[slug] } as CSSProperties;
+  return (
+    <li className="service-card reveal" style={style}>
+      <span className="service-card-icon" aria-hidden="true"><Icon className="h-5 w-5" /></span>
+      <h3 className="mt-6 text-xl font-semibold tracking-tight t-primary">{name}</h3>
+      <p className="mt-2 leading-relaxed t-secondary">{item.short}</p>
+      <ul className="service-card-points" aria-label={t.services.index.youGet}>
+        {item.deliverables.slice(0, 3).map((point) => <li key={point.title}>{point.title}</li>)}
+      </ul>
+      <div className="service-card-foot">
+        <OfferPrice offer={SERVICE_OFFER[slug]} prefix className="block font-semibold t-primary" />
+        <Link href={`/services/${slug}`} className="link-more" aria-label={`${t.services.index.details}: ${name}`}>
+          {t.services.index.details} <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </li>
   );
 }
 

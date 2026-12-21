@@ -60,9 +60,11 @@
   transition: transform 1.15s var(--ease-out);
   transition-delay: calc(var(--d, 0) * 110ms + var(--w, 0) * 45ms + 60ms);
 }
-/* Cards rise from a little further and a little smaller. */
-.reveal-armed .service-tile.reveal:not(.is-in),
+/* Price cards rise from a little further and a little smaller. */
 .reveal-armed .price-tile.reveal:not(.is-in) { transform: translateY(90px) scale(0.94); }
+/* Service cards only fade and lift slightly, staggered by --d, so the grid never leaves a gap. */
+.reveal-armed :is(.service-card, .service-actions).reveal:not(.is-in) { transform: translateY(16px); }
+.reveal-armed :is(.service-card, .service-actions).reveal { transition-duration: 0.7s, 0.8s; }
 
 .reveal-armed .reveal-img:not(.is-in) {
   clip-path: inset(10% 8% 10% 8% round var(--card-radius));
@@ -147,7 +149,6 @@
     }
 
     /* Photography drifts inside its frame. */
-    .service-tile-media img,
     .feature-media img,
     .hero-figure img {
       scale: 1.14;
@@ -155,7 +156,6 @@
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
-    .service-tile:hover .service-tile-media img { scale: 1.2; }
     @keyframes img-drift {
       from { translate: 0 -6%; }
       to { translate: 0 6%; }
@@ -193,17 +193,6 @@
       @keyframes line-fill { from { scale: 1 0; } to { scale: 1 1; } }
     }
 
-    /* Services: the second and fourth tiles travel a little faster, giving the grid depth. */
-    @media (min-width: 768px) {
-      .service-tile:nth-child(2),
-      .service-tile:nth-child(4) {
-        animation: tile-depth linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-      @keyframes tile-depth { from { translate: 0 70px; } to { translate: 0 -70px; } }
-    }
-
     .drift-on-scroll {
       animation: drift linear both;
       animation-timeline: view();
@@ -227,7 +216,7 @@
 
 @media print {
   .reveal, .reveal-img, .reveal img, .reveal-img img, .process-steps > li, .mask-words .w > span,
-  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w, .scroll-type-row, .service-tile {
+  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w, .scroll-type-row, .service-card {
     opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important;
   }
 }
@@ -235,4 +224,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rise, .words-load .w > span, .process-counter-num { animation: none; }
   .statement-words > span { opacity: 1; }
+  .reveal-armed :is(.service-card, .service-actions).reveal { opacity: 1; transform: none; transition: none; }
 }
