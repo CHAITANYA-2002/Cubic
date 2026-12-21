@@ -21,11 +21,11 @@ export default function Contact() {
       <PageHero eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
       <section className="section-pad">
         <div className="container-w grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <div className="card reveal order-2 p-6 md:p-10 lg:order-1">
+          <div className="card reveal p-6 md:p-10">
             <h2 className="display-3 mb-8">{c.formTitle}</h2>
             <ContactForm />
           </div>
-          <aside className="order-1 space-y-8 lg:order-2">
+          <aside className="space-y-8">
             <div>
               <h2 className="text-lg font-semibold t-primary">{c.directTitle}</h2>
               <ul className="mt-5 space-y-4">

@@ -115,7 +115,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <CtaBand title={t.services.detail.ctaTitle} text={t.services.detail.ctaText} />
+      <CtaBand title={t.services.detail.ctaTitle} text={t.services.detail.ctaText} service={slug} />
     </Layout>
   );
 }

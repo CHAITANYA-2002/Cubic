@@ -556,3 +556,14 @@
   color: var(--t-primary);
 }
 .article-toc a { min-height: 0; padding-block: 0.45rem; line-height: 1.4; }
+
+/* ---------- Newsletter (footer) ---------- */
+.newsletter { display: flex; flex-direction: column; gap: 1.25rem; }
+.newsletter-form { display: grid; grid-template-columns: 1fr; gap: 0.75rem; width: 100%; }
+.newsletter-form .field { min-height: 2.75rem; }
+.newsletter-error { grid-column: 1 / -1; }
+@media (min-width: 640px) { .newsletter-form { grid-template-columns: 1fr auto; } }
+@media (min-width: 1024px) {
+  .newsletter { flex-direction: row; align-items: center; justify-content: space-between; gap: 3rem; }
+  .newsletter-form { max-width: 28rem; }
+}

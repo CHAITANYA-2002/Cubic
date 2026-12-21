@@ -94,6 +94,16 @@ export const common = {
     concept: "Concept build",
     lab: "Lab project",
   },
+  newsletter: {
+    title: "Get the next guide by email",
+    text: "We email only when we publish a new Insights guide. Nothing else.",
+    label: "Email address",
+    placeholder: "you@company.com",
+    submit: "Subscribe",
+    sending: "Subscribing…",
+    success: "You're on the list. Thank you.",
+    error: "Couldn't subscribe. Please check the address and try again.",
+  },
   form: {
     name: "Your name",
     email: "Work email",

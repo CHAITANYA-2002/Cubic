@@ -4,19 +4,20 @@ import { useI18n } from "@/i18n";
 import { useSite } from "@/lib/site";
 import { SERVICE_SLUGS } from "@/data/services";
 import { Logo } from "./Logo";
+import { NewsletterForm } from "./NewsletterForm";
 
 const SOCIAL_ICONS = { linkedin: Linkedin, instagram: Instagram, github: Github, x: Twitter } as const;
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-3 text-[0.8rem] font-semibold t-primary">{title}</h2>
-      <ul className="space-y-0.5 text-[0.8rem]">{children}</ul>
+      <h2 className="mb-3 text-[0.95rem] font-semibold t-primary md:text-[0.8rem]">{title}</h2>
+      <ul className="space-y-0.5 text-[0.95rem] md:text-[0.8rem]">{children}</ul>
     </div>
   );
 }
 
-const linkClass = "inline-flex min-h-10 items-center t-muted hover:t-primary hover:underline underline-offset-4 transition-colors";
+const linkClass = "inline-flex min-h-11 min-w-11 items-center t-muted hover:t-primary hover:underline underline-offset-4 transition-colors";
 
 export function Footer() {
   const { t } = useI18n();
@@ -25,10 +26,13 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
+      <div className="container-w border-b border-[var(--line)] py-12">
+        <NewsletterForm />
+      </div>
       <div className="container-w grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-sm text-[0.8rem] leading-relaxed t-muted">{t.common.footer.blurb}</p>
+          <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed t-muted md:text-[0.8rem]">{t.common.footer.blurb}</p>
           {socials.length > 0 && (
             <div className="mt-5 flex gap-2">
               {socials.map((key) => {
@@ -81,9 +85,9 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[var(--line)]">
-        <div className="container-w flex flex-col gap-2 py-5 text-[0.75rem] t-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-w flex flex-col gap-2 py-5 text-[0.85rem] t-muted md:text-[0.75rem] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {t.common.brand}. {t.common.footer.rights}</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5">
             <Link href="/terms" className={linkClass}>{t.common.footer.terms}</Link>
             <Link href="/privacy" className={linkClass}>{t.common.footer.privacy}</Link>
             <Link href="/cookies" className={linkClass}>{t.common.footer.cookies}</Link>

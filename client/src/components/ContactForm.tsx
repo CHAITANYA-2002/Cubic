@@ -3,7 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { insertConsultationRequestSchema } from "@shared/schema";
 import { priceIn, type Currency } from "@shared/site";
 import { useSubmitContact } from "@/hooks/use-contact";
-import { SERVICE_SLUGS } from "@/data/services";
+import { SERVICE_SLUGS, type ServiceSlug } from "@/data/services";
 import { useI18n } from "@/i18n";
 import { formatMoney, useSite } from "@/lib/site";
 
@@ -30,7 +30,16 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-export function ContactForm() {
+type ContactFormProps = {
+  /** Fewer fields (name, email, service, message) for inline use on content pages. */
+  compact?: boolean;
+  /** Service slug to preselect, e.g. on a service detail page. */
+  defaultService?: ServiceSlug;
+  /** Prefix for element ids, so a page can hold this form next to another one. */
+  idPrefix?: string;
+};
+
+export function ContactForm({ compact = false, defaultService, idPrefix = "" }: ContactFormProps = {}) {
   const { t } = useI18n();
   const { site, currency } = useSite();
   const mutation = useSubmitContact();
@@ -64,48 +73,56 @@ export function ContactForm() {
     );
   }
 
-  const describedBy = (key: keyof Errors) => (errors[key] ? `${key}-error` : undefined);
+  const id = (key: string) => `${idPrefix}${key}`;
+  const describedBy = (key: keyof Errors) => (errors[key] ? `${id(key)}-error` : undefined);
+  const serviceDefault = defaultService ? t.common.serviceNames[defaultService] : "";
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label={f.name} error={errors.name}>
-          <input id="name" name="name" autoComplete="name" required className="field" aria-invalid={Boolean(errors.name)} aria-describedby={describedBy("name")} />
+        <Field id={id("name")} label={f.name} error={errors.name}>
+          <input id={id("name")} name="name" autoComplete="name" required className="field" aria-invalid={Boolean(errors.name)} aria-describedby={describedBy("name")} />
         </Field>
-        <Field id="email" label={f.email} error={errors.email}>
-          <input id="email" name="email" type="email" autoComplete="email" required className="field" dir="ltr" aria-invalid={Boolean(errors.email)} aria-describedby={describedBy("email")} />
+        <Field id={id("email")} label={f.email} error={errors.email}>
+          <input id={id("email")} name="email" type="email" autoComplete="email" required className="field" dir="ltr" aria-invalid={Boolean(errors.email)} aria-describedby={describedBy("email")} />
         </Field>
-        <Field id="phone" label={f.phone}>
-          <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className="field" dir="ltr" />
-        </Field>
-        <Field id="company" label={f.company}>
-          <input id="company" name="company" autoComplete="organization" className="field" />
-        </Field>
-        <Field id="service" label={f.service}>
-          <select id="service" name="service" className="field" defaultValue="">
+        {!compact && (
+          <>
+            <Field id={id("phone")} label={f.phone}>
+              <input id={id("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" className="field" dir="ltr" />
+            </Field>
+            <Field id={id("company")} label={f.company}>
+              <input id={id("company")} name="company" autoComplete="organization" className="field" />
+            </Field>
+          </>
+        )}
+        <Field id={id("service")} label={f.service}>
+          <select id={id("service")} name="service" className="field" defaultValue={serviceDefault}>
             <option value="">—</option>
             {SERVICE_SLUGS.map((slug) => <option key={slug} value={t.common.serviceNames[slug]}>{t.common.serviceNames[slug]}</option>)}
           </select>
         </Field>
-        <Field id="budget" label={`${f.budget} (${currency})`}>
-          <select id="budget" name="budget" className="field" defaultValue="">
-            <option value="">{f.budgetUnsure}</option>
-            {budgetOptions(currency, site.fx).map((band) => <option key={band} value={band}>{band}</option>)}
-          </select>
-        </Field>
+        {!compact && (
+          <Field id={id("budget")} label={`${f.budget} (${currency})`}>
+            <select id={id("budget")} name="budget" className="field" defaultValue="">
+              <option value="">{f.budgetUnsure}</option>
+              {budgetOptions(currency, site.fx).map((band) => <option key={band} value={band}>{band}</option>)}
+            </select>
+          </Field>
+        )}
       </div>
-      <Field id="message" label={f.message} error={errors.message}>
-        <textarea id="message" name="message" rows={5} required className="field" placeholder={f.messageHint} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy("message")} />
+      <Field id={id("message")} label={f.message} error={errors.message}>
+        <textarea id={id("message")} name="message" rows={compact ? 4 : 5} required className="field" placeholder={f.messageHint} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy("message")} />
       </Field>
       {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
       <div aria-hidden="true" className="sr-only">
-        <label htmlFor="botcheck">Leave empty</label>
-        <input id="botcheck" name="botcheck" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("botcheck")}>Leave empty</label>
+        <input id={id("botcheck")} name="botcheck" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {mutation.isError && <p role="alert" className="text-sm text-[hsl(var(--destructive))]">{f.error}</p>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs t-secondary">{f.privacy}</p>
-        <button type="submit" className="btn btn-primary btn-lg" disabled={mutation.isPending}>
+        <p className="text-sm t-secondary">{f.privacy}</p>
+        <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto" disabled={mutation.isPending}>
           {mutation.isPending ? f.sending : f.submit}
         </button>
       </div>

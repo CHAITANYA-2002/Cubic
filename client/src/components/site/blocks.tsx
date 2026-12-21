@@ -4,6 +4,8 @@ import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import type { OfferId } from "@shared/site";
 import { useI18n } from "@/i18n";
 import { useOfferPrice, useSite } from "@/lib/site";
+import { ContactForm } from "@/components/ContactForm";
+import type { ServiceSlug } from "@/data/services";
 
 /** Splits a headline so its second sentence (or closing phrase) can drop to the secondary tone. */
 function splitAccent(text: string): [string, string] {
@@ -184,17 +186,27 @@ export function TrustStrip() {
   );
 }
 
-export function CtaBand({ title, text }: { title?: string; text?: string; accent?: boolean }) {
+/**
+ * Closing call to action on every content page: the pitch and the two quick routes (book a call,
+ * WhatsApp) beside a short enquiry form, so a visitor can reach us without leaving the page.
+ */
+export function CtaBand({ title, text, service }: { title?: string; text?: string; accent?: boolean; service?: ServiceSlug }) {
   const { t } = useI18n();
   const { site } = useSite();
   return (
-    <section className="cta-band section-pad">
-      <div className="container-w container-narrow text-center">
-        <h2 className="display-2 reveal"><Headline text={title ?? t.home.final.title} /></h2>
-        <p className="lead reveal mx-auto mt-6">{text ?? t.home.final.text}</p>
-        <div className="reveal mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-          <Link href="/contact" className="btn btn-primary btn-lg">{t.home.final.primary}</Link>
-          <MoreLink href={`https://wa.me/${site.whatsapp}`} external>{t.home.final.secondary}</MoreLink>
+    <section className="cta-band section-pad" aria-labelledby="cta-band-title">
+      <div className="container-w grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <h2 id="cta-band-title" className="display-2 reveal"><Headline text={title ?? t.home.final.title} /></h2>
+          <p className="lead reveal mt-6">{text ?? t.home.final.text}</p>
+          <div className="reveal mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <Link href="/book" className="btn btn-primary btn-lg">{t.home.final.primary}</Link>
+            <MoreLink href={`https://wa.me/${site.whatsapp}`} external>{t.home.final.secondary}</MoreLink>
+          </div>
+        </div>
+        <div className="card cta-form reveal p-6 md:p-8">
+          <h3 className="mb-6 text-xl font-semibold tracking-tight t-primary">{t.contact.formTitle}</h3>
+          <ContactForm compact idPrefix="cta-" defaultService={service} />
         </div>
       </div>
     </section>

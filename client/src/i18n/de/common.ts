@@ -96,6 +96,16 @@ export const common: Dict["common"] = {
     concept: "Konzeptprojekt",
     lab: "Lab-Projekt",
   },
+  newsletter: {
+    title: "Den nächsten Leitfaden per E-Mail erhalten",
+    text: "Wir schreiben nur, wenn ein neuer Insights-Leitfaden erscheint. Sonst nichts.",
+    label: "E-Mail-Adresse",
+    placeholder: "sie@firma.de",
+    submit: "Abonnieren",
+    sending: "Wird abonniert…",
+    success: "Sie sind eingetragen. Vielen Dank.",
+    error: "Das Abonnieren hat nicht geklappt. Bitte prüfen Sie die Adresse und versuchen Sie es erneut.",
+  },
   form: {
     name: "Ihr Name",
     email: "Geschäftliche E-Mail",
