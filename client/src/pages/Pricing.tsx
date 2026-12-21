@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import type { OfferId } from "@shared/site";
 import { CurrencySelect } from "@/components/site/Preferences";
 import { Layout } from "@/components/site/Layout";
+import { Estimator } from "@/components/pricing/Estimator";
 import { CheckList, CtaBand, Headline, OfferPrice, PageHero, SectionHeader } from "@/components/site/blocks";
 import { useI18n } from "@/i18n";
 import { useSite } from "@/lib/site";
@@ -87,6 +88,12 @@ export default function Pricing() {
             </table>
           </div>
           <p className="mt-4 text-sm t-secondary">{t.common.price.estimateNote}</p>
+        </div>
+      </section>
+
+      <section className="pb-[var(--section-space)]">
+        <div className="container-w">
+          <Estimator offers={ROWS} />
         </div>
       </section>
 

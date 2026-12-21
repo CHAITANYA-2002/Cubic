@@ -1,6 +1,15 @@
 import type { Dict } from "..";
 
 export const pricing: Dict["pricing"] = {
+  estimator: {
+    eyebrow: "Estimateur",
+    title: "Additionnez ce dont vous avez besoin.",
+    text: "Choisissez les briques de votre projet. Nous additionnons nos fourchettes de prix publiées pour vous donner un budget réaliste avant l'appel.",
+    oneTime: "Réalisation ponctuelle",
+    monthly: "Mensuel",
+    empty: "Choisissez au moins un service pour voir une fourchette globale.",
+    legend: "Les services de votre projet",
+  },
   metaTitle: "Tarifs — Sites, applications web et IA à prix fixe | CubicTech",
   metaDescription: "Fourchettes de prix publiées : sites, applications web, IA, UI/UX, marketing digital et maintenance, en INR, USD, EUR et AED. Devis fixes, paiement par jalons.",
   eyebrow: "Tarifs",

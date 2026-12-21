@@ -1,6 +1,15 @@
 import type { Dict } from "..";
 
 export const pricing: Dict["pricing"] = {
+  estimator: {
+    eyebrow: "Kostenrechner",
+    title: "Rechnen Sie zusammen, was Sie brauchen.",
+    text: "Wählen Sie die Bausteine Ihres Projekts. Wir addieren unsere veröffentlichten Preisspannen, damit Sie schon vor dem Gespräch ein realistisches Budget sehen.",
+    oneTime: "Einmalige Umsetzung",
+    monthly: "Monatlich",
+    empty: "Wählen Sie mindestens eine Leistung, um eine Gesamtspanne zu sehen.",
+    legend: "Leistungen in Ihrem Projekt",
+  },
   metaTitle: "Preise – Websites, Web-Apps & KI zum Festpreis | CubicTech",
   metaDescription: "Preisspannen für Websites, Webanwendungen, KI-Automatisierung, UI/UX, Marketing und Wartung – in INR, USD, EUR und AED. Festpreise, Zahlung nach Meilensteinen.",
   eyebrow: "Preise",

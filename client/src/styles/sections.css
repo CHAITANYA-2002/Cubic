@@ -567,3 +567,46 @@
   .newsletter { flex-direction: row; align-items: center; justify-content: space-between; gap: 3rem; }
   .newsletter-form { max-width: 28rem; }
 }
+
+/* ---------- Pricing estimator ---------- */
+.estimator {
+  display: grid;
+  gap: 2rem;
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+@media (min-width: 1024px) { .estimator { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; } }
+.estimator-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem 0.45rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--t-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+[dir="rtl"] .estimator-chip { padding: 0.45rem 0.6rem 0.45rem 1rem; }
+.estimator-chip:hover { border-color: var(--t-primary); }
+.estimator-chip:active { transform: scale(0.97); }
+.estimator-chip[aria-pressed="true"] { background: var(--t-primary); border-color: var(--t-primary); color: var(--bg-primary); }
+.estimator-chip[aria-pressed="true"] .t-muted { color: inherit; opacity: 0.7; }
+.estimator-tick {
+  display: inline-flex;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.estimator-total {
+  padding: 1.75rem;
+  border-radius: calc(var(--card-radius) - 0.25rem);
+  background: var(--bg-primary);
+}
+@media (min-width: 1024px) { .estimator-total { position: sticky; top: 7rem; } }

@@ -1,4 +1,13 @@
 export const pricing = {
+  estimator: {
+    eyebrow: "Estimator",
+    title: "Add up what you need.",
+    text: "Pick the pieces of your project. We add up our published ranges so you can see a realistic budget before the call.",
+    oneTime: "One-time build",
+    monthly: "Monthly",
+    empty: "Pick at least one service to see a combined range.",
+    legend: "Services in your project",
+  },
   metaTitle: "Pricing — Fixed-Price Websites, Apps & AI | CubicTech",
   metaDescription: "Published prices for websites, web apps, AI automation, UI/UX, marketing and care plans in INR, USD, EUR and AED. Fixed quotes, milestone payments.",
   eyebrow: "Pricing",

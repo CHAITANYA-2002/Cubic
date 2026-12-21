@@ -1,6 +1,15 @@
 import type { Dict } from "..";
 
 export const pricing: Dict["pricing"] = {
+  estimator: {
+    eyebrow: "अनुमान",
+    title: "जो चाहिए, उसे जोड़कर देखें।",
+    text: "अपने प्रोजेक्ट के हिस्से चुनें। हम अपनी प्रकाशित price ranges जोड़ देते हैं, ताकि call से पहले आपको असली बजट का अंदाज़ा हो।",
+    oneTime: "एक बार का build",
+    monthly: "मासिक",
+    empty: "कुल range देखने के लिए कम से कम एक सेवा चुनें।",
+    legend: "आपके प्रोजेक्ट की सेवाएँ",
+  },
   metaTitle: "कीमतें — फिक्स्ड-कीमत Websites, Web Apps और AI | CubicTech",
   metaDescription: "Websites, web applications, AI automation, UI/UX, डिजिटल मार्केटिंग और care plans की कीमत-रेंज — INR, USD, EUR और AED में। फिक्स्ड कोटेशन, milestone भुगतान।",
   eyebrow: "कीमतें",
