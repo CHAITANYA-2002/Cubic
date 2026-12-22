@@ -23,9 +23,12 @@ const LATIN_MARKS = /[\u0300-\u036f]/g;
 const ARABIC_MARKS = /[\u064b-\u065f\u0670\u0640]/g;
 const ARABIC_ALEF_WASLA = /\u0671/g;
 const DEVANAGARI_NUKTA = /\u093c/g;
+// Punctuation becomes a word break, so "terms?" finds "terms" and "Code-Eigentum" finds "Code … Eigentum".
+// Built with new RegExp because the tsconfig target predates the u flag in literals.
+const PUNCTUATION = new RegExp("\\p{P}", "gu");
 const SPACES = /\s+/g;
 
-/** Normalises text for comparison: lower-case, accent-free, Arabic marks removed, spaces collapsed. */
+/** Normalises text for comparison: lower-case, accent-free, Arabic marks and punctuation removed, spaces collapsed. */
 export function foldText(text: string): string {
   return text
     .normalize("NFD")
@@ -35,6 +38,7 @@ export function foldText(text: string): string {
     .replace(DEVANAGARI_NUKTA, "")
     .toLowerCase()
     .replace(/ß/g, "ss")
+    .replace(PUNCTUATION, " ")
     .replace(SPACES, " ")
     .trim();
 }

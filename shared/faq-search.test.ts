@@ -68,6 +68,13 @@ describe("searchFaqIndex", () => {
     expect(questions("مفصلة")).toEqual(["ما هي شروط الدفع؟"]);
   });
 
+  it("treats punctuation as a word break", () => {
+    expect(questions("payment terms?")).toEqual(["What are the payment terms?"]);
+    expect(questions("payment-milestones")).toEqual(["What are the payment terms?"]);
+    expect(questions("الدفع؟")).toEqual(["ما هي شروط الدفع؟"]);
+    expect(searchFaqIndex(index, "?!")).toEqual([]);
+  });
+
   it("requires every word of the query to appear", () => {
     expect(questions("payment milestones")).toEqual(["What are the payment terms?"]);
     expect(questions("payment banana")).toEqual([]);
