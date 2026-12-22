@@ -38,3 +38,9 @@ export type Article = {
   sections: Section[];
   faqs: Array<{ q: string; a: string }>;
 };
+
+/** The date an article last changed: its update date, or the publish date if it has never been revised. */
+export const lastModified = (article: Pick<Article, "published" | "updated">): string => article.updated ?? article.published;
+
+/** The RSS feed of the English articles, written at build time by script/seo-files.ts. */
+export const INSIGHTS_FEED_PATH = "/insights/rss.xml";

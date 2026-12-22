@@ -43,7 +43,7 @@ export function Navbar() {
   return (
     <header className={`site-navbar sticky top-0 z-50 ${open ? "is-open" : scrolled ? "is-scrolled" : ""}`}>
       <div className="container-w flex h-14 items-center justify-between gap-4">
-        <Link href="/" className="inline-flex min-h-11 items-center" aria-label={`${t.common.brand} — ${t.common.accessibility.home}`}>
+        <Link href={`~${useI18n().base || "/"}`} className="inline-flex min-h-11 items-center" aria-label={`${t.common.brand} — ${t.common.accessibility.home}`}>
           <Logo />
         </Link>
 

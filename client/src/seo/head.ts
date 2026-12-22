@@ -1,8 +1,14 @@
 import { LOCALES, LOCALE_META } from "@/i18n/config";
-import { OG_IMAGE, alternates, canonicalUrl, ogLocale, type PageMetaData } from "./meta";
+import { INSIGHTS_FEED_PATH } from "@/data/insights/types";
+import { OG_IMAGE, SITE_URL, alternates, canonicalUrl, ogLocale, type PageMetaData } from "./meta";
 
 const OG_IMAGE_ALT = "CubicTech — software and AI studio";
-const hreflangs = (meta: PageMetaData) => (meta.localized ? alternates(meta.path) : []);
+const RSS_LINK = `<link rel="alternate" type="application/rss+xml" title="CubicTech Insights" href="${SITE_URL}${INSIGHTS_FEED_PATH}" />`;
+
+// A noindex page (404, booking management) has no indexable URL: no canonical, hreflang set or og:url.
+const hreflangs = (meta: PageMetaData) => (meta.localized && !meta.noindex ? alternates(meta.path) : []);
+const indexableUrl = (meta: PageMetaData) => (meta.noindex ? undefined : canonicalUrl(meta));
+const robotsContent = (meta: PageMetaData) => (meta.noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -12,19 +18,20 @@ const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003
 
 /** Head tags for a page, as an HTML string. Used by the prerenderer. */
 export function headHtml(meta: PageMetaData): string {
-  const url = canonicalUrl(meta);
+  const url = indexableUrl(meta);
   const tags = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
-    `<meta name="robots" content="${meta.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    `<meta name="robots" content="${robotsContent(meta)}" />`,
+    ...(url ? [`<link rel="canonical" href="${url}" />`] : []),
     ...hreflangs(meta).map((alt) => `<link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />`),
+    RSS_LINK,
     `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,
     ...(meta.published ? [`<meta property="article:published_time" content="${meta.published}" />`] : []),
     `<meta property="og:site_name" content="CubicTech" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta property="og:url" content="${url}" />`,
+    ...(url ? [`<meta property="og:url" content="${url}" />`] : []),
     `<meta property="og:locale" content="${ogLocale(meta.locale)}" />`,
     ...(meta.localized
       ? LOCALES.filter((locale) => locale !== meta.locale).map((locale) => `<meta property="og:locale:alternate" content="${ogLocale(locale)}" />`)
@@ -52,18 +59,24 @@ const upsertMeta = (selector: string, attrs: Record<string, string>) => {
   Object.entries(attrs).forEach(([key, value]) => el!.setAttribute(key, value));
 };
 
+const removeEl = (selector: string) => document.head.querySelector(selector)?.remove();
+
+/** Set a URL-bearing tag, or drop it when the page has no indexable URL. */
+const syncUrlTag = (selector: string, attrs: Record<string, string> | undefined) =>
+  attrs ? upsertMeta(selector, attrs) : removeEl(selector);
+
 /** Keep the live document head in sync during client-side navigation. */
 export function applyHead(meta: PageMetaData) {
-  const url = canonicalUrl(meta);
+  const url = indexableUrl(meta);
   document.title = meta.title;
   document.documentElement.lang = meta.locale;
   document.documentElement.dir = LOCALE_META[meta.locale].dir;
   upsertMeta('meta[name="description"]', { name: "description", content: meta.description });
-  upsertMeta('meta[name="robots"]', { name: "robots", content: meta.noindex ? "noindex, follow" : "index, follow, max-image-preview:large" });
-  upsertMeta('link[rel="canonical"]', { rel: "canonical", href: url });
+  upsertMeta('meta[name="robots"]', { name: "robots", content: robotsContent(meta) });
+  syncUrlTag('link[rel="canonical"]', url ? { rel: "canonical", href: url } : undefined);
   upsertMeta('meta[property="og:title"]', { property: "og:title", content: meta.title });
   upsertMeta('meta[property="og:description"]', { property: "og:description", content: meta.description });
-  upsertMeta('meta[property="og:url"]', { property: "og:url", content: url });
+  syncUrlTag('meta[property="og:url"]', url ? { property: "og:url", content: url } : undefined);
   upsertMeta('meta[property="og:locale"]', { property: "og:locale", content: ogLocale(meta.locale) });
   upsertMeta('meta[name="twitter:title"]', { name: "twitter:title", content: meta.title });
   upsertMeta('meta[name="twitter:description"]', { name: "twitter:description", content: meta.description });
