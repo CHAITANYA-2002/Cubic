@@ -69,7 +69,7 @@ function TierCard({ tier, featured = false, note }: { tier: Tier; featured?: boo
       {featured && <p className="agent-tier-badge">{a.tiers.popular}</p>}
       <h3 className="text-2xl font-semibold tracking-tight t-primary">{tier.name}</h3>
       <p className="mt-1 t-secondary">{tier.for}</p>
-      <p className="mt-6 text-4xl font-semibold tracking-tight t-primary" dir="ltr"><span className="text-lg font-normal t-secondary">{a.tiers.from} </span>{tier.price}</p>
+      <p className="mt-6 text-4xl font-semibold tracking-tight t-primary" dir="ltr"><span className="mb-1 block text-base font-normal tracking-normal t-secondary">{a.tiers.from}</span><span className="whitespace-nowrap">{tier.price}</span></p>
       <p className="mt-1 text-sm t-muted">{tier.weeks} · {a.tiers.paymentNote}</p>
       {note && <p className="mt-3 text-sm t-secondary">{note}</p>}
       <CheckList items={tier.items} className="mt-6" />
