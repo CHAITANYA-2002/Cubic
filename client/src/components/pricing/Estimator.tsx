@@ -5,13 +5,8 @@ import { priceIn, type OfferId } from "@shared/site";
 import { useI18n } from "@/i18n";
 import { formatMoney, useSite } from "@/lib/site";
 
-type Range = [number, number];
-
-const add = (a: Range, b: Range): Range => [a[0] + b[0], a[1] + b[1]];
-const ZERO: Range = [0, 0];
-
 /**
- * Lets a visitor tick the parts of a project and see the sum of our published ranges, split into
+ * Lets a visitor tick the parts of a project and see the sum of our starting prices, split into
  * one-time and monthly. Prices come from the admin-managed site settings (/api/site), so the
  * estimate always matches the rate card above it.
  */
@@ -33,16 +28,16 @@ export function Estimator({ offers }: { offers: readonly OfferId[] }) {
     return Array.from(picked).reduce(
       (sum, offer) => {
         const price = site.prices[offer];
-        const range = priceIn(price, currency, site.fx);
-        return price.monthly ? { ...sum, monthly: add(sum.monthly, range) } : { ...sum, oneTime: add(sum.oneTime, range) };
+        const amount = priceIn(price, currency, site.fx);
+        return price.monthly ? { ...sum, monthly: sum.monthly + amount } : { ...sum, oneTime: sum.oneTime + amount };
       },
-      { oneTime: ZERO, monthly: ZERO },
+      { oneTime: 0, monthly: 0 },
     );
   }, [picked, site, currency]);
 
-  const format = ([min, max]: Range) => (min === max ? formatMoney(min, currency) : `${formatMoney(min, currency)} – ${formatMoney(max, currency)}`);
-  const hasOneTime = totals.oneTime[1] > 0;
-  const hasMonthly = totals.monthly[1] > 0;
+  const hasOneTime = totals.oneTime > 0;
+  const hasMonthly = totals.monthly > 0;
+  const from = <span className="text-base font-normal t-muted">{t.common.price.from} </span>;
 
   return (
     <div className="estimator reveal">
@@ -78,14 +73,14 @@ export function Estimator({ offers }: { offers: readonly OfferId[] }) {
             {hasOneTime && (
               <div>
                 <dt className="text-sm t-muted">{e.oneTime}</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl"><bdi dir="ltr">{format(totals.oneTime)}</bdi></dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl">{from}<bdi dir="ltr">{formatMoney(totals.oneTime, currency)}</bdi></dd>
               </div>
             )}
             {hasMonthly && (
               <div>
                 <dt className="text-sm t-muted">{e.monthly}</dt>
                 <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl">
-                  <bdi dir="ltr">{format(totals.monthly)}</bdi> <span className="text-base font-normal t-muted">{t.common.price.perMonth}</span>
+                  {from}<bdi dir="ltr">{formatMoney(totals.monthly, currency)}</bdi> <span className="text-base font-normal t-muted">{t.common.price.perMonth}</span>
                 </dd>
               </div>
             )}

@@ -1,4 +1,4 @@
-import { DEFAULT_SITE, OFFER_IDS, priceIn, type OfferId, type SiteSettings } from "@shared/site";
+import { DEFAULT_SITE, OFFER_IDS, isFixedPrice, priceIn, type OfferId, type SiteSettings } from "@shared/site";
 import type { Dict } from "@/i18n";
 import { LOCALES, LOCALE_META, localizedPath, type Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, SERVICE_OFFER, type ServiceSlug } from "@/data/services";
@@ -163,17 +163,17 @@ const faqPage = (items: Array<{ q: string; a: string }>): JsonLd => ({
   mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
 });
 
-/** Published price range per currency; retainers are priced per month (UN/CEFACT unit code MON). */
+/** Published price per currency: `price` when fixed, `minPrice` for a starting price; retainers are priced per month (UN/CEFACT unit code MON). */
 function offerSpec(offer: OfferId, site: SiteSettings) {
   const price = site.prices[offer];
   const unit = price.monthly ? { "@type": "UnitPriceSpecification", unitCode: "MON" } : { "@type": "PriceSpecification" };
   return (["INR", "USD", "EUR", "AED"] as const).map((currency) => {
-    const [min, max] = priceIn(price, currency, site.fx);
-    return { ...unit, priceCurrency: currency, minPrice: min, maxPrice: max };
+    const amount = priceIn(price, currency, site.fx);
+    return { ...unit, priceCurrency: currency, ...(isFixedPrice(offer) ? { price: amount } : { minPrice: amount }) };
   });
 }
 
-/** The rate card on /pricing: every published offer with its price ranges. */
+/** The rate card on /pricing: every published offer with its price. */
 const offerCatalog = (t: Dict, locale: Locale, site: SiteSettings): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "OfferCatalog",

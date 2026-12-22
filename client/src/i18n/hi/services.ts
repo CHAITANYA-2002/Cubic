@@ -6,7 +6,7 @@ export const services: Dict["services"] = {
     metaDescription: "Websites, custom web applications, AI agents और automation, डिजिटल मार्केटिंग systems, UI/UX डिज़ाइन और care plans। INR, USD, EUR और AED में सार्वजनिक कीमतें।",
     eyebrow: "सेवाएँ",
     title: "Websites, software और AI, जो असली काम करें।",
-    subtitle: "हर सेवा की कीमत-रेंज सार्वजनिक है, कोटेशन लिखित और फिक्स्ड होता है, और ऐसा लाइव काम है जिसे आप आज ही खोलकर देख सकते हैं।",
+    subtitle: "हर सेवा की शुरुआती कीमत सार्वजनिक है, कोटेशन लिखित और फिक्स्ड होता है, और ऐसा लाइव काम है जिसे आप आज ही खोलकर देख सकते हैं।",
     forWho: "किसके लिए",
     youGet: "आपको क्या मिलता है",
     includes: "शामिल",

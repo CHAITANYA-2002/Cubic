@@ -10,12 +10,12 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { formatMoney, useSite } from "@/lib/site";
 
 // Budget bands per market. INR follows the Indian rate card; others derive from USD.
-const BANDS = { INR: [150_000, 400_000, 1_000_000], USD: [5_000, 15_000, 40_000] } as const;
+const BANDS = { INR: [50_000, 150_000, 500_000], USD: [2_000, 8_000, 20_000] } as const;
 
 function budgetOptions(currency: Currency, fx: { EUR: number; AED: number }) {
   const edges = currency === "INR"
     ? [...BANDS.INR]
-    : BANDS.USD.map((usd) => priceIn({ inr: [0, 0], usd: [usd, usd], monthly: false }, currency, fx)[0]);
+    : BANDS.USD.map((usd) => priceIn({ inr: 0, usd, monthly: false }, currency, fx));
   const money = (value: number) => formatMoney(value, currency);
   return [`< ${money(edges[0])}`, `${money(edges[0])} – ${money(edges[1])}`, `${money(edges[1])} – ${money(edges[2])}`, `${money(edges[2])}+`];
 }

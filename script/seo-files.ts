@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { DEFAULT_SITE, OFFER_IDS } from "../shared/site";
+import { DEFAULT_SITE, OFFER_IDS, isFixedPrice } from "../shared/site";
 import { en } from "../client/src/i18n/en";
 import { projects } from "../client/src/data/work";
 import { articles, INSIGHT_PATHS } from "../client/src/data/insights";
@@ -136,11 +136,8 @@ const money = (value: number, currency: "INR" | "USD") =>
 function llms(siteUrl: string): string {
   const offers = OFFER_IDS.map((id) => {
     const price = DEFAULT_SITE.prices[id];
-    const range = (currency: "INR" | "USD") => {
-      const [min, max] = currency === "INR" ? price.inr : price.usd;
-      return min === max ? money(min, currency) : `${money(min, currency)}–${money(max, currency)}`;
-    };
-    return `- ${en.common.offerNames[id]}: ${range("INR")} (India) / ${range("USD")} (international)${price.monthly ? " per month" : ""}`;
+    const from = isFixedPrice(id) ? "" : "from ";
+    return `- ${en.common.offerNames[id]}: ${from}${money(price.inr, "INR")} (India) / ${from}${money(price.usd, "USD")} (international)${price.monthly ? " per month" : ""}`;
   });
   const services = Object.entries(en.services.items).map(([slug, item]) =>
     `- [${en.common.serviceNames[slug as keyof typeof en.common.serviceNames]}](${siteUrl}/services/${slug}): ${item.short} Typical timeline: ${item.timeline}.`);
@@ -159,7 +156,7 @@ function llms(siteUrl: string): string {
 ## Services
 ${services.join("\n")}
 
-## Pricing (published ranges; each proposal names one fixed price)
+## Pricing (starting prices; larger scope costs more, and each proposal names one fixed price)
 ${offers.join("\n")}
 EUR and AED prices are derived from the USD card. Details: ${siteUrl}/pricing
 

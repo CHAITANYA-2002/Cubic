@@ -14,7 +14,9 @@ describe("knowledge corpus", () => {
     expect(corpus[0].id).toBe("contact");
     expect(corpus[0].text).toContain(DEFAULT_SITE.email);
     expect(corpus[1].id).toBe("prices");
-    expect(corpus[1].text).toContain("₹67,500–₹2,25,000");
+    expect(corpus[1].text).toContain("from ₹25,000");
+    expect(corpus[1].text).toContain("Diagnostic: ₹15,000 in India");
+    expect(corpus[1].text).not.toMatch(/[₹$][\d,]+–/);
   });
   it("includes active taught answers only", () => {
     expect(corpus.some((chunk) => chunk.text.includes("Shopify"))).toBe(true);
@@ -70,7 +72,7 @@ describe("prompt helpers", () => {
   });
   it("answers price questions from the live price list", () => {
     const question = "How much does a business website cost?";
-    expect(fallbackAnswer(retrieve(corpus, question), question)).toContain("Business website: ₹67,500–₹2,25,000");
+    expect(fallbackAnswer(retrieve(corpus, question), question)).toContain("Business website: from ₹25,000");
   });
   it("uses a taught answer without its tags line", () => {
     const question = "Do you build Shopify stores?";

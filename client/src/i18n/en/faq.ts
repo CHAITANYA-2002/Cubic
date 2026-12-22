@@ -17,7 +17,7 @@ export const faq = {
       items: [
         {
           q: "How much does a project cost?",
-          a: "Every service has a published range on our pricing page, shown in INR, USD, EUR or AED. Where your project lands depends on the number of pages or features, integrations, content and how much of the work is new versus adapted. After a free call you receive a written proposal with one fixed price — not an estimate that grows.",
+          a: "Every service has a published starting price on our pricing page, shown in INR, USD, EUR or AED. That is for the smallest version. Your final price depends on the number of pages or features, integrations, content and how much of the work is new versus adapted. After a free call you receive a written proposal with one fixed price — not an estimate that grows.",
         },
         {
           q: "Why fixed price instead of hourly?",

@@ -147,7 +147,7 @@ function ServiceCard({ slug, index }: { slug: ServiceSlug; index: number }) {
         {item.deliverables.slice(0, 3).map((point) => <li key={point.title}>{point.title}</li>)}
       </ul>
       <div className="service-card-foot">
-        <OfferPrice offer={SERVICE_OFFER[slug]} prefix className="block font-semibold t-primary" />
+        <OfferPrice offer={SERVICE_OFFER[slug]} className="block font-semibold t-primary" />
         <Link href={`/services/${slug}`} className="link-more" aria-label={`${t.services.index.details}: ${name}`}>
           {t.services.index.details} <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -241,7 +241,7 @@ function PricingTeaser() {
           {PRICE_TEASER.map((offer, index) => (
             <div key={offer} className="card price-tile reveal" style={{ "--d": index } as CSSProperties}>
               <p className="t-secondary">{t.common.offerNames[offer]}</p>
-              <OfferPrice offer={offer} prefix className="mt-6 block text-[1.7rem] font-semibold leading-tight tracking-tight t-primary" />
+              <OfferPrice offer={offer} className="mt-6 block text-[1.7rem] font-semibold leading-tight tracking-tight t-primary" />
             </div>
           ))}
         </div>

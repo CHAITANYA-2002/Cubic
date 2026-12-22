@@ -19,7 +19,7 @@ export const faq: Dict["faq"] = {
       items: [
         {
           q: "Combien coûte un projet ?",
-          a: "Chaque service a une fourchette publiée sur notre page Tarifs, affichée en INR, USD, EUR ou AED. Le prix de votre projet dépend du nombre de pages ou de fonctionnalités, des intégrations, des contenus et de la part de travail neuf par rapport à l'adaptation de l'existant. Après un appel gratuit, vous recevez une proposition écrite avec un prix fixe unique — pas une estimation qui gonfle.",
+          a: "Chaque service a un prix de départ publié sur notre page Tarifs, affiché en INR, USD, EUR ou AED. Il correspond à la version la plus simple. Votre prix final dépend du nombre de pages ou de fonctionnalités, des intégrations, des contenus et de la part de travail neuf par rapport à l'adaptation de l'existant. Après un appel gratuit, vous recevez une proposition écrite avec un prix fixe unique — pas une estimation qui gonfle.",
         },
         {
           q: "Pourquoi un prix fixe plutôt qu'un tarif horaire ?",

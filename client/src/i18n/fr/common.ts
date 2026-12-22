@@ -45,7 +45,7 @@ export const common: Dict["common"] = {
     fixed: "Prix fixe",
     onCall: "Devis après un appel gratuit",
     vatNote: "Hors GST / TVA, le cas échéant.",
-    estimateNote: "Les fourchettes indiquent où se situent la plupart des projets. Votre proposition fixe un prix unique.",
+    estimateNote: "Les prix de départ correspondent à la version la plus simple de chaque service. Le prix final dépend du périmètre, et votre proposition fixe un prix unique.",
   },
   trust: {
     fixedPrice: "Prix fixe, par écrit",

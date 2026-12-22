@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { CURRENCIES, DEFAULT_SITE, priceIn, siteSettingsSchema, type Currency, type OfferId, type SiteSettings } from "@shared/site";
+import { CURRENCIES, DEFAULT_SITE, isFixedPrice, priceIn, siteSettingsSchema, type Currency, type OfferId, type SiteSettings } from "@shared/site";
 
 const CURRENCY_KEY = "cubic.currency";
 
@@ -114,11 +114,9 @@ export function formatMoney(value: number, currency: Currency): string {
   return formatter.format(value);
 }
 
-/** Formatted range for an offer in the visitor's currency, e.g. "₹1,50,000 – ₹4,00,000". */
+/** An offer's price in the visitor's currency, e.g. "₹25,000". Starting price unless `fixed`. */
 export function useOfferPrice(offer: OfferId) {
   const { site, currency } = useSite();
   const price = site.prices[offer];
-  const [min, max] = priceIn(price, currency, site.fx);
-  const label = min === max ? formatMoney(min, currency) : `${formatMoney(min, currency)} – ${formatMoney(max, currency)}`;
-  return { label, from: formatMoney(min, currency), monthly: price.monthly, currency };
+  return { label: formatMoney(priceIn(price, currency, site.fx), currency), fixed: isFixedPrice(offer), monthly: price.monthly, currency };
 }

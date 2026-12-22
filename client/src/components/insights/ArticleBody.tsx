@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import type { OfferId } from "@shared/site";
 import type { Block, Section } from "@/data/insights";
 import { useI18n } from "@/i18n";
-import { useOfferPrice } from "@/lib/site";
+import { OfferPrice } from "@/components/site/blocks";
 
 const MARK = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
 
@@ -30,14 +30,10 @@ export function Inline({ text }: { text: string }) {
 
 function PriceRow({ offer }: { offer: OfferId }) {
   const { t } = useI18n();
-  const price = useOfferPrice(offer);
   return (
     <tr className="border-b border-[var(--line)] last:border-0">
       <th scope="row" className="py-3 pe-4 text-start font-medium t-primary">{t.common.offerNames[offer]}</th>
-      <td className="py-3 text-end t-secondary" dir="ltr">
-        {price.label}
-        {price.monthly && <span className="text-[0.85em]"> {t.common.price.perMonth}</span>}
-      </td>
+      <td className="py-3 text-end t-primary"><OfferPrice offer={offer} /></td>
     </tr>
   );
 }

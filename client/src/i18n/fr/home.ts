@@ -53,7 +53,7 @@ export const home: Dict["home"] = {
   pricing: {
     eyebrow: "Tarifs",
     title: "Des prix clairs, dans votre devise.",
-    subtitle: "Des fourchettes publiées pour chaque service. Votre proposition fixe un prix unique.",
+    subtitle: "Des prix de départ publiés pour chaque service. Votre proposition fixe un prix unique.",
     cta: "Voir tous les tarifs",
   },
   faq: {

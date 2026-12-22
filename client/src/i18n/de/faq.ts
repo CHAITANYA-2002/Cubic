@@ -19,7 +19,7 @@ export const faq: Dict["faq"] = {
       items: [
         {
           q: "Was kostet ein Projekt?",
-          a: "Für jede Leistung gibt es auf unserer Preisseite eine veröffentlichte Spanne in INR, USD, EUR oder AED. Wo Ihr Projekt darin liegt, hängt von der Anzahl der Seiten oder Funktionen, den Integrationen, den Inhalten und davon ab, wie viel der Arbeit neu entsteht und wie viel angepasst wird. Nach einem kostenlosen Gespräch erhalten Sie ein schriftliches Angebot mit einem Festpreis – keine Schätzung, die mitwächst.",
+          a: "Für jede Leistung gibt es auf unserer Preisseite einen veröffentlichten Startpreis in INR, USD, EUR oder AED. Er gilt für die kleinste Version. Ihr Endpreis hängt von der Anzahl der Seiten oder Funktionen, den Integrationen, den Inhalten und davon ab, wie viel der Arbeit neu entsteht und wie viel angepasst wird. Nach einem kostenlosen Gespräch erhalten Sie ein schriftliches Angebot mit einem Festpreis – keine Schätzung, die mitwächst.",
         },
         {
           q: "Warum Festpreis statt Stundensatz?",

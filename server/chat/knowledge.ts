@@ -3,7 +3,7 @@ import { projects } from "../../client/src/data/work";
 import { articleLines, articles } from "../../client/src/data/insights";
 import { agentLaunch } from "../../client/src/data/agent-launch";
 import type { KbEntry } from "../../shared/crm";
-import { OFFER_IDS, type SiteSettings } from "../../shared/site";
+import { OFFER_IDS, isFixedPrice, type SiteSettings } from "../../shared/site";
 
 // Everything the chatbot may say comes from here: the English website copy (the single source the
 // other four languages are translated from), live site settings, and answers the owner adds.
@@ -50,14 +50,14 @@ function priceChunk(site: SiteSettings): Chunk {
     const price = site.prices[id];
     const per = price.monthly ? " per month" : "";
     const timeline = id === "diagnostic" ? "1 week" : en.pricing.offers[id as keyof typeof en.pricing.offers]?.timeline ?? "";
-    const range = (a: number, b: number, f: (n: number) => string) => (a === b ? f(a) : `${f(a)}–${f(b)}`);
-    return `${en.common.offerNames[id]}: ${range(price.inr[0], price.inr[1], inr)}${per} in India; ${range(price.usd[0], price.usd[1], usd)}${per} internationally (EUR and AED are converted from USD)${timeline ? `; timeline ${timeline}` : ""}.`;
+    const from = isFixedPrice(id) ? "" : "from ";
+    return `${en.common.offerNames[id]}: ${from}${inr(price.inr)}${per} in India; ${from}${usd(price.usd)}${per} internationally (EUR and AED are converted from USD)${timeline ? `; timeline ${timeline}` : ""}.`;
   });
   return {
     id: "prices",
     title: "Price list",
     core: true,
-    text: `Published price ranges (every project gets one fixed price in a written proposal):\n${lines.join("\n")}\nPayment: 40% to start, 30% at the midpoint, 30% on delivery. Retainers are billed monthly in advance. GST is added for Indian clients where applicable.`,
+    text: `Published starting prices for the smallest version of each service (larger scope costs more; every project gets one fixed price in a written proposal):\n${lines.join("\n")}\nPayment: 40% to start, 30% at the midpoint, 30% on delivery. Retainers are billed monthly in advance. GST is added for Indian clients where applicable.`,
   };
 }
 

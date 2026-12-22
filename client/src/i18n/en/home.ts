@@ -51,7 +51,7 @@ export const home = {
   pricing: {
     eyebrow: "Pricing",
     title: "Clear prices, in your currency.",
-    subtitle: "Published ranges for every service. Your proposal names one fixed number.",
+    subtitle: "Published starting prices for every service. Your proposal names one fixed number.",
     cta: "See full pricing",
   },
   faq: {

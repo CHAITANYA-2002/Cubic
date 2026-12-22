@@ -40,9 +40,9 @@ export const websiteCostIndia: Article = {
     {
       heading: "What we charge, in the open",
       blocks: [
-        { type: "p", text: "Most studios ask you to “get in touch for a quote”. Our ranges are published on the [pricing page](/pricing), and the table below reads from the same live price list:" },
+        { type: "p", text: "Most studios ask you to “get in touch for a quote”. Our starting prices are published on the [pricing page](/pricing), and the table below reads from the same live price list:" },
         { type: "prices", offers: ["landing", "website", "webapp", "ai", "care"] },
-        { type: "note", text: "These are ranges. Every project gets one fixed price in a written proposal before any work starts, and you pay in three milestones: 40% to start, 30% at the midpoint, 30% on delivery." },
+        { type: "note", text: "These are starting prices for the smallest version of each build. More pages, features or integrations cost more. Every project gets one fixed price in a written proposal before any work starts, and you pay in three milestones: 40% to start, 30% at the midpoint, 30% on delivery." },
       ],
     },
     {

@@ -36,7 +36,7 @@ export default function ServiceDetail() {
           <aside className="card-accent rise rise-3 h-fit">
             <p className="text-sm font-medium t-secondary">{t.services.detail.priceTitle}</p>
             <OfferPrice offer={SERVICE_OFFER[slug]} className="mt-2 block text-3xl font-semibold tracking-tight t-primary" />
-            <p className="mt-1 text-xs t-secondary">{t.common.price.fixed} · {t.common.price.vatNote}</p>
+            <p className="mt-1 text-xs t-secondary">{t.common.price.vatNote}</p>
             <p className="mt-5 text-sm font-medium t-secondary">{t.services.detail.timelineTitle}</p>
             <p className="mt-1 font-semibold t-primary">{item.timeline}</p>
             <div className="my-5 h-px bg-[var(--line)]" />

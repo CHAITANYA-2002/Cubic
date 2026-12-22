@@ -154,13 +154,14 @@ export function FaqList({ items }: { items: Array<{ q: string; a: string }> }) {
   );
 }
 
-export function OfferPrice({ offer, prefix = false, className = "" }: { offer: OfferId; prefix?: boolean; className?: string }) {
+/** "From ₹25,000 / month". Offers sold at one set price drop the "From". */
+export function OfferPrice({ offer, className = "" }: { offer: OfferId; className?: string }) {
   const { t } = useI18n();
   const price = useOfferPrice(offer);
   return (
     <span className={className}>
       {/* Only the amount is forced left-to-right, so "From" and "/ month" sit correctly in RTL. */}
-      {prefix && `${t.common.price.from} `}<bdi dir="ltr">{prefix ? price.from : price.label}</bdi>
+      {!price.fixed && <span className="text-[0.85em] font-normal t-secondary">{t.common.price.from} </span>}<bdi dir="ltr">{price.label}</bdi>
       {price.monthly && <span className="text-[0.85em] font-normal t-secondary"> {t.common.price.perMonth}</span>}
     </span>
   );

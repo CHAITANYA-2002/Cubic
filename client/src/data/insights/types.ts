@@ -8,7 +8,7 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
-  /** Live price ranges from the site settings, so articles never disagree with /pricing. */
+  /** Live starting prices from the site settings, so articles never disagree with /pricing. */
   | { type: "prices"; offers: OfferId[] }
   | { type: "note"; text: string }
   /** An image from /public with alt text for screen readers and an optional visible caption. */

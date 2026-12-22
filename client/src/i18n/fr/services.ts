@@ -6,7 +6,7 @@ export const services: Dict["services"] = {
     metaDescription: "Sites web, applications web sur mesure, agents IA et automatisation, marketing digital, design UI/UX et maintenance. Prix publiés en INR, USD, EUR et AED.",
     eyebrow: "Services",
     title: "Sites web, logiciels et IA qui travaillent vraiment pour vous.",
-    subtitle: "Chaque service a une fourchette de prix publiée, un devis fixe par écrit et des réalisations en ligne que vous pouvez ouvrir dès aujourd'hui.",
+    subtitle: "Chaque service a un prix de départ publié, un devis fixe par écrit et des réalisations en ligne que vous pouvez ouvrir dès aujourd'hui.",
     forWho: "Pour qui",
     youGet: "Ce que vous obtenez",
     includes: "Inclus",

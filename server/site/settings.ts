@@ -30,13 +30,12 @@ export async function loadSite(db: D1Database): Promise<SiteSettings> {
   }
 }
 
-/** Schema check plus the rules the schema cannot express: min ≤ max and every offer priced. */
+/** Schema check plus the rule the schema cannot express: every offer has a price in both currencies. */
 export function validateSite(body: unknown): SiteSettings {
   const site = siteSettingsSchema.parse(body);
   OFFER_IDS.forEach((id) => {
     const price = site.prices[id];
-    if (!price) throw new HttpError(400, `Add a price for "${id}".`);
-    if (price.inr[0] > price.inr[1] || price.usd[0] > price.usd[1]) throw new HttpError(400, `"${id}": the minimum cannot be above the maximum.`);
+    if (!price || price.inr < 1 || price.usd < 1) throw new HttpError(400, `Add an INR and a USD price for "${id}".`);
   });
   return site;
 }

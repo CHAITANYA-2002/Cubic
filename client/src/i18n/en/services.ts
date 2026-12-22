@@ -4,7 +4,7 @@ export const services = {
     metaDescription: "Websites, custom web applications, AI agents and automation, digital marketing systems, UI/UX design and care plans. Published prices in INR, USD, EUR and AED.",
     eyebrow: "Services",
     title: "Websites, software and AI that do real work.",
-    subtitle: "Every service has a published price range, a fixed quote in writing, and live work you can open today.",
+    subtitle: "Every service has a published starting price, a fixed quote in writing, and live work you can open today.",
     forWho: "Who it's for",
     youGet: "What you get",
     includes: "Included",

@@ -45,7 +45,7 @@ export const common: Dict["common"] = {
     fixed: "Festpreis",
     onCall: "Angebot nach kostenlosem Gespräch",
     vatNote: "Zzgl. GST / USt., sofern anfallend.",
-    estimateNote: "Die Spannen zeigen, wo die meisten Projekte liegen. Ihr Angebot nennt einen festen Betrag.",
+    estimateNote: "Startpreise gelten für die kleinste Version jeder Leistung. Der Endpreis hängt vom Umfang ab, und Ihr Angebot nennt einen festen Betrag.",
   },
   trust: {
     fixedPrice: "Festpreis, schriftlich vereinbart",

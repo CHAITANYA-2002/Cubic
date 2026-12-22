@@ -43,7 +43,7 @@ export const common = {
     fixed: "Fixed price",
     onCall: "Quoted after a free call",
     vatNote: "Excludes GST / VAT where applicable.",
-    estimateNote: "Ranges show where most projects land. Your proposal names one fixed number.",
+    estimateNote: "Starting prices are for the smallest version of each service. The final price depends on scope, and your proposal names one fixed number.",
   },
   trust: {
     fixedPrice: "Fixed price, in writing",

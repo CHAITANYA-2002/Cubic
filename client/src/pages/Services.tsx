@@ -18,7 +18,7 @@ function ServiceRow({ slug, index }: { slug: ServiceSlug; index: number }) {
         <p className="mt-8 text-sm font-semibold t-primary">{t.services.index.includes}</p>
         <CheckList className="mt-4" items={item.deliverables.slice(0, 4).map((d) => d.title)} />
         <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <OfferPrice offer={SERVICE_OFFER[slug]} prefix className="text-xl font-semibold tracking-tight t-primary" />
+          <OfferPrice offer={SERVICE_OFFER[slug]} className="text-xl font-semibold tracking-tight t-primary" />
           <span className="text-sm t-muted">{t.services.detail.timelineTitle}: {item.timeline}</span>
         </div>
         <MoreLink href={`/services/${slug}`} className="mt-4">{t.services.index.details}</MoreLink>

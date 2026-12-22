@@ -20,11 +20,16 @@ export const OFFER_IDS = [
 export type OfferId = (typeof OFFER_IDS)[number];
 
 const amount = z.coerce.number().int().min(0).max(1_000_000_000);
-const range = z.tuple([amount, amount]);
 
+/** Offers sold at one set price. Every other offer publishes a starting price ("From …"). */
+const FIXED_PRICE_OFFERS: ReadonlySet<OfferId> = new Set<OfferId>(["diagnostic"]);
+export const isFixedPrice = (offer: OfferId) => FIXED_PRICE_OFFERS.has(offer);
+
+// One number per market: the starting price. There is no published maximum, so a larger scope is
+// never "above the range". Internal quoting ranges live in firm/playbooks/pricing.md only.
 export const offerPriceSchema = z.object({
-  inr: range,
-  usd: range,
+  inr: amount,
+  usd: amount,
   monthly: z.boolean().default(false),
 });
 
@@ -61,9 +66,10 @@ export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 export type OfferPrice = z.infer<typeof offerPriceSchema>;
 export type Testimonial = z.infer<typeof testimonialSchema>;
 
-// INR mirrors firm/playbooks/pricing.md Part 2: about 10% below the going rate for Indian
-// small and mid-size agencies (researched November 2026). USD is the Tier C sheet — a draft
-// that the principal approves or edits in /admin/site before it goes in front of foreign buyers.
+// Starting prices. INR mirrors firm/playbooks/pricing.md Part 2: what Indian freelancers and small
+// studios publish as their own "starting from" price (researched December 2026; sources are listed
+// there). USD is the international card, benchmarked the same way. The ai price and the diagnostic
+// match AGENT_LAUNCH_PRICES in client/src/data/agent-launch.ts, so change those together.
 export const DEFAULT_SITE: SiteSettings = {
   email: "chaitanyakhurana10@gmail.com",
   phone: "+91 79769 89699",
@@ -73,15 +79,15 @@ export const DEFAULT_SITE: SiteSettings = {
   socials: { linkedin: "https://www.linkedin.com/in/chaitanya-khurana10/", instagram: "", github: "https://github.com/CHAITANYA-2002", x: "" },
   fx: { EUR: 0.92, AED: 3.67 },
   prices: {
-    diagnostic: { inr: [35_000, 35_000], usd: [1_200, 1_200], monthly: false },
-    landing: { inr: [36_000, 135_000], usd: [3_000, 6_000], monthly: false },
-    website: { inr: [67_500, 225_000], usd: [7_500, 18_000], monthly: false },
-    webapp: { inr: [315_000, 1_350_000], usd: [18_000, 50_000], monthly: false },
-    ai: { inr: [135_000, 540_000], usd: [10_000, 35_000], monthly: false },
-    uiux: { inr: [90_000, 450_000], usd: [6_000, 20_000], monthly: false },
-    marketing: { inr: [31_500, 90_000], usd: [2_000, 5_000], monthly: true },
-    care: { inr: [13_500, 36_000], usd: [1_500, 3_500], monthly: true },
-    fractional: { inr: [150_000, 300_000], usd: [6_000, 12_000], monthly: true },
+    diagnostic: { inr: 15_000, usd: 1_200, monthly: false },
+    landing: { inr: 15_000, usd: 500, monthly: false },
+    website: { inr: 25_000, usd: 1_200, monthly: false },
+    webapp: { inr: 75_000, usd: 5_000, monthly: false },
+    ai: { inr: 30_000, usd: 5_000, monthly: false },
+    uiux: { inr: 25_000, usd: 1_500, monthly: false },
+    marketing: { inr: 15_000, usd: 500, monthly: true },
+    care: { inr: 4_000, usd: 100, monthly: true },
+    fractional: { inr: 40_000, usd: 1_200, monthly: true },
   },
   testimonials: [],
   acceptingProjects: true,
@@ -92,10 +98,9 @@ const niceRound = (value: number) => {
   return Math.round(value / step) * step;
 };
 
-/** Price range for an offer in the requested currency. EUR and AED are derived from USD. */
-export function priceIn(price: OfferPrice, currency: Currency, fx: SiteSettings["fx"]): [number, number] {
+/** Price of an offer in the requested currency. EUR and AED are derived from USD. */
+export function priceIn(price: OfferPrice, currency: Currency, fx: SiteSettings["fx"]): number {
   if (currency === "INR") return price.inr;
   if (currency === "USD") return price.usd;
-  const rate = fx[currency];
-  return [niceRound(price.usd[0] * rate), niceRound(price.usd[1] * rate)];
+  return niceRound(price.usd * fx[currency]);
 }
