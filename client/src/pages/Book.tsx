@@ -36,7 +36,7 @@ function BookingForm({ start, channels, onDone, onChange }: { start: string; cha
     <form method="post" onSubmit={submit} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] p-4">
         <p className="flex items-center gap-2 font-medium t-primary"><CalendarCheck className="h-5 w-5" aria-hidden="true" />{formatSlot(start, intl)}</p>
-        <button type="button" onClick={onChange} className="text-sm underline t-secondary">{b.change}</button>
+        <button type="button" onClick={onChange} className="inline-flex min-h-11 items-center px-1 text-sm underline t-secondary">{b.change}</button>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -64,7 +64,7 @@ function BookingForm({ start, channels, onDone, onChange }: { start: string; cha
         <legend className="mb-2 text-sm font-medium t-primary">{b.channel}</legend>
         <div className="flex flex-wrap gap-2">
           {channels.map((channel, index) => (
-            <label key={channel} className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm t-secondary has-[:checked]:border-[var(--t-primary)] has-[:checked]:t-primary">
+            <label key={channel} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm t-secondary has-[:checked]:border-[var(--t-primary)] has-[:checked]:t-primary">
               <input type="radio" name="channel" value={channel} defaultChecked={index === 0} className="sr-only" />
               {channel}
             </label>

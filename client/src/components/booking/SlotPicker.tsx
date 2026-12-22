@@ -69,7 +69,7 @@ export function SlotPicker({ slots, value, onPick }: { slots: string[]; value: s
               type="button"
               aria-pressed={iso === value}
               onClick={() => onPick(iso)}
-              className={`rounded-xl border px-2 py-2.5 text-sm font-medium transition-colors ${iso === value ? "border-transparent bg-[var(--btn-bg)] text-[var(--btn-fg)]" : "border-[var(--line)] t-primary hover:border-[var(--line-strong)]"}`}
+              className={`min-h-11 rounded-xl border px-2 py-2.5 text-sm font-medium transition-colors ${iso === value ? "border-transparent bg-[var(--btn-bg)] text-[var(--btn-fg)]" : "border-[var(--line)] t-primary hover:border-[var(--line-strong)]"}`}
               dir="ltr"
             >
               {new Date(iso).toLocaleTimeString(intl, { hour: "numeric", minute: "2-digit" })}

@@ -15,7 +15,7 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
   };
 
   const selectClass =
-    "min-h-11 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2 text-sm t-secondary hover:border-[var(--line-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand)]";
+    "min-h-11 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2 text-base t-secondary lg:text-sm hover:border-[var(--line-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand)]";
 
   return (
     <div className={`flex items-center gap-2 ${compact ? "" : "text-sm"}`}>
@@ -44,7 +44,7 @@ export function CurrencySelect({ id, visibleLabel = false }: { id: string; visib
   return (
     <div className="flex items-center gap-3">
       <label className={visibleLabel ? "text-sm font-medium t-secondary" : "sr-only"} htmlFor={id}>{t.common.prefs.currency}</label>
-      <select id={id} className="min-h-11 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-sm t-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
+      <select id={id} className="min-h-11 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-base t-primary focus-visible:outline lg:text-sm focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
         value={currency} onChange={(event) => setCurrency(event.target.value as Currency)}>
         {CURRENCIES.map((code) => <option key={code} value={code}>{code}</option>)}
       </select>
