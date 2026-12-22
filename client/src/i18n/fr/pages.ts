@@ -242,3 +242,56 @@ export const work: Dict["work"] = {
     },
   },
 };
+
+export const built: Dict["built"] = {
+  metaTitle: "Conçu en interne — notre produit et nos systèmes | CubicTech",
+  metaDescription: "Briefcase, notre application privée d'analyse juridique par IA ; l'assistant, la prise de rendez-vous et le portail client de ce site ; et des démos produit sur données fictives que nous adaptons.",
+  eyebrow: "Conçu en interne",
+  title: "Des logiciels que nous construisons pour nous-mêmes. Ouvrez-les et jugez.",
+  subtitle: "Notre propre produit, les systèmes qui font tourner ce site et des démos produit sur données fictives que nous adaptons pour nos clients. Les projets clients sont sur la page Réalisations.",
+  want: {
+    title: "Vous voulez cela pour votre entreprise ?",
+    text: "Un appel gratuit de 30 minutes avec la personne qui le construirait.",
+  },
+  products: {
+    eyebrow: "Nos propres produits",
+    title: "Fait par le studio, pas pour un client.",
+    subtitle: "Un produit que nous avons conçu et construit nous-mêmes, de bout en bout.",
+    badge: "Notre produit",
+    facts: {
+      briefcase: ["Application de bureau Windows", "IA locale : rien n'est envoyé en ligne", "Produit privé, pas open source"],
+    },
+    walkthrough: "Demander une démonstration",
+    article: "Comment ça marche",
+  },
+  system: {
+    eyebrow: "Le système derrière ce site",
+    title: "Ce site tourne sur des logiciels que nous avons construits.",
+    subtitle: "Le même type de systèmes que nous construisons pour nos clients. Vous pouvez en utiliser deux dès maintenant.",
+    items: {
+      assistant: {
+        title: "Assistant IA",
+        text: "« Posez-nous vos questions » sur chaque page. Il répond uniquement à partir de nos pages publiées et de notre grille tarifaire, passe la main à une personne quand il ne sait pas, et a des plafonds quotidiens pour qu'un bug ou un visiteur abusif ne fasse pas exploser la facture.",
+        note: "Essayez : ouvrez « Posez-nous vos questions » sur cette page.",
+      },
+      booking: {
+        title: "Prise de rendez-vous",
+        text: "Choisissez un créneau pour un appel gratuit de 30 minutes, voyez les créneaux libres dans votre fuseau horaire et recevez une invitation calendrier. Un lien privé permet de déplacer ou d'annuler, et un même créneau ne peut pas être réservé deux fois.",
+        note: "Essayez : réservez un appel gratuit.",
+      },
+      portal: {
+        title: "Portail client",
+        text: "Chaque client dispose d'un portail de projet privé avec les jalons, les comptes rendus hebdomadaires écrits, les devis et les factures. Il s'ouvre depuis un lien privé, sans mot de passe à retenir.",
+        note: "Privé pour chaque client, donc sans démo publique.",
+      },
+    },
+  },
+  demos: {
+    eyebrow: "Des points de départ que nous adaptons",
+    title: "Des démos produit à ouvrir dès aujourd'hui.",
+    subtitle: "Chacune tourne sur des données fictives pour que vous testiez chaque fonction sans risque. Nous partons de la plus proche et la construisons autour de votre activité.",
+    sample: "Fonctionne sur données fictives",
+    buildMine: "Construire la mienne",
+  },
+  clientWork: "Vous cherchez les projets clients ?",
+};

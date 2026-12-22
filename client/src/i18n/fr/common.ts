@@ -11,6 +11,7 @@ export const common: Dict["common"] = {
     agentLaunch: "Agent Launch",
     services: "Services",
     work: "Réalisations",
+    built: "Conçu en interne",
     pricing: "Tarifs",
     about: "À propos",
     insights: "Articles",

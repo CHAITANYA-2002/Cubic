@@ -56,6 +56,7 @@ export function Footer() {
 
         <Column title={t.common.footer.company}>
           <li><Link href="/work" className={linkClass}>{t.common.nav.work}</Link></li>
+          <li><Link href="/built" className={linkClass}>{t.common.nav.built}</Link></li>
           <li><Link href="/pricing" className={linkClass}>{t.common.nav.pricing}</Link></li>
           <li><Link href="/agent-launch" className={linkClass}>{t.common.nav.agentLaunch}</Link></li>
           <li><Link href="/about" className={linkClass}>{t.common.nav.about}</Link></li>

@@ -242,3 +242,56 @@ export const work: Dict["work"] = {
     },
   },
 };
+
+export const built: Dict["built"] = {
+  metaTitle: "Eigenentwicklungen — unser Produkt und unsere Systeme | CubicTech",
+  metaDescription: "Briefcase, unsere private KI-App für juristische Dokumentprüfung; Assistent, Terminbuchung und Kundenportal dieser Website; und Produktdemos mit Beispieldaten, die wir anpassen.",
+  eyebrow: "Eigenentwicklungen",
+  title: "Software, die wir für uns selbst bauen. Öffnen Sie sie und urteilen Sie selbst.",
+  subtitle: "Unser eigenes Produkt, die Systeme hinter dieser Website und Produktdemos mit Beispieldaten, die wir für Kunden anpassen. Kundenprojekte finden Sie unter Referenzen.",
+  want: {
+    title: "Möchten Sie das für Ihr Unternehmen?",
+    text: "Ein kostenloses 30-Minuten-Gespräch mit der Person, die es bauen würde.",
+  },
+  products: {
+    eyebrow: "Unsere eigenen Produkte",
+    title: "Vom Studio gebaut, nicht für einen Kunden.",
+    subtitle: "Ein Produkt, das wir von Anfang bis Ende selbst entworfen und gebaut haben.",
+    badge: "Unser Produkt",
+    facts: {
+      briefcase: ["Desktop-App für Windows", "Lokale KI: nichts wird online gesendet", "Privates Produkt, nicht Open Source"],
+    },
+    walkthrough: "Vorführung anfragen",
+    article: "So funktioniert es",
+  },
+  system: {
+    eyebrow: "Das System hinter dieser Website",
+    title: "Diese Website läuft auf Software, die wir gebaut haben.",
+    subtitle: "Dieselbe Art von Systemen, die wir für Kunden bauen. Zwei davon können Sie sofort nutzen.",
+    items: {
+      assistant: {
+        title: "KI-Assistent",
+        text: "„Fragen Sie uns“ auf jeder Seite. Er antwortet nur aus unseren veröffentlichten Seiten und der Preisliste, übergibt an einen Menschen, wenn er etwas nicht weiß, und hat Tageslimits, damit ein Fehler oder ein missbräuchlicher Besucher keine hohe Rechnung verursacht.",
+        note: "Ausprobieren: Öffnen Sie „Fragen Sie uns“ auf dieser Seite.",
+      },
+      booking: {
+        title: "Terminbuchung",
+        text: "Wählen Sie einen Termin für ein kostenloses 30-Minuten-Gespräch, sehen Sie freie Zeiten in Ihrer Zeitzone und erhalten Sie eine Kalendereinladung. Über einen privaten Link verschieben oder stornieren Sie, und derselbe Termin kann nicht zweimal gebucht werden.",
+        note: "Ausprobieren: kostenloses Gespräch buchen.",
+      },
+      portal: {
+        title: "Kundenportal",
+        text: "Jeder Kunde erhält ein privates Projektportal mit Meilensteinen, schriftlichen Wochenberichten, Angeboten und Rechnungen. Es öffnet sich über einen privaten Link, ohne Passwort, das man sich merken muss.",
+        note: "Für jeden Kunden privat, daher gibt es keine öffentliche Demo.",
+      },
+    },
+  },
+  demos: {
+    eyebrow: "Ausgangspunkte, die wir anpassen",
+    title: "Produktdemos, die Sie heute öffnen können.",
+    subtitle: "Jede läuft mit Beispieldaten, damit Sie jede Funktion gefahrlos testen können. Wir starten mit der passendsten und bauen sie um Ihr Unternehmen herum.",
+    sample: "Läuft mit Beispieldaten",
+    buildMine: "Für mich bauen",
+  },
+  clientWork: "Sie suchen Kundenprojekte?",
+};

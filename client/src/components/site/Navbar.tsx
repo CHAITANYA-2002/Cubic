@@ -8,6 +8,8 @@ import { Preferences } from "./Preferences";
 const LINKS = [
   { href: "/services", key: "services" },
   { href: "/work", key: "work" },
+  // Desktop bar shows it from xl up (it overflows at lg in longer languages); always in the mobile menu.
+  { href: "/built", key: "built", wideOnly: true },
   { href: "/pricing", key: "pricing" },
   // Desktop bar shows it only from 1280px so the bar never wraps; the mobile menu always lists it.
   { href: "/agent-launch", key: "agentLaunch", wideOnly: true },

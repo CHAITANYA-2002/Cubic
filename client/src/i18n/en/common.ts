@@ -9,6 +9,7 @@ export const common = {
     agentLaunch: "Agent Launch",
     services: "Services",
     work: "Work",
+    built: "Built in-house",
     pricing: "Pricing",
     about: "About",
     insights: "Insights",

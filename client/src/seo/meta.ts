@@ -233,6 +233,7 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
     ]);
   }
   if (path === "/work") return page(t.work.metaTitle, t.work.metaDescription, [workList(t, locale)], [{ name: t.common.nav.work, path }]);
+  if (path === "/built") return page(t.built.metaTitle, t.built.metaDescription, [], [{ name: t.common.nav.built, path }]);
   if (path === "/pricing") return page(t.pricing.metaTitle, t.pricing.metaDescription, [], [{ name: t.common.nav.pricing, path }]);
   if (path === "/about") return page(t.about.metaTitle, t.about.metaDescription, [], [{ name: t.common.nav.about, path }]);
   if (path === "/contact") return page(t.contact.metaTitle, t.contact.metaDescription, [], [{ name: t.common.nav.contact, path }]);
@@ -277,6 +278,7 @@ export const PUBLIC_PATHS = [
   "/services",
   ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   "/work",
+  "/built",
   "/pricing",
   AGENT_LAUNCH_PATH,
   "/about",
