@@ -656,3 +656,78 @@
 /* From 1280px the header has room: keep the Book button on one line (.public-site .btn allows
    wrapping elsewhere, which the narrower 1024-1279 bar still needs in longer languages). */
 @media (min-width: 1280px) { .site-navbar .btn { white-space: nowrap; } }
+
+/* ---------- Agent Launch: launchable systems, flow, flagship ---------- */
+.launch-row {
+  display: grid;
+  gap: 2rem;
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .launch-row { grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: start; padding: 2.75rem; }
+  .launch-row-flip .launch-media { order: 2; }
+  .launch-media { position: sticky; top: 7rem; }
+}
+.launch-media { display: grid; gap: 0.75rem; }
+.launch-shot {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--card-radius) - 0.35rem);
+  border: 1px solid var(--line);
+  background: var(--bg-primary);
+}
+.launch-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .launch-shot img { transition: scale 0.8s var(--ease-out); }
+  .launch-shot:hover img { scale: 1.03; }
+}
+.launch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--t-primary);
+}
+.launch-price { font-size: 0.875rem; font-weight: 600; color: var(--brand); }
+.theme-light .launch-price { color: var(--t-primary); }
+.launch-demo { padding-top: 1rem; border-top: 1px solid var(--line); }
+.launch-flow { display: grid; gap: 1rem; counter-reset: flow; }
+@media (min-width: 768px) { .launch-flow { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .launch-flow { grid-template-columns: repeat(4, 1fr); } }
+.launch-flow-step {
+  position: relative;
+  padding: 1.75rem;
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.launch-flow-num {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--t-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1024px) {
+  .launch-flow-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.85rem;
+    inset-inline-end: -1rem;
+    width: 1rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+}
+.launch-flagship { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 1024px) { .launch-flagship { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }

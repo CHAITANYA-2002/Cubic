@@ -1,12 +1,66 @@
+import type { CSSProperties } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Check, MessageSquareText, Workflow, X, type LucideIcon } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { CheckList, FaqList, MoreLink, PageHero, SectionHeader } from "@/components/site/blocks";
 import { ContactForm } from "@/components/ContactForm";
-import { agentLaunch as a } from "@/data/agent-launch";
+import { agentLaunch as a, type LaunchSystem } from "@/data/agent-launch";
 import { useI18n } from "@/i18n";
 
 type Tier = typeof a.tiers.core;
+
+const SYSTEM_ICON: Record<LaunchSystem["key"], LucideIcon> = {
+  frontdesk: MessageSquareText,
+  operations: Workflow,
+  revenue: BarChart3,
+};
+
+/** One launchable system: what it is, what it does, what changes, and its live demo(s). */
+function SystemRow({ system, index }: { system: LaunchSystem; index: number }) {
+  const Icon = SYSTEM_ICON[system.key];
+  const media = system.demos.length > 1 ? "launch-media launch-media-pair" : "launch-media";
+  return (
+    <article className={`launch-row reveal ${index % 2 ? "launch-row-flip" : ""}`} aria-labelledby={`launch-${system.key}`}>
+      <div className={media}>
+        {system.demos.map((demo) => (
+          <a key={demo.url} href={demo.url} target="_blank" rel="noopener noreferrer" className="launch-shot" tabIndex={-1} aria-hidden="true">
+            <img src={demo.image} alt="" width={1280} height={800} loading="lazy" decoding="async" />
+          </a>
+        ))}
+      </div>
+      <div className="launch-copy">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="launch-chip"><Icon className="h-4 w-4" aria-hidden="true" />{system.label}</span>
+          <span className="launch-price">{a.launch.price}</span>
+        </div>
+        <h3 id={`launch-${system.key}`} className="display-3 mt-5">{system.title}</h3>
+        <p className="lead mt-4">{system.text}</p>
+        <div className="mt-7 grid gap-7 md:grid-cols-2">
+          <div>
+            <p className="label mb-3">{a.launch.doesTitle}</p>
+            <CheckList items={system.does} />
+          </div>
+          <div>
+            <p className="label mb-3">{a.launch.changesTitle}</p>
+            <p className="t-secondary">{system.changes}</p>
+            <p className="mt-3 text-sm t-muted">{system.fit}</p>
+          </div>
+        </div>
+        <ul className="mt-7 space-y-4">
+          {system.demos.map((demo) => (
+            <li key={demo.url} className="launch-demo">
+              <p className="font-semibold t-primary">{demo.name} <span className="font-normal t-muted">· {demo.text}</span></p>
+              <p className="mt-1 text-sm t-secondary"><strong className="t-primary">{a.launch.tryThis}:</strong> {demo.tryThis}</p>
+              <a href={demo.url} target="_blank" rel="noopener noreferrer" className="link-more">
+                {a.launch.open}<span className="sr-only"> — {demo.name}</span> <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
 
 function TierCard({ tier, featured = false }: { tier: Tier; featured?: boolean }) {
   return (
@@ -47,10 +101,57 @@ export default function AgentLaunch() {
         {locale !== "en" && <p className="mb-6 rounded-md bg-[var(--bg-subtle)] p-3 text-sm t-secondary" dir="auto">{a.englishNote}</p>}
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/book" className="btn btn-primary btn-lg">{a.hero.primaryCta}</Link>
-          <a href="#tiers" className="btn btn-ghost btn-lg">{a.hero.secondaryCta}</a>
+          <a href="#launch" className="btn btn-ghost btn-lg">{a.hero.secondaryCta}</a>
           <MoreLink href="#describe">{a.hero.asyncCta}</MoreLink>
         </div>
       </PageHero>
+
+      <section id="launch" className="section-pad pt-0 scroll-mt-20">
+        <div className="container-w">
+          <SectionHeader eyebrow={a.launch.eyebrow} title={a.launch.title} subtitle={a.launch.subtitle} />
+          <div className="space-y-6">
+            {a.launch.systems.map((system, index) => <SystemRow key={system.key} system={system} index={index} />)}
+          </div>
+          <p className="mt-6 t-secondary">{a.launch.chatNote}</p>
+        </div>
+      </section>
+
+      <section className="theme-light section-pad">
+        <div className="container-w">
+          <SectionHeader eyebrow={a.flow.eyebrow} title={a.flow.title} subtitle={a.flow.subtitle} />
+          <ol className="launch-flow">
+            {a.flow.steps.map((step, index) => (
+              <li key={step.title} className="launch-flow-step reveal" style={{ "--d": index } as CSSProperties}>
+                <span className="launch-flow-num" aria-hidden="true">{index + 1}</span>
+                <p className="label mt-5">{step.system}</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight t-primary">{step.title}</h3>
+                <p className="mt-2 t-secondary">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 t-secondary">{a.flow.note} <a href="#tiers" className="underline underline-offset-4 t-primary">{a.flow.tiersLink}</a></p>
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="container-w">
+          <div className="launch-flagship reveal">
+            <a href={a.flagship.url} target="_blank" rel="noopener noreferrer" className="launch-shot" tabIndex={-1} aria-hidden="true">
+              <img src={a.flagship.image} alt="" width={1280} height={800} loading="lazy" decoding="async" />
+            </a>
+            <div>
+              <p className="label mb-3">{a.flagship.eyebrow}</p>
+              <h2 className="display-2">{a.flagship.title}</h2>
+              <p className="mt-5 text-sm font-medium t-muted">{a.flagship.label}</p>
+              <h3 className="mt-1 text-2xl font-semibold tracking-tight t-primary">{a.flagship.name}</h3>
+              <p className="lead mt-4">{a.flagship.text}</p>
+              <CheckList items={a.flagship.points} className="mt-6" />
+              <p className="mt-6 text-sm t-secondary"><strong className="t-primary">{a.launch.tryThis}:</strong> {a.flagship.tryThis}</p>
+              <MoreLink href={a.flagship.url} external className="mt-2">{a.flagship.open}</MoreLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section-pad pt-0">
         <div className="container-w grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
@@ -112,29 +213,6 @@ export default function AgentLaunch() {
             <Timeline title={a.how.plusTitle} steps={a.how.plus} />
           </div>
           <p className="mt-6 text-sm t-muted">{a.how.delayNote}</p>
-        </div>
-      </section>
-
-      <section className="theme-light section-pad">
-        <div className="container-w">
-          <SectionHeader eyebrow={a.proof.eyebrow} title={a.proof.title} subtitle={a.proof.subtitle} />
-          <ul className="grid gap-5 lg:grid-cols-3">
-            {a.proof.cards.map((card) => (
-              <li key={card.slug} className="card reveal flex flex-col overflow-hidden">
-                <img src={card.image} alt={card.name} width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="label mb-3">{card.kind === "client" ? a.proof.clientLabel : a.proof.demoLabel}</p>
-                  <h3 className="text-xl font-semibold tracking-tight t-primary">{card.name}</h3>
-                  <p className="mt-2 t-secondary">{card.text}</p>
-                  <p className="mt-4 text-sm t-secondary"><strong className="t-primary">{a.proof.tryThis}:</strong> {card.tryThis}</p>
-                  <a href={card.url} target="_blank" rel="noopener noreferrer" className="link-more mt-auto pt-5">
-                    {a.proof.open} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 t-secondary">{a.proof.chatNote} {a.proof.closing}</p>
         </div>
       </section>
 
