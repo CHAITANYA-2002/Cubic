@@ -9,6 +9,8 @@ const LINKS = [
   { href: "/services", key: "services" },
   { href: "/work", key: "work" },
   { href: "/pricing", key: "pricing" },
+  // Desktop bar shows it only from 1280px so the bar never wraps; the mobile menu always lists it.
+  { href: "/agent-launch", key: "agentLaunch", wideOnly: true },
   { href: "/insights", key: "insights" },
   { href: "/about", key: "about" },
   { href: "/faq", key: "faq" },
@@ -53,7 +55,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={isActive(location, link.href) ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center px-3 text-[0.84rem] transition-colors ${
+              className={`${"wideOnly" in link ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-3 text-[0.84rem] transition-colors ${
                 isActive(location, link.href) ? "t-primary" : "t-secondary hover:t-primary"
               }`}
             >
@@ -64,7 +66,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 lg:flex">
           <Preferences />
-          <Link href="/book" className="btn btn-primary !min-h-9 !px-4 !text-[0.84rem]">{t.common.cta.bookCall}</Link>
+          <Link href="/book" className="btn btn-primary !min-h-9 whitespace-nowrap !px-4 !text-[0.84rem]">{t.common.cta.bookCall}</Link>
         </div>
 
         <button

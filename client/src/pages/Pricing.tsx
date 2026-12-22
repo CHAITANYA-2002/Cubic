@@ -20,6 +20,12 @@ export default function Pricing() {
       <PageHero eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle}>
         <p className="text-sm t-secondary">{t.common.prefs.currencyNote} <strong className="t-primary">{currency}</strong> · {t.common.price.vatNote}</p>
       </PageHero>
+      <div className="container-w -mt-4 mb-10">
+        <Link href="/agent-launch" className="card flex flex-col gap-2 p-5 transition-colors hover:border-[var(--accent-primary)] sm:flex-row sm:items-center sm:justify-between md:p-6">
+          <span className="t-secondary">{t.common.agentLaunchCallout}</span>
+          <span className="link-more shrink-0">{t.common.agentLaunchCta} →</span>
+        </Link>
+      </div>
 
       <section className="section-pad">
         <div className="container-w">

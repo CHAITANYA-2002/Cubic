@@ -3,7 +3,10 @@ export const common = {
   brand: "CubicTech",
   tagline: "Software, AI and growth systems for businesses that have outgrown spreadsheets.",
   skipToContent: "Skip to content",
+  agentLaunchCallout: "For US and UK teams: Agent Launch, one AI agent for one workflow at a fixed price from USD 5,000.",
+  agentLaunchCta: "See Agent Launch",
   nav: {
+    agentLaunch: "Agent Launch",
     services: "Services",
     work: "Work",
     pricing: "Pricing",

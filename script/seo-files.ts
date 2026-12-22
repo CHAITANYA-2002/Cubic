@@ -4,9 +4,10 @@ import { DEFAULT_SITE, OFFER_IDS } from "../shared/site";
 import { en } from "../client/src/i18n/en";
 import { projects } from "../client/src/data/work";
 import { articles, INSIGHT_PATHS } from "../client/src/data/insights";
+import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES } from "../client/src/data/agent-launch";
 
 // Published in English only: one sitemap entry, no hreflang set (locale copies canonicalise to English).
-const ENGLISH_ONLY = new Set(["/terms", "/privacy", "/cookies", ...INSIGHT_PATHS]);
+const ENGLISH_ONLY = new Set(["/terms", "/privacy", "/cookies", ...INSIGHT_PATHS, AGENT_LAUNCH_PATH]);
 // Pages that show the live-work screenshots, for Google Images.
 const WITH_SCREENSHOTS = new Set(["/", "/work"]);
 
@@ -27,7 +28,7 @@ function sitemap(siteUrl: string, locales: readonly string[], paths: string[]): 
         ? []
         : [...locales.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${url(siteUrl, pagePath, alt)}"/>`),
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${url(siteUrl, pagePath, "en")}"/>`];
-      const priority = pagePath === "/" ? "1.0" : pagePath.startsWith("/services") || pagePath === "/work" || pagePath === "/pricing" ? "0.8" : pagePath.startsWith("/insights") ? "0.6" : ENGLISH_ONLY.has(pagePath) ? "0.3" : "0.5";
+      const priority = pagePath === "/" ? "1.0" : pagePath.startsWith("/services") || pagePath === "/work" || pagePath === "/pricing" || pagePath === AGENT_LAUNCH_PATH ? "0.8" : pagePath.startsWith("/insights") ? "0.6" : ENGLISH_ONLY.has(pagePath) ? "0.3" : "0.5";
       const lines = [
         `    <loc>${url(siteUrl, pagePath, locale)}</loc>`,
         `    <lastmod>${today}</lastmod>`,
@@ -99,6 +100,9 @@ ${services.join("\n")}
 ## Pricing (published ranges; each proposal names one fixed price)
 ${offers.join("\n")}
 EUR and AED prices are derived from the USD card. Details: ${siteUrl}/pricing
+
+## Agent Launch (fixed-price AI agent for US and UK teams)
+- ${siteUrl}${AGENT_LAUNCH_PATH} — one AI agent for one workflow, built on the client's own tools and accounts, a person approves anything that sends, pays or promises. Core USD ${AGENT_LAUNCH_PRICES.core.toLocaleString("en-US")} (4 weeks), Plus USD ${AGENT_LAUNCH_PRICES.plus.toLocaleString("en-US")} (6 weeks), 40/30/30, client owns the code, 30-day defect warranty. Optional one-week Diagnostic USD ${AGENT_LAUNCH_PRICES.diagnostic.toLocaleString("en-US")}, credited within 30 days.
 
 ## Insights (guides written by the founder)
 ${articles.map((article) => `- [${article.title}](${siteUrl}/insights/${article.slug}): ${article.description}`).join("\n")}

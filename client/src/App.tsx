@@ -14,6 +14,7 @@ import CaseStudies from "@/pages/CaseStudies";
 import Pricing from "@/pages/Pricing";
 import About from "@/pages/About";
 import Faq from "@/pages/Faq";
+import AgentLaunch from "@/pages/AgentLaunch";
 import Contact from "@/pages/Contact";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
@@ -45,6 +46,7 @@ function PublicRoutes() {
         <Route path="/pricing" component={Pricing} />
         <Route path="/about" component={About} />
         <Route path="/faq" component={Faq} />
+        <Route path="/agent-launch" component={AgentLaunch} />
         <Route path="/insights" component={Insights} />
         <Route path="/insights/:slug" component={InsightArticle} />
         <Route path="/contact" component={Contact} />

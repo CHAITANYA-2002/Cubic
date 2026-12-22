@@ -1,6 +1,7 @@
 import { en } from "../../client/src/i18n/en";
 import { projects } from "../../client/src/data/work";
 import { articleLines, articles } from "../../client/src/data/insights";
+import { agentLaunch } from "../../client/src/data/agent-launch";
 import type { KbEntry } from "../../shared/crm";
 import { OFFER_IDS, type SiteSettings } from "../../shared/site";
 
@@ -112,6 +113,7 @@ function websiteChunks(): Chunk[] {
     ...en.faq.categories.flatMap((category) => split(`faq-${category.id}`, `FAQ: ${category.title}`, flatten(category.items))),
     ...workChunks(),
     ...insightChunks(),
+    ...split("agent-launch", "Agent Launch: fixed-price AI agent for US and UK teams (/agent-launch)", flatten(agentLaunch)),
   ];
   return staticChunks;
 }

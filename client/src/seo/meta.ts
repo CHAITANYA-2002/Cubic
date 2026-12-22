@@ -4,6 +4,7 @@ import { LOCALES, LOCALE_META, localizedPath, type Locale } from "@/i18n/config"
 import { SERVICE_SLUGS, SERVICE_OFFER, type ServiceSlug } from "@/data/services";
 import { projects } from "@/data/work";
 import { articleLines, articles, findArticle, INSIGHT_PATHS, type Article } from "@/data/insights";
+import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES, agentLaunch } from "@/data/agent-launch";
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.chaitanyakhurana.com";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
@@ -31,8 +32,8 @@ const LEGAL: Record<string, { title: string; description: string }> = {
 
 export const absoluteUrl = (path: string, locale: Locale) => `${SITE_URL}${localizedPath(path, locale)}`;
 
-/** Legal pages and Insights are published in English only; their locale copies carry a note and defer to the English URL. */
-export const isLocalized = (path: string) => !LEGAL[path] && path !== "/insights" && !path.startsWith("/insights/");
+/** Legal pages, Insights and the US/UK Agent Launch page are published in English only; their locale copies carry a note and defer to the English URL. */
+export const isLocalized = (path: string) => !LEGAL[path] && path !== "/insights" && !path.startsWith("/insights/") && path !== AGENT_LAUNCH_PATH;
 
 export const canonicalUrl = (meta: Pick<PageMetaData, "path" | "locale" | "localized">) =>
   absoluteUrl(meta.path, meta.localized ? meta.locale : "en");
@@ -240,6 +241,21 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
     const all = t.faq.categories.flatMap((category) => category.items);
     return page(t.faq.metaTitle, t.faq.metaDescription, [faqPage(all)], [{ name: t.common.nav.faq, path }]);
   }
+  if (path === AGENT_LAUNCH_PATH) {
+    const offer = (name: string, price: number) => ({ "@type": "Offer", name, price, priceCurrency: "USD", availability: "https://schema.org/InStock" });
+    const service: JsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Agent Launch",
+      serviceType: "AI agent development",
+      description: agentLaunch.metaDescription,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: ["US", "GB"],
+      url: absoluteUrl(AGENT_LAUNCH_PATH, "en"),
+      offers: [offer("Agent Launch Core", AGENT_LAUNCH_PRICES.core), offer("Agent Launch Plus", AGENT_LAUNCH_PRICES.plus)],
+    };
+    return page(agentLaunch.metaTitle, agentLaunch.metaDescription, [service, faqPage(agentLaunch.faq)], [{ name: "Agent Launch", path }]);
+  }
   if (path === "/insights") return page(t.insights.metaTitle, t.insights.metaDescription, [blog()], [{ name: t.common.nav.insights, path }]);
   const article = path.startsWith("/insights/") ? findArticle(path.slice("/insights/".length)) : undefined;
   if (article) {
@@ -262,6 +278,7 @@ export const PUBLIC_PATHS = [
   ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
   "/work",
   "/pricing",
+  AGENT_LAUNCH_PATH,
   "/about",
   "/faq",
   "/contact",
