@@ -5,6 +5,7 @@ import { en } from "../client/src/i18n/en";
 import { projects } from "../client/src/data/work";
 import { articles, INSIGHT_PATHS } from "../client/src/data/insights";
 import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES } from "../client/src/data/agent-launch";
+import { INSIGHTS_FEED_PATH, lastModified } from "../client/src/data/insights/types";
 
 // Published in English only: one sitemap entry, no hreflang set (locale copies canonicalise to English).
 const ENGLISH_ONLY = new Set(["/terms", "/privacy", "/cookies", ...INSIGHT_PATHS, AGENT_LAUNCH_PATH]);
@@ -16,8 +17,25 @@ const url = (siteUrl: string, pagePath: string, locale: string) => {
   return `${siteUrl}${pagePath === "/" ? prefix || "/" : `${prefix}${pagePath}`}`;
 };
 
+/** ISO date of the newest article change, or undefined when there are no articles. */
+const newestArticleDate = (): string | undefined =>
+  articles.map(lastModified).reduce<string | undefined>((newest, date) => (!newest || date > newest ? date : newest), undefined);
+
+/**
+ * Real last-change dates, where the content carries one: each article's own date, and the newest
+ * article for the index. Other pages have no tracked date, so their entries omit <lastmod> rather
+ * than claim a change on every build.
+ */
+function lastmodDates(): ReadonlyMap<string, string> {
+  const newest = newestArticleDate();
+  return new Map<string, string>([
+    ...articles.map((article) => [`/insights/${article.slug}`, lastModified(article)] as [string, string]),
+    ...(newest ? [["/insights", newest] as [string, string]] : []),
+  ]);
+}
+
 function sitemap(siteUrl: string, locales: readonly string[], paths: string[]): string {
-  const today = new Date().toISOString().slice(0, 10);
+  const lastmods = lastmodDates();
   const screenshots = projects
     .map((project) => `    <image:image><image:loc>${siteUrl}${project.image}</image:loc></image:image>`)
     .join("\n");
@@ -28,11 +46,10 @@ function sitemap(siteUrl: string, locales: readonly string[], paths: string[]): 
         ? []
         : [...locales.map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${url(siteUrl, pagePath, alt)}"/>`),
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${url(siteUrl, pagePath, "en")}"/>`];
-      const priority = pagePath === "/" ? "1.0" : pagePath.startsWith("/services") || pagePath === "/work" || pagePath === "/pricing" || pagePath === AGENT_LAUNCH_PATH ? "0.8" : pagePath.startsWith("/insights") ? "0.6" : ENGLISH_ONLY.has(pagePath) ? "0.3" : "0.5";
+      const lastmod = lastmods.get(pagePath);
       const lines = [
         `    <loc>${url(siteUrl, pagePath, locale)}</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        `    <priority>${priority}</priority>`,
+        ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
         ...alternates,
         ...(WITH_SCREENSHOTS.has(pagePath) ? [screenshots] : []),
       ];
@@ -42,30 +59,75 @@ function sitemap(siteUrl: string, locales: readonly string[], paths: string[]): 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join("\n")}\n</urlset>\n`;
 }
 
-const robots = (siteUrl: string) => `# Search engines and AI assistants are welcome to read the public site.
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /portal
-Disallow: /api/
+// AI crawlers are named to say they are welcome. They share one group with "*": a crawler obeys only
+// the most specific group that names it, so a separate "Allow: /" group would drop the Disallow rules.
+const CRAWLERS = [
+  "*",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+];
 
-User-agent: GPTBot
-Allow: /
+/** Private areas: the workspace, the API, and each visitor's booking-management link in every language. */
+const privatePaths = (locales: readonly string[]) => [
+  "/admin",
+  "/portal",
+  "/api/",
+  ...locales.map((locale) => `${locale === "en" ? "" : `/${locale}`}/book/manage`),
+];
 
-User-agent: OAI-SearchBot
-Allow: /
+const robots = (siteUrl: string, locales: readonly string[]) => [
+  "# Search engines and AI assistants are welcome to read the public site.",
+  ...CRAWLERS.map((agent) => `User-agent: ${agent}`),
+  "Allow: /",
+  ...privatePaths(locales).map((pagePath) => `Disallow: ${pagePath}`),
+  "",
+  `Sitemap: ${siteUrl}/sitemap.xml`,
+  "",
+].join("\n");
 
-User-agent: ClaudeBot
-Allow: /
+const escapeXml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
-User-agent: PerplexityBot
-Allow: /
+/** "2026-12-03" -> "Thu, 03 Dec 2026 00:00:00 GMT" (RFC 822, as RSS 2.0 requires). */
+const rssDate = (isoDate: string) => new Date(`${isoDate}T00:00:00Z`).toUTCString();
 
-User-agent: Google-Extended
-Allow: /
+function rssItem(siteUrl: string, article: (typeof articles)[number]): string {
+  const link = `${siteUrl}/insights/${article.slug}`;
+  return [
+    "    <item>",
+    `      <title>${escapeXml(article.title)}</title>`,
+    `      <link>${link}</link>`,
+    `      <guid isPermaLink="true">${link}</guid>`,
+    `      <description>${escapeXml(article.description)}</description>`,
+    `      <category>${escapeXml(article.topic)}</category>`,
+    `      <dc:creator>${escapeXml(en.about.founderName)}</dc:creator>`,
+    `      <pubDate>${rssDate(article.published)}</pubDate>`,
+    "    </item>",
+  ].join("\n");
+}
 
-Sitemap: ${siteUrl}/sitemap.xml
-`;
+/** RSS 2.0 feed of the Insights articles (English only, like the articles), newest first. */
+function rss(siteUrl: string): string {
+  const newest = newestArticleDate();
+  const channel = [
+    "    <title>CubicTech Insights</title>",
+    `    <link>${siteUrl}/insights</link>`,
+    `    <description>${escapeXml(en.insights.metaDescription)}</description>`,
+    "    <language>en</language>",
+    ...(newest ? [`    <lastBuildDate>${rssDate(newest)}</lastBuildDate>`] : []),
+    `    <atom:link href="${siteUrl}${INSIGHTS_FEED_PATH}" rel="self" type="application/rss+xml"/>`,
+    ...articles.map((article) => rssItem(siteUrl, article)),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">\n  <channel>\n${channel.join("\n")}\n  </channel>\n</rss>\n`;
+}
 
 const money = (value: number, currency: "INR" | "USD") =>
   new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
@@ -149,10 +211,15 @@ const headers = `/*
 `;
 
 export async function writeSeoFiles(outDir: string, siteUrl: string, locales: readonly string[], paths: string[]) {
-  const write = (name: string, content: string) => fs.writeFile(path.join(outDir, name), content, "utf8");
+  const write = async (name: string, content: string) => {
+    const target = path.join(outDir, name);
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    await fs.writeFile(target, content, "utf8");
+  };
   await Promise.all([
     write("sitemap.xml", sitemap(siteUrl, locales, paths)),
-    write("robots.txt", robots(siteUrl)),
+    write("robots.txt", robots(siteUrl, locales)),
+    write(INSIGHTS_FEED_PATH.slice(1), rss(siteUrl)),
     write("llms.txt", llms(siteUrl)),
     write("_redirects", redirects),
     write("_headers", headers),

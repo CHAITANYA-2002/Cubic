@@ -1,10 +1,11 @@
-import { DEFAULT_SITE, priceIn, type OfferId, type SiteSettings } from "@shared/site";
+import { DEFAULT_SITE, OFFER_IDS, priceIn, type OfferId, type SiteSettings } from "@shared/site";
 import type { Dict } from "@/i18n";
 import { LOCALES, LOCALE_META, localizedPath, type Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, SERVICE_OFFER, type ServiceSlug } from "@/data/services";
 import { projects } from "@/data/work";
 import { articleLines, articles, findArticle, INSIGHT_PATHS, type Article } from "@/data/insights";
 import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES, agentLaunch } from "@/data/agent-launch";
+import { lastModified } from "@/data/insights/types";
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.chaitanyakhurana.com";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
@@ -30,6 +31,10 @@ const LEGAL: Record<string, { title: string; description: string }> = {
   "/cookies": { title: "Cookie Policy | CubicTech", description: "The essential cookies and browser storage the CubicTech website uses, why it needs them, and how you can control or clear them." },
 };
 
+/** The founder's personal site, as linked from the About page. */
+const FOUNDER_SITE = "https://chaitanyakhurana.com";
+export const FOUNDER_ID = `${SITE_URL}/about#founder`;
+
 export const absoluteUrl = (path: string, locale: Locale) => `${SITE_URL}${localizedPath(path, locale)}`;
 
 /** Legal pages, Insights and the US/UK Agent Launch page are published in English only; their locale copies carry a note and defer to the English URL. */
@@ -42,6 +47,20 @@ export const alternates = (path: string) => [
   ...LOCALES.map((locale) => ({ hreflang: locale, href: absoluteUrl(path, locale) })),
   { hreflang: "x-default", href: absoluteUrl(path, "en") },
 ];
+
+/** The founder, from the About page copy and the site's personal profiles. */
+function founder(site: SiteSettings, t: Dict): JsonLd {
+  const profiles = [FOUNDER_SITE, site.socials.linkedin.includes("/in/") ? site.socials.linkedin : "", site.socials.github];
+  return {
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: t.about.founderName,
+    jobTitle: t.about.founderRole,
+    url: absoluteUrl("/about", "en"),
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    sameAs: profiles.filter(Boolean),
+  };
+}
 
 function organization(site: SiteSettings, t: Dict): JsonLd {
   const sameAs = Object.values(site.socials).filter(Boolean);
@@ -64,10 +83,9 @@ function organization(site: SiteSettings, t: Dict): JsonLd {
       telephone: site.phone,
       availableLanguage: ["English", "Hindi"],
     },
-    founder: { "@type": "Person", name: "Chaitanya Khurana" },
+    founder: founder(site, t),
     address: { "@type": "PostalAddress", addressCountry: "IN" },
     areaServed: ["IN", "US", "GB", "DE", "FR", "AE", "SA", "EU"],
-    availableLanguage: ["en", "hi"],
     knowsAbout: ["Web development", "Web applications", "AI agents", "Workflow automation", "UI/UX design", "SEO", "Digital marketing"],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -145,13 +163,31 @@ const faqPage = (items: Array<{ q: string; a: string }>): JsonLd => ({
   mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
 });
 
+/** Published price range per currency; retainers are priced per month (UN/CEFACT unit code MON). */
 function offerSpec(offer: OfferId, site: SiteSettings) {
   const price = site.prices[offer];
+  const unit = price.monthly ? { "@type": "UnitPriceSpecification", unitCode: "MON" } : { "@type": "PriceSpecification" };
   return (["INR", "USD", "EUR", "AED"] as const).map((currency) => {
     const [min, max] = priceIn(price, currency, site.fx);
-    return { "@type": "PriceSpecification", priceCurrency: currency, minPrice: min, maxPrice: max };
+    return { ...unit, priceCurrency: currency, minPrice: min, maxPrice: max };
   });
 }
+
+/** The rate card on /pricing: every published offer with its price ranges. */
+const offerCatalog = (t: Dict, locale: Locale, site: SiteSettings): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "@id": `${absoluteUrl("/pricing", locale)}#offers`,
+  name: `${t.common.brand} — ${t.common.nav.pricing}`,
+  url: absoluteUrl("/pricing", locale),
+  itemListElement: OFFER_IDS.map((id) => ({
+    "@type": "Offer",
+    name: t.common.offerNames[id],
+    itemOffered: { "@type": "Service", name: t.common.offerNames[id], provider: { "@id": `${SITE_URL}/#organization` } },
+    offeredBy: { "@id": `${SITE_URL}/#organization` },
+    priceSpecification: offerSpec(id, site),
+  })),
+});
 
 function serviceLd(slug: ServiceSlug, t: Dict, locale: Locale, site: SiteSettings): JsonLd {
   const item = t.services.items[slug];
@@ -167,7 +203,7 @@ function serviceLd(slug: ServiceSlug, t: Dict, locale: Locale, site: SiteSetting
   };
 }
 
-const blogPosting = (article: Article): JsonLd => {
+const blogPosting = (article: Article, t: Dict): JsonLd => {
   const url = absoluteUrl(`/insights/${article.slug}`, "en");
   return {
     "@context": "https://schema.org",
@@ -178,12 +214,12 @@ const blogPosting = (article: Article): JsonLd => {
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
     datePublished: article.published,
-    dateModified: article.updated ?? article.published,
+    dateModified: lastModified(article),
     inLanguage: "en",
     articleSection: article.topic,
     wordCount: articleLines(article).join(" ").split(/\s+/).filter(Boolean).length,
     image: `${SITE_URL}${article.cover.src}`,
-    author: { "@type": "Person", name: "Chaitanya Khurana", jobTitle: "Founder", url: absoluteUrl("/about", "en") },
+    author: { "@type": "Person", "@id": FOUNDER_ID, name: t.about.founderName, url: absoluteUrl("/about", "en") },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 };
@@ -234,7 +270,7 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
   }
   if (path === "/work") return page(t.work.metaTitle, t.work.metaDescription, [workList(t, locale)], [{ name: t.common.nav.work, path }]);
   if (path === "/built") return page(t.built.metaTitle, t.built.metaDescription, [], [{ name: t.common.nav.built, path }]);
-  if (path === "/pricing") return page(t.pricing.metaTitle, t.pricing.metaDescription, [], [{ name: t.common.nav.pricing, path }]);
+  if (path === "/pricing") return page(t.pricing.metaTitle, t.pricing.metaDescription, [offerCatalog(t, locale, site)], [{ name: t.common.nav.pricing, path }]);
   if (path === "/about") return page(t.about.metaTitle, t.about.metaDescription, [], [{ name: t.common.nav.about, path }]);
   if (path === "/contact") return page(t.contact.metaTitle, t.contact.metaDescription, [], [{ name: t.common.nav.contact, path }]);
   if (path === "/book") return page(t.booking.metaTitle, t.booking.metaDescription, [], [{ name: t.booking.title, path }]);
@@ -261,7 +297,7 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
   const article = path.startsWith("/insights/") ? findArticle(path.slice("/insights/".length)) : undefined;
   if (article) {
     return {
-      ...page(`${article.title} | CubicTech`, article.description, [blogPosting(article), ...(article.faqs.length ? [faqPage(article.faqs)] : [])], [
+      ...page(`${article.title} | CubicTech`, article.description, [blogPosting(article, t), ...(article.faqs.length ? [faqPage(article.faqs)] : [])], [
         { name: t.common.nav.insights, path: "/insights" },
         { name: article.title, path },
       ]),
@@ -270,7 +306,8 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
     };
   }
   if (LEGAL[path]) return page(LEGAL[path].title, LEGAL[path].description);
-  return { ...page(`${t.common.notFound.title} | CubicTech`, t.common.notFound.text), noindex: true };
+  // Noindex: no WebPage node, so the unknown path (or a private booking token) is never published as a URL.
+  return { ...base, title: `${t.common.notFound.title} | CubicTech`, description: t.common.notFound.text, noindex: true };
 }
 
 export const PUBLIC_PATHS = [

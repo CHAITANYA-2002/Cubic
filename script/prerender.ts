@@ -1,5 +1,5 @@
 // Production build: client bundle, SSR bundle, then one static HTML file per page per language,
-// plus sitemap.xml, robots.txt, llms.txt, _redirects and _headers for Cloudflare Pages.
+// plus sitemap.xml, robots.txt, llms.txt, the Insights RSS feed, _redirects and _headers for Cloudflare Pages.
 import { build } from "vite";
 import fs from "node:fs/promises";
 import path from "node:path";

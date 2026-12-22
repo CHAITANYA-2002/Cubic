@@ -9,12 +9,10 @@ import { LOCALE_META, localizedPath } from "./i18n/config";
 export async function render(path: string, locale: Locale) {
   const dict = await loadDict(locale);
   const html = renderToString(<App locale={locale} dict={dict} ssrPath={localizedPath(path, locale)} />);
-  // The home page's largest paint is the flagship project screenshot.
-  const preload = path === "/"
-    ? '<link rel="preload" as="image" media="(max-width: 767px)" href="/images/work/superfox-roam-640.webp" fetchpriority="high" />'
-      + '<link rel="preload" as="image" media="(min-width: 768px)" href="/images/work/superfox-roam.webp" imagesrcset="/images/work/superfox-roam-640.webp 640w, /images/work/superfox-roam.webp 1280w" imagesizes="(min-width: 1240px) 1160px, 100vw" fetchpriority="high" />'
-    : "";
-  const head = preload + headHtml(metaFor(path, locale, dict));
+  // No hero image preload: the home screenshot sits inside the laptop, which stays shut and dark
+  // for the first seconds, so it is never the largest paint and a high-priority fetch only delays
+  // the text and fonts that are.
+  const head = headHtml(metaFor(path, locale, dict));
   return { html, head, lang: locale, dir: LOCALE_META[locale].dir };
 }
 
