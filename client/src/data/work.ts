@@ -144,7 +144,7 @@ export const projects: Project[] = [
     kind: "demo",
     lines: ["ai", "marketing"],
     stack: ["JavaScript", "Rules engine", "Simulation"],
-    image: "/images/work/flowops-sdr-v2.webp",
+    image: "/images/work/flowops-sdr-v3.webp",
     liveUrl: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html",
   },
   {

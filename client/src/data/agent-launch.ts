@@ -89,7 +89,7 @@ export const agentLaunch = {
             text: "Researches, writes, follows up and books meetings.",
             tryThis: "Press Run, approve the first drafts, then try to sneak a bad email past the Gate lab.",
             url: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html",
-            image: "/images/work/flowops-sdr-v2.webp",
+            image: "/images/work/flowops-sdr-v3.webp",
           },
           {
             name: "Northwind: lifecycle email",
