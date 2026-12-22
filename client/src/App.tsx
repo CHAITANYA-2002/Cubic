@@ -11,6 +11,7 @@ import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import CaseStudies from "@/pages/CaseStudies";
+import Built from "@/pages/Built";
 import Pricing from "@/pages/Pricing";
 import About from "@/pages/About";
 import Faq from "@/pages/Faq";
@@ -42,6 +43,7 @@ function PublicRoutes() {
         <Route path="/services" component={Services} />
         <Route path="/services/:slug" component={ServiceDetail} />
         <Route path="/work" component={CaseStudies} />
+        <Route path="/built" component={Built} />
         <Route path="/pricing" component={Pricing} />
         <Route path="/about" component={About} />
         <Route path="/faq" component={Faq} />

@@ -6,6 +6,7 @@ export const common = {
   nav: {
     services: "Services",
     work: "Work",
+    built: "Built in-house",
     pricing: "Pricing",
     about: "About",
     insights: "Insights",

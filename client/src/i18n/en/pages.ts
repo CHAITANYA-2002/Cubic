@@ -231,3 +231,56 @@ export const work = {
     },
   },
 };
+
+export const built = {
+  metaTitle: "Built In-House — Our Own Product and Systems | CubicTech",
+  metaDescription: "Briefcase, our private AI legal review app; the assistant, call booking and client portal that run this site; and product demos on sample data we adapt.",
+  eyebrow: "Built in-house",
+  title: "Software we build for ourselves. Open it and judge.",
+  subtitle: "Our own product, the systems that run this website, and product demos on sample data that we adapt for clients. Client builds are on the work page.",
+  want: {
+    title: "Want this for your business?",
+    text: "A free 30-minute call with the person who would build it.",
+  },
+  products: {
+    eyebrow: "Our own products",
+    title: "Made by the studio, not for a client.",
+    subtitle: "A product we designed and built ourselves, end to end.",
+    badge: "Our product",
+    facts: {
+      briefcase: ["Windows desktop app", "Local AI: nothing is sent online", "Private product, not open source"],
+    },
+    walkthrough: "Ask for a walkthrough",
+    article: "How it works",
+  },
+  system: {
+    eyebrow: "The system behind this site",
+    title: "This website runs on software we built.",
+    subtitle: "The same kind of systems we build for clients. You can use two of them right now.",
+    items: {
+      assistant: {
+        title: "AI assistant",
+        text: "“Ask us anything” on every page. It answers only from our published pages and price list, hands over to a person when it does not know, and has daily caps so a bug or an abusive visitor cannot run up a bill.",
+        note: "Try it: open “Ask us anything” on this page.",
+      },
+      booking: {
+        title: "Call booking",
+        text: "Pick a time for a free 30-minute call, see open slots in your own time zone and get a calendar invite. A private link lets you reschedule or cancel, and the same slot cannot be booked twice.",
+        note: "Try it: book a free call.",
+      },
+      portal: {
+        title: "Client portal",
+        text: "Every client gets a private project portal showing milestones, written weekly updates, quotes and invoices. It opens from a private link, so there is no password to remember.",
+        note: "Private to each client, so there is no public demo.",
+      },
+    },
+  },
+  demos: {
+    eyebrow: "Starting points we adapt",
+    title: "Product demos you can open today.",
+    subtitle: "Each one runs on sample data so you can try every feature safely. We start from the closest one and build it around your business.",
+    sample: "Runs on sample data",
+    buildMine: "Build mine",
+  },
+  clientWork: "Looking for client builds?",
+};

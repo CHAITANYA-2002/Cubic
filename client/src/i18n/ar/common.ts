@@ -8,6 +8,7 @@ export const common: Dict["common"] = {
   nav: {
     services: "الخدمات",
     work: "أعمالنا",
+    built: "من تطويرنا",
     pricing: "الأسعار",
     about: "من نحن",
     insights: "مقالات",
