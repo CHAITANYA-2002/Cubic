@@ -160,8 +160,8 @@ ${services.join("\n")}
 ${offers.join("\n")}
 EUR and AED prices are derived from the USD card. Details: ${siteUrl}/pricing
 
-## Agent Launch (fixed-price AI agent for US and UK teams)
-- ${siteUrl}${AGENT_LAUNCH_PATH} — one AI agent for one workflow, built on the client's own tools and accounts, a person approves anything that sends, pays or promises. Core USD ${AGENT_LAUNCH_PRICES.core.toLocaleString("en-US")} (4 weeks), Plus USD ${AGENT_LAUNCH_PRICES.plus.toLocaleString("en-US")} (6 weeks), 40/30/30, client owns the code, 30-day defect warranty. Optional one-week Diagnostic USD ${AGENT_LAUNCH_PRICES.diagnostic.toLocaleString("en-US")}, credited within 30 days.
+## Agent Launch (fixed-price AI systems for US and UK teams)
+- ${siteUrl}${AGENT_LAUNCH_PATH} — one AI system or three connected ones (front desk, operations, revenue dashboard), built on the client's own tools and accounts, a person approves anything that sends, pays or promises. Core from USD ${AGENT_LAUNCH_PRICES.core.toLocaleString("en-US")} (4 weeks), Plus from USD ${AGENT_LAUNCH_PRICES.plus.toLocaleString("en-US")} (6 weeks), Suite of all three from USD ${AGENT_LAUNCH_PRICES.suite.toLocaleString("en-US")} (12 weeks), 40/30/30, client owns the code, 30-day defect warranty. Optional one-week Diagnostic USD ${AGENT_LAUNCH_PRICES.diagnostic.toLocaleString("en-US")}, credited within 30 days.
 
 ## Insights (guides written by the founder)
 ${articles.map((article) => `- [${article.title}](${siteUrl}/insights/${article.slug}): ${article.description}`).join("\n")}

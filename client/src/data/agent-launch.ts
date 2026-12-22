@@ -3,18 +3,25 @@
  * Published in English only (like Insights); other locales show a short note and defer to the
  * English URL. Every claim here traces to firm/COMPANY.md, firm/playbooks/pricing.md (Part 6),
  * firm/templates/sow.md, client/src/data/work.ts and the work copy in client/src/i18n/en/pages.ts.
- * The owner set the offer: each system shown here launches from USD 5,000. Change prices in both
- * places together.
+ * Prices are starting prices for exactly the scope listed in each tier; Part 6 of the playbook holds
+ * the market evidence. Every amount on the page is built from AGENT_LAUNCH_PRICES. `core` and
+ * `diagnostic` match the USD card in shared/site.ts, so change those together.
  */
 
 export const AGENT_LAUNCH_PATH = "/agent-launch";
-export const AGENT_LAUNCH_PRICES = { core: 5000, plus: 8000, diagnostic: 1200 } as const;
+export const AGENT_LAUNCH_PRICES = { core: 5000, plus: 8000, suite: 15000, diagnostic: 1200 } as const;
+
+const usd = (amount: number) => `USD ${amount.toLocaleString("en-US")}`;
+const { core, plus, suite, diagnostic } = AGENT_LAUNCH_PRICES;
+/** Front desk and operations start as Core; the revenue dashboard joins several tools, so it starts as Plus. */
+export const SEPARATE_TOTAL = core + core + plus;
 
 export type DemoLink = { name: string; text: string; tryThis: string; url: string; image: string };
 
 export type LaunchSystem = {
   key: "frontdesk" | "operations" | "revenue";
   label: string;
+  price: string;
   title: string;
   text: string;
   does: string[];
@@ -25,14 +32,14 @@ export type LaunchSystem = {
 
 export const agentLaunch = {
   metaTitle: "Agent Launch: AI Front Desk, Operations & Revenue Analytics | CubicTech",
-  metaDescription: "Fixed-price software for US and UK small businesses: an AI front desk, operations that run themselves or a live revenue dashboard, built on your tools and live in 4–6 weeks. From USD 5,000.",
+  metaDescription: `Fixed-price AI systems for US and UK small businesses: an AI front desk, operations agents and a revenue dashboard. One from ${usd(core)}, all three connected from ${usd(suite)}.`,
   englishNote: "This page is for US and UK teams and is published in English. Prices are in USD.",
 
   hero: {
     eyebrow: "Agent Launch · fixed price in USD",
     title: "Software that answers your customers, runs your operations and shows you the numbers.",
     subtitle:
-      "Choose the system your business needs most: an AI front desk that books around the clock, operations that follow up without anyone chasing, or a revenue dashboard that replaces five tools. Each one is built on your own accounts, a person approves anything that matters, and the price is fixed in writing: from USD 5,000, live 4–6 weeks from kickoff.",
+      `Launch the one system your business needs most, from ${usd(core)}, or all three working as one, from ${usd(suite)}. Each is built on your own accounts, a person approves anything that matters, and your price is fixed in writing before you sign.`,
     primaryCta: "Book a 30-minute call",
     secondaryCta: "See what you can launch",
     asyncCta: "Prefer writing? Describe what you need",
@@ -49,7 +56,6 @@ export const agentLaunch = {
     eyebrow: "What you can launch",
     title: "Three systems. Each one live, so you can try it before you buy.",
     subtitle: "Every system below is a working build you can open today on sample data. We tailor the one you choose to your business, your tools and your customers.",
-    price: "Launch from USD 5,000",
     doesTitle: "What it does",
     changesTitle: "What changes for you",
     tryThis: "Try it",
@@ -60,6 +66,7 @@ export const agentLaunch = {
       {
         key: "frontdesk",
         label: "AI front desk",
+        price: `From ${usd(core)}`,
         title: "Bookings answered around the clock, even after hours.",
         text: "An AI receptionist that books and reschedules appointments around the clock, fills last-minute cancellations from a waitlist and follows up with enquiries that went quiet.",
         does: ["Chat agent that books, reschedules and answers questions", "Automatic waitlist offers when a slot is cancelled", "Re-engagement messages for leads that never booked", "Owner dashboard with the week’s calendar and what the agent did"],
@@ -78,6 +85,7 @@ export const agentLaunch = {
       {
         key: "operations",
         label: "Operations on autopilot",
+        price: `From ${usd(core)} per agent`,
         title: "Follow-ups that run themselves, with a person in control.",
         text: "Agents that take repetitive communication off your team. One researches prospects, writes personal outreach and books meetings for a person to close. The other sends the right customer email at every stage, and nothing leaves without approval.",
         does: ["Prospect research and fit scoring", "Personalised multi-step sequences, with every reply sorted", "Seven customer-lifecycle stages mapped end to end", "Deliverability and compliance checks, then one-click approval, before every send"],
@@ -103,6 +111,7 @@ export const agentLaunch = {
       {
         key: "revenue",
         label: "Revenue intelligence",
+        price: `From ${usd(plus)}`,
         title: "Every number that matters, on one screen.",
         text: "One dashboard for revenue, customers, sales pipeline, invoices, email and live chat, so “how are we doing this month?” has one place to look.",
         does: ["Revenue and customer metrics with date ranges and comparisons", "Multi-pipeline CRM and lead inbox", "Invoicing, trials and billing views in more than one currency", "Email and live chat operations in the same app"],
@@ -144,21 +153,21 @@ export const agentLaunch = {
       { title: "Everything is recorded", text: "Every booking, reply and approval lands in one log, so nothing depends on someone remembering.", system: "Action log" },
       { title: "The numbers update", text: "Revenue, customers and pipeline appear on one dashboard, ready for your weekly review.", system: "Revenue intelligence" },
     ],
-    note: "Launch one system at a time, each at a fixed price, or have several built together as a custom project.",
-    tiersLink: "Compare the two tiers",
+    note: "Launch one system at a time, or have all three built and connected as the Suite.",
+    tiersLink: "Compare the options",
   },
 
   tiers: {
     eyebrow: "Pricing",
-    title: "Two tiers. One system. One fixed price.",
-    subtitle: "Every system on this page launches as Core or Plus. Prices are in USD and are fixed in your proposal before you sign.",
+    title: "Start with one system. Or launch all three as one.",
+    subtitle: "Each starting price buys exactly the scope listed under it. If you need more, your proposal names one fixed number before you sign.",
     core: {
       name: "Core",
-      price: "USD 5,000",
+      price: usd(core),
       weeks: "4 weeks from kickoff",
-      for: "One system, one channel, up to two of your tools.",
+      for: "One agent for one job: the front desk, sales outreach or customer email.",
       items: [
-        "One system from this page, tailored to one workflow",
+        "One agent from this page, tailored to one workflow",
         "One channel: website chat, shared inbox or form",
         "Up to 2 integrations with a self-serve API",
         "Your FAQ and documents as its knowledge",
@@ -171,12 +180,12 @@ export const agentLaunch = {
     },
     plus: {
       name: "Plus",
-      price: "USD 8,000",
+      price: usd(plus),
       weeks: "6 weeks from kickoff",
-      for: "One system with linked steps, two channels, up to three of your tools.",
+      for: "One system that goes deeper, or the revenue dashboard.",
       items: [
         "One system with up to 3 linked steps",
-        "Two channels",
+        "Two channels, or four views for the revenue dashboard",
         "Up to 3 integrations with a self-serve API",
         "Owner dashboard: approvals, activity, hand-offs",
         "Tested on 100 examples, with a re-runnable test script",
@@ -185,11 +194,31 @@ export const agentLaunch = {
         "3 review rounds · 30-day defect warranty",
       ],
     },
-    popular: "Most teams start here",
+    suite: {
+      name: "Suite",
+      price: usd(suite),
+      weeks: "12 weeks from kickoff, first system live by week 4",
+      for: "All three systems, connected and working from the same records.",
+      items: [
+        "AI front desk",
+        "One operations agent: sales outreach or customer email",
+        "Revenue dashboard with four views",
+        "An enquiry, its follow-up and its revenue on one record",
+        "One sign-in, one approval inbox, one action log",
+        "Up to 5 integrations with a self-serve API",
+        "Each agent tested on 50 of your real examples",
+        "Clickable prototype within 48 hours of kickoff",
+        "Code, runbook, diagram, walkthrough video",
+        "3 review rounds, one per system · 30-day defect warranty",
+      ],
+    },
+    from: "From",
+    popular: "Best first step",
+    suiteNote: `Launched one by one, the same three start at ${usd(SEPARATE_TOTAL)} in total.`,
     paymentNote: "40% to start, 30% at the midpoint, 30% at launch.",
     excludedTitle: "Not included",
     excluded: [
-      "A second system or workflow",
+      "Systems, agents or workflows beyond the option you choose",
       "Model training or fine-tuning",
       "SMS, WhatsApp, voice or phone agents; mobile apps",
       "Data clean-up or migration beyond the agreed source",
@@ -200,9 +229,37 @@ export const agentLaunch = {
       "AI usage, hosting and licences, which are listed in your proposal and billed at cost",
     ],
     diagnostic:
-      "Not sure which job to start with? The one-week Diagnostic (USD 1,200) gives you a written plan with costed options. The full fee is credited if the build starts within 30 days.",
-    custom: "Want several systems working together from day one? That is a custom build, from USD 10,000.",
+      `Not sure which job to start with? The one-week Diagnostic (${usd(diagnostic)}) gives you a written plan with costed options. The full fee is credited if the build starts within 30 days.`,
+    custom: "Need two systems, both operations agents or something not listed here? Tell us the job and we will price that exact scope.",
     customCta: "See AI solutions",
+  },
+
+  // Published prices only, read December 2026. Sources and dates: firm/playbooks/pricing.md Part 6.
+  compare: {
+    eyebrow: "Is it worth it?",
+    title: "What the same job costs elsewhere.",
+    subtitle: "Check us against the alternatives before you call. These are published prices we read in December 2026.",
+    options: [
+      {
+        name: "Ready-made subscriptions",
+        price: "About USD 50–900 a month for an AI receptionist",
+        text: "AI sales agents start at a few hundred dollars a month, and a professional sales CRM is about USD 100 per person. Quick to start, and most receptionists answer the phone too. You rent each tool separately and work the way it works.",
+        best: "Best when a standard tool already fits how you work. If it does, we will tell you to buy it.",
+      },
+      {
+        name: "An AI agency",
+        price: "About USD 5,000–25,000 for a first agent",
+        text: "Smaller providers start near USD 2,500 for a simple automation. AI projects reviewed by clients on Clutch typically cost USD 10,000–49,999. You get a larger team, and often a monthly fee after launch.",
+        best: "Best when you need a team on site, formal compliance work or several projects at once.",
+      },
+      {
+        name: "Agent Launch",
+        price: `From ${usd(core)} for one, ${usd(suite)} for all three`,
+        text: "Built around your workflow, on your accounts, by the person you speak to. You pay once for the build and own the code. AI usage and hosting are billed at cost.",
+        best: "Best when standard tools don’t fit, and you want to own the result.",
+      },
+    ],
+    note: "Ranges come from vendor and agency price pages and from client reviews on Clutch. Scope differs, so treat them as a guide.",
   },
 
   how: {
@@ -223,6 +280,13 @@ export const agentLaunch = {
       { week: "Week 3", text: "All linked steps run end to end. Review 1, then the 30% midpoint payment." },
       { week: "Weeks 4–5", text: "Second channel, owner dashboard, approval rules, test results. Reviews 2 and 3." },
       { week: "Week 6", text: "Launch once it passes. Test script, runbook, walkthrough, handover. Final 30%; warranty starts." },
+    ],
+    suiteTitle: "Suite: 12 weeks",
+    suite: [
+      { week: "Weeks 1–4", text: "Kickoff and 48-hour prototype. The first agent is built, tested on your examples and live. Review 1." },
+      { week: "Weeks 5–8", text: "The second agent goes live on the same approval inbox and log. Review 2, with the 30% midpoint payment at week 6." },
+      { week: "Weeks 9–11", text: "The revenue dashboard connects to your tools and to both agents. Review 3." },
+      { week: "Week 12", text: "Final checks across all three, runbook, walkthrough, handover. Final 30%; warranty starts." },
     ],
     delayNote: "Dates assume access, examples and approvals arrive on time. Delays on either side move the dates by the same amount.",
   },
@@ -255,7 +319,9 @@ export const agentLaunch = {
   faqTitle: "Questions US and UK teams ask first",
   faq: [
     { q: "Are the demos on this page the finished product?", a: "They are working builds running on sample data, so you can judge the quality before you commit. We tailor the system you choose to your workflow, your tools and your brand, then launch it on accounts in your name." },
-    { q: "Can we start with one system and add the others later?", a: "Yes, and we recommend it. Start with the system that removes the most repetitive work, let it prove itself, then add the next. Each addition is its own fixed-price launch; building several at once is a custom project from USD 10,000." },
+    { q: "Can we start with one system and add the others later?", a: "Yes, and we recommend it. Start with the system that removes the most repetitive work, let it prove itself, then add the next. Each addition is its own fixed-price launch. If you already know you want all three, the Suite costs less than launching them one by one." },
+    { q: "Why does the price start from a number instead of being one flat fee?", a: "Because the scope differs. The starting price buys exactly what is listed under each option. More channels, tools or steps add work, so they add cost. Either way, your proposal names one fixed number before you sign, and it does not move unless you approve a change in writing." },
+    { q: "Would a ready-made subscription be cheaper?", a: "Sometimes, yes. If a standard receptionist or CRM tool fits how you work, it is quicker and cheaper to start with, and we will say so on the call. A build makes sense when the tools don't fit your workflow, don't talk to each other, or you want to own the system instead of renting it." },
     { q: "How do calls work across time zones?", a: "We're in India (UTC+5:30). The booking page shows open slots in your own time zone. Written weekly updates and a staging link mean nothing depends on being online at the same time. You can also describe the job in writing and get a reply within one working day." },
     { q: "What do we sign?", a: "A written proposal with one fixed price, valid 14 days, then a statement of work listing scope, exclusions, milestones and the test pass rate. We sign your NDA first if you want one." },
     { q: "Who owns the code?", a: "You do, once paid in full: every deliverable and the source code made for your project. Open-source components stay under their own licences. We keep our existing tools and license them to you as part of the deliverables." },
@@ -270,7 +336,7 @@ export const agentLaunch = {
 
   cta: {
     title: "Tell us which part of your day you want back.",
-    text: "On a 30-minute call we will open the system closest to your business, live, and tell you honestly whether it fits USD 5,000, 8,000 or neither.",
+    text: "On a 30-minute call we will open the system closest to your business, live, and tell you honestly whether you need one system, all three or none.",
     primary: "Book a 30-minute call",
     formTitle: "Or describe what you need in writing",
     formHint: "Which system interests you: front desk, operations or revenue dashboard? Which tools do you use today, and roughly how many enquiries or orders a week?",

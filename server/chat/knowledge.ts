@@ -113,7 +113,7 @@ function websiteChunks(): Chunk[] {
     ...en.faq.categories.flatMap((category) => split(`faq-${category.id}`, `FAQ: ${category.title}`, flatten(category.items))),
     ...workChunks(),
     ...insightChunks(),
-    ...split("agent-launch", "Agent Launch: fixed-price AI agent for US and UK teams (/agent-launch)", flatten(agentLaunch)),
+    ...split("agent-launch", "Agent Launch: fixed-price AI systems for US and UK teams (/agent-launch)", flatten(agentLaunch)),
   ];
   return staticChunks;
 }

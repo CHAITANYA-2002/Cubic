@@ -620,7 +620,8 @@
   color: #111; background: var(--accent-primary, #d6a77a);
 }
 .agent-tier .btn { margin-top: auto; }
-.agent-tier ul + .btn { margin-top: 2rem; }
+/* Space above the button comes from the list, so buttons line up across cards of unequal length. */
+.agent-tier ul { margin-bottom: 2rem; }
 .agent-steps { display: grid; gap: 1.1rem; }
 .agent-steps li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
 .agent-steps li:first-child { padding-top: 0; border-top: 0; }

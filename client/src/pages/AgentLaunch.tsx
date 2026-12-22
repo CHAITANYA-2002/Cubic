@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { agentLaunch as a, type LaunchSystem } from "@/data/agent-launch";
 import { useI18n } from "@/i18n";
 
-type Tier = typeof a.tiers.core;
+type Tier = { name: string; price: string; weeks: string; for: string; items: string[] };
 
 const SYSTEM_ICON: Record<LaunchSystem["key"], LucideIcon> = {
   frontdesk: MessageSquareText,
@@ -31,7 +31,7 @@ function SystemRow({ system, index }: { system: LaunchSystem; index: number }) {
       <div className="launch-copy">
         <div className="flex flex-wrap items-center gap-3">
           <span className="launch-chip"><Icon className="h-4 w-4" aria-hidden="true" />{system.label}</span>
-          <span className="launch-price">{a.launch.price}</span>
+          <span className="launch-price">{system.price}</span>
         </div>
         <h3 id={`launch-${system.key}`} className="display-3 mt-5">{system.title}</h3>
         <p className="lead mt-4">{system.text}</p>
@@ -63,16 +63,17 @@ function SystemRow({ system, index }: { system: LaunchSystem; index: number }) {
   );
 }
 
-function TierCard({ tier, featured = false }: { tier: Tier; featured?: boolean }) {
+function TierCard({ tier, featured = false, note }: { tier: Tier; featured?: boolean; note?: string }) {
   return (
     <article className={`agent-tier card reveal ${featured ? "agent-tier-featured" : ""}`}>
       {featured && <p className="agent-tier-badge">{a.tiers.popular}</p>}
       <h3 className="text-2xl font-semibold tracking-tight t-primary">{tier.name}</h3>
       <p className="mt-1 t-secondary">{tier.for}</p>
-      <p className="mt-6 text-4xl font-semibold tracking-tight t-primary" dir="ltr">{tier.price}</p>
+      <p className="mt-6 text-4xl font-semibold tracking-tight t-primary" dir="ltr"><span className="text-lg font-normal t-secondary">{a.tiers.from} </span>{tier.price}</p>
       <p className="mt-1 text-sm t-muted">{tier.weeks} · {a.tiers.paymentNote}</p>
+      {note && <p className="mt-3 text-sm t-secondary">{note}</p>}
       <CheckList items={tier.items} className="mt-6" />
-      <Link href="/book" className={`btn ${featured ? "btn-primary" : "btn-ghost"} mt-8 w-full justify-center`}>{a.hero.primaryCta}</Link>
+      <Link href="/book" className={`btn ${featured ? "btn-primary" : "btn-ghost"} w-full justify-center`}>{a.hero.primaryCta}</Link>
     </article>
   );
 }
@@ -170,9 +171,10 @@ export default function AgentLaunch() {
       <section id="tiers" className="theme-light section-pad scroll-mt-20">
         <div className="container-w">
           <SectionHeader eyebrow={a.tiers.eyebrow} title={a.tiers.title} subtitle={a.tiers.subtitle} />
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-3">
             <TierCard tier={a.tiers.core} featured />
             <TierCard tier={a.tiers.plus} />
+            <TierCard tier={a.tiers.suite} note={a.tiers.suiteNote} />
           </div>
           <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
             <div className="card reveal p-6 md:p-8">
@@ -197,6 +199,23 @@ export default function AgentLaunch() {
 
       <section className="section-pad">
         <div className="container-w">
+          <SectionHeader eyebrow={a.compare.eyebrow} title={a.compare.title} subtitle={a.compare.subtitle} />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {a.compare.options.map((option) => (
+              <article key={option.name} className="card reveal flex flex-col p-6 md:p-8">
+                <h3 className="text-lg font-semibold t-primary">{option.name}</h3>
+                <p className="mt-3 text-xl font-semibold tracking-tight t-primary">{option.price}</p>
+                <p className="mt-4 t-secondary">{option.text}</p>
+                <p className="mt-auto pt-6 text-sm t-primary">{option.best}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-sm t-muted">{a.compare.note}</p>
+        </div>
+      </section>
+
+      <section className="section-pad pt-0">
+        <div className="container-w">
           <SectionHeader eyebrow={a.how.eyebrow} title={a.how.title} />
           <div className="card reveal mb-5 p-6 md:p-8">
             <h3 className="text-lg font-semibold t-primary">{a.how.beforeLabel}</h3>
@@ -209,9 +228,10 @@ export default function AgentLaunch() {
               ))}
             </ol>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-3">
             <Timeline title={a.how.coreTitle} steps={a.how.core} />
             <Timeline title={a.how.plusTitle} steps={a.how.plus} />
+            <Timeline title={a.how.suiteTitle} steps={a.how.suite} />
           </div>
           <p className="mt-6 text-sm t-muted">{a.how.delayNote}</p>
         </div>

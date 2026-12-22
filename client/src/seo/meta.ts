@@ -279,7 +279,7 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
     return page(t.faq.metaTitle, t.faq.metaDescription, [faqPage(all)], [{ name: t.common.nav.faq, path }]);
   }
   if (path === AGENT_LAUNCH_PATH) {
-    const offer = (name: string, price: number) => ({ "@type": "Offer", name, price, priceCurrency: "USD", availability: "https://schema.org/InStock" });
+    const offer = (name: string, price: number) => ({ "@type": "Offer", name, priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: price }, availability: "https://schema.org/InStock" });
     const service: JsonLd = {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -289,7 +289,7 @@ export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSetting
       provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: ["US", "GB"],
       url: absoluteUrl(AGENT_LAUNCH_PATH, "en"),
-      offers: [offer("Agent Launch Core", AGENT_LAUNCH_PRICES.core), offer("Agent Launch Plus", AGENT_LAUNCH_PRICES.plus)],
+      offers: [offer("Agent Launch Core", AGENT_LAUNCH_PRICES.core), offer("Agent Launch Plus", AGENT_LAUNCH_PRICES.plus), offer("Agent Launch Suite", AGENT_LAUNCH_PRICES.suite)],
     };
     return page(agentLaunch.metaTitle, agentLaunch.metaDescription, [service, faqPage(agentLaunch.faq)], [{ name: "Agent Launch", path }]);
   }

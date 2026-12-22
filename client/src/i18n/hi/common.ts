@@ -5,7 +5,7 @@ export const common: Dict["common"] = {
   brand: "CubicTech",
   tagline: "उन बिज़नेस के लिए software, AI और growth systems, जिनका काम अब spreadsheets से नहीं चलता।",
   skipToContent: "सीधे content पर जाएँ",
-  agentLaunchCallout: "अमेरिका और यूके की टीमों के लिए: Agent Launch, एक वर्कफ़्लो के लिए एक AI एजेंट, तय कीमत USD 5,000 से।",
+  agentLaunchCallout: "अमेरिका और यूके की टीमों के लिए: Agent Launch, एक AI सिस्टम या आपस में जुड़े तीन सिस्टम, तय कीमत USD 5,000 से।",
   agentLaunchCta: "Agent Launch देखें",
   nav: {
     agentLaunch: "Agent Launch",
