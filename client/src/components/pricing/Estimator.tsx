@@ -78,14 +78,14 @@ export function Estimator({ offers }: { offers: readonly OfferId[] }) {
             {hasOneTime && (
               <div>
                 <dt className="text-sm t-muted">{e.oneTime}</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl" dir="ltr">{format(totals.oneTime)}</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl"><bdi dir="ltr">{format(totals.oneTime)}</bdi></dd>
               </div>
             )}
             {hasMonthly && (
               <div>
                 <dt className="text-sm t-muted">{e.monthly}</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl" dir="ltr">
-                  {format(totals.monthly)} <span className="text-base font-normal t-muted">{t.common.price.perMonth}</span>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight t-primary md:text-3xl">
+                  <bdi dir="ltr">{format(totals.monthly)}</bdi> <span className="text-base font-normal t-muted">{t.common.price.perMonth}</span>
                 </dd>
               </div>
             )}
@@ -94,7 +94,7 @@ export function Estimator({ offers }: { offers: readonly OfferId[] }) {
           <p className="t-secondary">{e.empty}</p>
         )}
         <p className="mt-5 text-sm t-muted">{t.common.price.estimateNote} {t.common.price.vatNote}</p>
-        <Link href="/contact" className="btn btn-primary btn-lg mt-6 w-full sm:w-auto">{t.common.cta.getQuote}</Link>
+        <Link href={picked.size ? `/contact?estimate=${Array.from(picked).join(",")}` : "/contact"} className="btn btn-primary btn-lg mt-6 w-full sm:w-auto">{t.common.cta.getQuote}</Link>
       </div>
     </div>
   );

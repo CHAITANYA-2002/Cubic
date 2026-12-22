@@ -36,8 +36,8 @@ function CookieBanner({ onClose }: { onClose: () => void }) {
         <Link href="/cookies" className="underline underline-offset-2 t-primary">{t.common.cookie.policy}</Link>
       </p>
       <div className="mt-3 flex gap-2">
-        <button type="button" className="btn btn-primary !min-h-10" onClick={() => choose("ok")}>{t.common.cookie.accept}</button>
-        <button type="button" className="btn btn-outline !min-h-10" onClick={() => choose("declined")}>{t.common.cookie.decline}</button>
+        <button type="button" className="btn btn-primary !min-h-11" onClick={() => choose("ok")}>{t.common.cookie.accept}</button>
+        <button type="button" className="btn btn-outline !min-h-11" onClick={() => choose("declined")}>{t.common.cookie.decline}</button>
       </div>
     </div>
   );
@@ -64,7 +64,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <Navbar />
       <main ref={revealRef} id="main" tabIndex={-1} className="flex-grow">{children}</main>
       <Footer />
-      {showBanner ? <CookieBanner onClose={() => setShowBanner(false)} /> : <ChatLauncher />}
+      {showBanner && <CookieBanner onClose={() => setShowBanner(false)} />}
+      <ChatLauncher behindBanner={showBanner} />
     </div>
   );
 }

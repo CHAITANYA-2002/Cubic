@@ -230,3 +230,8 @@ main [id] { scroll-margin-top: 6rem; }
     contain-intrinsic-size: auto 60rem;
   }
 }
+
+/* Invalid fields: the error text is announced; the border makes it visible at a glance. */
+.field[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+.field[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px hsl(var(--destructive) / 0.25); }
+button[disabled].btn { opacity: 0.7; cursor: not-allowed; }

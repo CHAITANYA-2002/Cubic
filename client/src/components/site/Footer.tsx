@@ -86,7 +86,7 @@ export function Footer() {
 
       <div className="border-t border-[var(--line)]">
         <div className="container-w flex flex-col gap-2 py-5 text-[0.85rem] t-muted md:text-[0.75rem] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {t.common.brand}. {t.common.footer.rights}</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {t.common.brand}. {t.common.footer.rights}</p>
           <div className="flex flex-wrap gap-x-5">
             <Link href="/terms" className={linkClass}>{t.common.footer.terms}</Link>
             <Link href="/privacy" className={linkClass}>{t.common.footer.privacy}</Link>

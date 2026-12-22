@@ -33,7 +33,7 @@ export default function Pricing() {
             <div className="flex flex-col justify-center rounded-2xl bg-[var(--bg-primary)] p-7">
               <OfferPrice offer="diagnostic" className="text-4xl font-semibold tracking-tight t-primary" />
               <p className="mt-1 text-sm t-secondary">{t.common.price.fixed}</p>
-              <Link href="/contact" className="btn btn-primary btn-lg mt-6">{p.diagnostic.cta}</Link>
+              <Link href="/contact?estimate=diagnostic" className="btn btn-primary btn-lg mt-6">{p.diagnostic.cta}</Link>
             </div>
           </div>
         </div>
@@ -41,9 +41,9 @@ export default function Pricing() {
 
       <section className="pt-0">
         <div className="container-w">
-          <div className="reveal grid gap-8 rounded-[var(--card-radius)] border border-[var(--accent)] bg-[var(--surface)] p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
+          <div className="reveal grid gap-8 rounded-[var(--card-radius)] border border-[var(--brand)] bg-[var(--surface)] p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
             <div>
-              <p className="label mb-3 text-[var(--accent)]">⚡ {p.speed.eyebrow}</p>
+              <p className="label mb-3 text-[var(--brand)]">⚡ {p.speed.eyebrow}</p>
               <h2 className="display-2"><Headline text={p.speed.title} /></h2>
               <p className="mt-4 leading-relaxed t-secondary">{p.speed.text}</p>
             </div>
@@ -77,9 +77,9 @@ export default function Pricing() {
                     </th>
                     <td className="md:px-7 md:py-6"><OfferPrice offer={offer} className="text-lg font-semibold t-primary" /></td>
                     <td className="text-sm t-secondary md:px-7 md:py-6">
-                      <span className={offer === "landing" ? "font-semibold text-[var(--accent)]" : undefined}>{p.offers[offer].timeline}</span>
+                      <span className={offer === "landing" ? "font-semibold text-[var(--brand)]" : undefined}>{p.offers[offer].timeline}</span>
                       {PROTOTYPE_ROWS.has(offer) && (
-                        <span className="mt-1.5 block w-fit whitespace-nowrap rounded-full border border-[var(--accent)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">⚡ {p.speed.badge}</span>
+                        <span className="mt-1.5 block w-fit whitespace-nowrap rounded-full border border-[var(--brand)] px-2.5 py-0.5 text-xs font-medium text-[var(--brand)]">⚡ {p.speed.badge}</span>
                       )}
                     </td>
                   </tr>

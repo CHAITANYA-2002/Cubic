@@ -71,10 +71,10 @@ function LeadForm({ session, onDone }: { session: string; onDone: () => void }) 
   return (
     <form onSubmit={submit} className="space-y-2 rounded-xl border border-[var(--line)] p-3">
       <p className="text-sm font-medium t-primary">{c.leadTitle}</p>
-      <input name="name" required minLength={2} placeholder={c.leadName} aria-label={c.leadName} autoComplete="name" className="field !min-h-10 !py-2 !text-sm" />
-      <input name="email" type="email" required placeholder={c.leadEmail} aria-label={c.leadEmail} autoComplete="email" dir="ltr" className="field !min-h-10 !py-2 !text-sm" />
-      <input name="phone" type="tel" placeholder={c.leadPhone} aria-label={c.leadPhone} autoComplete="tel" dir="ltr" className="field !min-h-10 !py-2 !text-sm" />
-      <input name="message" placeholder={c.leadMessage} aria-label={c.leadMessage} className="field !min-h-10 !py-2 !text-sm" />
+      <input name="name" required minLength={2} placeholder={c.leadName} aria-label={c.leadName} autoComplete="name" className="field !min-h-11 !py-2 !text-base sm:!min-h-10 sm:!text-sm" />
+      <input name="email" type="email" required placeholder={c.leadEmail} aria-label={c.leadEmail} autoComplete="email" dir="ltr" className="field !min-h-11 !py-2 !text-base sm:!min-h-10 sm:!text-sm" />
+      <input name="phone" type="tel" placeholder={c.leadPhone} aria-label={c.leadPhone} autoComplete="tel" dir="ltr" className="field !min-h-11 !py-2 !text-base sm:!min-h-10 sm:!text-sm" />
+      <input name="message" placeholder={c.leadMessage} aria-label={c.leadMessage} className="field !min-h-11 !py-2 !text-base sm:!min-h-10 sm:!text-sm" />
       <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       {error && <p role="alert" className="text-xs text-[hsl(var(--destructive))]">{error}</p>}
       <button disabled={busy} className="btn btn-primary !min-h-10 w-full">{c.leadSubmit}</button>
@@ -148,15 +148,16 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       aria-modal="false"
       aria-label={c.title}
       dir={dir}
-      hidden={!open}
-      className="fixed inset-x-3 bottom-20 z-[55] flex max-h-[min(640px,calc(100dvh-7rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.75)] sm:inset-x-auto sm:end-5 sm:w-[390px]"
+      aria-hidden={!open}
+      // A class toggle, not the hidden attribute: Tailwind's .flex would override [hidden].
+      className={`${open ? "flex chat-open" : "hidden"} fixed inset-x-3 bottom-20 z-[55] max-h-[min(640px,calc(100dvh-7rem))] flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.75)] sm:inset-x-auto sm:end-5 sm:w-[390px]`}
     >
       <header className="flex items-start justify-between gap-3 border-b border-[var(--line)] px-4 py-3">
         <div>
           <p className="font-semibold t-primary">{c.title}</p>
           <p className="text-xs t-muted">{c.subtitle}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label={c.close} className="rounded-full p-1.5 t-muted hover:t-primary"><X className="h-4 w-4" /></button>
+        <button type="button" onClick={onClose} aria-label={c.close} className="-me-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full t-muted hover:t-primary"><X className="h-5 w-5" /></button>
       </header>
 
       <div ref={scroller} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm" aria-live="polite">
@@ -164,7 +165,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         {messages.length === 0 && (
           <div className="flex flex-wrap gap-2">
             {c.suggestions.map((suggestion) => (
-              <button key={suggestion} type="button" onClick={() => void ask(suggestion)} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs t-secondary hover:border-[var(--line-strong)]">
+              <button key={suggestion} type="button" onClick={() => void ask(suggestion)} className="min-h-10 rounded-full border border-[var(--line)] px-3.5 py-2 text-sm t-secondary hover:border-[var(--line-strong)] sm:min-h-0 sm:py-1.5 sm:text-xs">
                 {suggestion}
               </button>
             ))}
@@ -196,7 +197,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             maxLength={1000}
             placeholder={c.placeholder}
             aria-label={c.placeholder}
-            className="field !min-h-11 flex-1 !py-2 !text-sm"
+            className="field !min-h-11 flex-1 !py-2 !text-base sm:!text-sm"
           />
           <button disabled={busy || !input.trim()} aria-label={c.send} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f5f5f7] text-black disabled:opacity-40">
             <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />

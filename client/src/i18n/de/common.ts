@@ -96,6 +96,10 @@ export const common: Dict["common"] = {
     concept: "Konzeptprojekt",
     lab: "Lab-Projekt",
   },
+  availability: {
+    open: "Wir nehmen neue Projekte an",
+    waitlist: "Derzeit ausgebucht – neue Anfragen kommen auf die Warteliste",
+  },
   newsletter: {
     title: "Den nächsten Leitfaden per E-Mail erhalten",
     text: "Wir schreiben nur, wenn ein neuer Insights-Leitfaden erscheint. Sonst nichts.",
@@ -107,6 +111,7 @@ export const common: Dict["common"] = {
     error: "Das Abonnieren hat nicht geklappt. Bitte prüfen Sie die Adresse und versuchen Sie es erneut.",
   },
   form: {
+    estimatePrefill: "Ich interessiere mich für:",
     name: "Ihr Name",
     email: "Geschäftliche E-Mail",
     phone: "Telefon / WhatsApp (optional)",

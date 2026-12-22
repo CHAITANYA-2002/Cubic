@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { insertConsultationRequestSchema } from "@shared/schema";
 import { priceIn, type Currency } from "@shared/site";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { SERVICE_SLUGS, type ServiceSlug } from "@/data/services";
 import { useI18n } from "@/i18n";
+import { en } from "@/i18n/en";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { formatMoney, useSite } from "@/lib/site";
 
 // Budget bands per market. INR follows the Indian rate card; others derive from USD.
@@ -35,14 +37,21 @@ type ContactFormProps = {
   compact?: boolean;
   /** Service slug to preselect, e.g. on a service detail page. */
   defaultService?: ServiceSlug;
-  /** Prefix for element ids, so a page can hold this form next to another one. */
+  /** Prefix for element ids, so a page can hold this form next to another one. Defaults to a unique id. */
   idPrefix?: string;
+  /** Text to start the message with, e.g. the services picked in the pricing estimator. */
+  defaultMessage?: string;
+  /** Replaces the default message hint, e.g. with questions specific to one offer. */
+  messagePlaceholder?: string;
 };
 
-export function ContactForm({ compact = false, defaultService, idPrefix = "" }: ContactFormProps = {}) {
+export function ContactForm({ compact = false, defaultService, idPrefix, messagePlaceholder, defaultMessage = "" }: ContactFormProps = {}) {
   const { t } = useI18n();
+  const autoId = useId();
+  const prefix = idPrefix ?? `${autoId}-`;
   const { site, currency } = useSite();
   const mutation = useSubmitContact();
+  const hydrated = useHydrated();
   const [errors, setErrors] = useState<Errors>({});
   const f = t.common.form;
 
@@ -73,12 +82,13 @@ export function ContactForm({ compact = false, defaultService, idPrefix = "" }: 
     );
   }
 
-  const id = (key: string) => `${idPrefix}${key}`;
+  const id = (key: string) => `${prefix}${key}`;
   const describedBy = (key: keyof Errors) => (errors[key] ? `${id(key)}-error` : undefined);
-  const serviceDefault = defaultService ? t.common.serviceNames[defaultService] : "";
+  // Leads store the English service name whatever the page language, so the admin Inbox stays consistent.
+  const serviceDefault = defaultService ? en.common.serviceNames[defaultService] : "";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id={id("name")} label={f.name} error={errors.name}>
           <input id={id("name")} name="name" autoComplete="name" required className="field" aria-invalid={Boolean(errors.name)} aria-describedby={describedBy("name")} />
@@ -99,7 +109,7 @@ export function ContactForm({ compact = false, defaultService, idPrefix = "" }: 
         <Field id={id("service")} label={f.service}>
           <select id={id("service")} name="service" className="field" defaultValue={serviceDefault}>
             <option value="">—</option>
-            {SERVICE_SLUGS.map((slug) => <option key={slug} value={t.common.serviceNames[slug]}>{t.common.serviceNames[slug]}</option>)}
+            {SERVICE_SLUGS.map((slug) => <option key={slug} value={en.common.serviceNames[slug]}>{t.common.serviceNames[slug]}</option>)}
           </select>
         </Field>
         {!compact && (
@@ -112,7 +122,7 @@ export function ContactForm({ compact = false, defaultService, idPrefix = "" }: 
         )}
       </div>
       <Field id={id("message")} label={f.message} error={errors.message}>
-        <textarea id={id("message")} name="message" rows={compact ? 4 : 5} required className="field" placeholder={f.messageHint} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy("message")} />
+        <textarea id={id("message")} name="message" rows={compact ? 4 : 5} required className="field" defaultValue={defaultMessage} placeholder={messagePlaceholder ?? f.messageHint} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy("message")} />
       </Field>
       {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
       <div aria-hidden="true" className="sr-only">
@@ -122,7 +132,7 @@ export function ContactForm({ compact = false, defaultService, idPrefix = "" }: 
       {mutation.isError && <p role="alert" className="text-sm text-[hsl(var(--destructive))]">{f.error}</p>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm t-secondary">{f.privacy}</p>
-        <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto" disabled={mutation.isPending}>
+        <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto" disabled={!hydrated || mutation.isPending}>
           {mutation.isPending ? f.sending : f.submit}
         </button>
       </div>

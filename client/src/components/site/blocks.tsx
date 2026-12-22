@@ -5,6 +5,7 @@ import type { OfferId } from "@shared/site";
 import { useI18n } from "@/i18n";
 import { useOfferPrice, useSite } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
+import { AvailabilityBadge } from "@/components/site/AvailabilityBadge";
 import type { ServiceSlug } from "@/data/services";
 
 /** Splits a headline so its second sentence (or closing phrase) can drop to the secondary tone. */
@@ -157,8 +158,9 @@ export function OfferPrice({ offer, prefix = false, className = "" }: { offer: O
   const { t } = useI18n();
   const price = useOfferPrice(offer);
   return (
-    <span className={className} dir="ltr">
-      {prefix ? `${t.common.price.from} ${price.from}` : price.label}
+    <span className={className}>
+      {/* Only the amount is forced left-to-right, so "From" and "/ month" sit correctly in RTL. */}
+      {prefix && `${t.common.price.from} `}<bdi dir="ltr">{prefix ? price.from : price.label}</bdi>
       {price.monthly && <span className="text-[0.85em] font-normal t-secondary"> {t.common.price.perMonth}</span>}
     </span>
   );
@@ -190,13 +192,14 @@ export function TrustStrip() {
  * Closing call to action on every content page: the pitch and the two quick routes (book a call,
  * WhatsApp) beside a short enquiry form, so a visitor can reach us without leaving the page.
  */
-export function CtaBand({ title, text, service }: { title?: string; text?: string; accent?: boolean; service?: ServiceSlug }) {
+export function CtaBand({ title, text, service }: { title?: string; text?: string; service?: ServiceSlug }) {
   const { t } = useI18n();
   const { site } = useSite();
   return (
-    <section className="cta-band section-pad" aria-labelledby="cta-band-title">
+    <section id="enquire" className="cta-band section-pad" aria-labelledby="cta-band-title">
       <div className="container-w grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div className="lg:sticky lg:top-28">
+          <AvailabilityBadge className="mb-6" />
           <h2 id="cta-band-title" className="display-2 reveal"><Headline text={title ?? t.home.final.title} /></h2>
           <p className="lead reveal mt-6">{text ?? t.home.final.text}</p>
           <div className="reveal mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6">

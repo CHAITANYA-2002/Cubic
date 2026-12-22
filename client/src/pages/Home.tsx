@@ -27,7 +27,7 @@ function Hero() {
         <h1 className="display-1 mx-auto mt-5 max-w-5xl"><Headline text={h.title} animate /></h1>
         <p className="lead rise rise-2 mx-auto mt-7">{h.subtitle}</p>
         <div className="rise rise-3 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-7">
-          <Link href="/contact" className="btn btn-primary btn-lg">{h.primary}</Link>
+          <Link href="/book" className="btn btn-primary btn-lg">{h.primary}</Link>
           <MoreLink href="/work">{h.secondary}</MoreLink>
         </div>
         <p className="rise rise-4 mt-4 text-sm t-muted">{h.note}</p>

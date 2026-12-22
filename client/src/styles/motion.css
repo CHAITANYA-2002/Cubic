@@ -128,20 +128,24 @@
     }
 
     /* Hero copy lifts away and fades as the screen takes over. */
-    .hero-copy {
-      animation: hero-out linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 75vh;
+    @media (min-width: 768px) {
+      .hero-copy {
+        animation: hero-out linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 75vh;
+      }
     }
     @keyframes hero-out {
       to { opacity: 0.1; transform: translateY(-10vh) scale(0.94); }
     }
 
     /* Light sections open like a curtain: an inset rounded panel that widens to full bleed. */
-    .public-site main > section.theme-light {
-      animation: curtain linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
+    @media (min-width: 768px) {
+      .public-site main > section.theme-light {
+        animation: curtain linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
     }
     @keyframes curtain {
       from { clip-path: inset(0 4vw round 3rem); }
@@ -161,8 +165,8 @@
       to { translate: 0 6%; }
     }
 
-    /* Closing call to action grows into place. */
-    .cta-band > .container-w {
+    /* Closing call to action: the pitch grows into place; the form beside it stays still. */
+    .cta-band > .container-w > :first-child {
       animation: cta-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
@@ -205,6 +209,41 @@
   }
 }
 
+/* Pointer devices only: cards lift a little under the cursor (touch screens keep them still). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-card, .price-tile, .estimator-chip, .cta-form {
+    transition: translate 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .service-card:hover, .price-tile:hover {
+    translate: 0 -4px;
+    box-shadow: 0 28px 56px -36px rgba(0, 0, 0, 0.45);
+  }
+  .service-card:hover .service-card-icon { scale: 1.08; }
+  .service-card-icon { transition: scale 0.45s var(--ease-out); }
+}
+
+/* Article reading progress: a thin bar that fills with the page scroll (no JavaScript). */
+.reading-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 70;
+      height: 3px;
+      background: var(--brand);
+      transform-origin: left center;
+      animation: reading-grow linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+    [dir="rtl"] .reading-progress { transform-origin: right center; }
+    @keyframes reading-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
 /* Statement paragraph: words light up as the paragraph passes through the viewport (JS sets --p). */
 .statement-words > span {
   opacity: clamp(0.4, calc(var(--p, 1) * var(--n, 1) - var(--i, 0) + 0.4), 1);
@@ -216,7 +255,7 @@
 
 @media print {
   .reveal, .reveal-img, .reveal img, .reveal-img img, .process-steps > li, .mask-words .w > span,
-  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w, .scroll-type-row, .service-card {
+  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w > :first-child, .scroll-type-row, .service-card {
     opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important;
   }
 }

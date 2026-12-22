@@ -94,6 +94,10 @@ export const common = {
     concept: "Concept build",
     lab: "Lab project",
   },
+  availability: {
+    open: "Taking on new projects",
+    waitlist: "Fully booked — new enquiries join the waiting list",
+  },
   newsletter: {
     title: "Get the next guide by email",
     text: "We email only when we publish a new Insights guide. Nothing else.",
@@ -105,6 +109,7 @@ export const common = {
     error: "Couldn't subscribe. Please check the address and try again.",
   },
   form: {
+    estimatePrefill: "I'm interested in:",
     name: "Your name",
     email: "Work email",
     phone: "Phone / WhatsApp (optional)",

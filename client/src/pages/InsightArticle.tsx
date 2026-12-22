@@ -18,6 +18,7 @@ export default function InsightArticle() {
 
   return (
     <Layout>
+      <div className="reading-progress" aria-hidden="true" />
       <article>
         <header className="container-w pb-10 pt-12 md:pt-20">
           <Link href="/insights" className="mb-8 flex min-h-11 w-fit items-center gap-2 text-sm t-secondary hover:t-primary">
@@ -34,7 +35,7 @@ export default function InsightArticle() {
             <span aria-hidden="true">·</span>
             <span>{readingMinutes(article)} {i.minRead}</span>
           </p>
-          <img src={article.cover.src} alt={article.cover.alt} className="article-cover rise rise-3 mt-10" fetchPriority="high" decoding="async" />
+          <img src={article.cover.src} alt={article.cover.alt} className="article-cover mt-10" fetchPriority="high" decoding="async" />
         </header>
 
         <div className="container-w grid gap-12 pb-[var(--section-space)] lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20">

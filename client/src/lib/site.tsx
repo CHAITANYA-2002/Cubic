@@ -5,11 +5,13 @@ const CURRENCY_KEY = "cubic.currency";
 
 type SiteValue = {
   site: SiteSettings;
+  /** True once settings came from /api/site; false while the built-in defaults are shown. */
+  live: boolean;
   currency: Currency;
   setCurrency: (currency: Currency) => void;
 };
 
-const SiteContext = createContext<SiteValue>({ site: DEFAULT_SITE, currency: "INR", setCurrency: () => undefined });
+const SiteContext = createContext<SiteValue>({ site: DEFAULT_SITE, live: false, currency: "INR", setCurrency: () => undefined });
 
 const isCurrency = (value: unknown): value is Currency => (CURRENCIES as readonly unknown[]).includes(value);
 
@@ -67,11 +69,16 @@ async function fetchSite(): Promise<SiteSettings | null> {
 
 export function SiteProvider({ defaultCurrency, children }: { defaultCurrency: Currency; children: ReactNode }) {
   const [site, setSite] = useState<SiteSettings>(DEFAULT_SITE);
+  const [live, setLive] = useState(false);
   const [currency, setCurrencyState] = useState<Currency>(defaultCurrency);
 
   useEffect(() => {
     let active = true;
-    fetchSite().then((remote) => active && remote && setSite(remote));
+    fetchSite().then((remote) => {
+      if (!active || !remote) return;
+      setSite(remote);
+      setLive(true);
+    });
     const stored = readStoredCurrency();
     if (stored) setCurrencyState(stored);
     else detectCurrency().then((detected) => active && detected && setCurrencyState(detected));
@@ -85,7 +92,7 @@ export function SiteProvider({ defaultCurrency, children }: { defaultCurrency: C
     storeCurrency(next);
   }, []);
 
-  const value = useMemo(() => ({ site, currency, setCurrency }), [site, currency, setCurrency]);
+  const value = useMemo(() => ({ site, live, currency, setCurrency }), [site, live, currency, setCurrency]);
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

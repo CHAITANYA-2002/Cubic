@@ -29,7 +29,7 @@ export default function ServiceDetail() {
             <h1 className="display-1 service-title"><Headline text={item.title} animate /></h1>
             <p className="lead rise rise-2 mt-7 max-w-2xl">{item.intro}</p>
             <div className="rise rise-3 mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7">
-              <Link href="/contact" className="btn btn-primary btn-lg">{t.common.cta.getQuote}</Link>
+              <a href="#enquire" className="btn btn-primary btn-lg">{t.common.cta.getQuote}</a>
               {line && <MoreLink href="/work">{t.common.cta.seeWork}</MoreLink>}
             </div>
           </div>

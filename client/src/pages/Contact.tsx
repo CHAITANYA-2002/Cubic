@@ -1,14 +1,40 @@
+import { useEffect, useState } from "react";
 import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { OFFER_IDS, type OfferId } from "@shared/site";
+import { isServiceSlug, type ServiceSlug } from "@/data/services";
 import { Layout } from "@/components/site/Layout";
 import { PageHero } from "@/components/site/blocks";
 import { ContactForm } from "@/components/ContactForm";
+import { AvailabilityBadge } from "@/components/site/AvailabilityBadge";
 import { useI18n } from "@/i18n";
 import { useSite } from "@/lib/site";
+
+type Prefill = { key: string; service?: ServiceSlug; offers: OfferId[] };
+
+const EMPTY: Prefill = { key: "blank", offers: [] };
+
+/** Reads ?service=<slug> and ?estimate=<offer,offer> (from the pricing estimator) after hydration. */
+function readPrefill(search: string): Prefill {
+  const params = new URLSearchParams(search);
+  const service = params.get("service") ?? "";
+  const offers = (params.get("estimate") ?? "")
+    .split(",")
+    .filter((id): id is OfferId => (OFFER_IDS as readonly string[]).includes(id))
+    .slice(0, OFFER_IDS.length);
+  if (!isServiceSlug(service) && offers.length === 0) return EMPTY;
+  return { key: search, service: isServiceSlug(service) ? service : undefined, offers };
+}
 
 export default function Contact() {
   const { t } = useI18n();
   const { site } = useSite();
   const c = t.contact;
+  // Query strings are applied after mount so the prerendered HTML and the first client render match.
+  const [prefill, setPrefill] = useState<Prefill>(EMPTY);
+  useEffect(() => setPrefill(readPrefill(window.location.search)), []);
+  const prefillMessage = prefill.offers.length
+    ? `${t.common.form.estimatePrefill} ${prefill.offers.map((offer) => t.common.offerNames[offer]).join(", ")}.\n\n`
+    : "";
   const direct = [
     { icon: Mail, label: c.email, value: site.email, href: `mailto:${site.email}` },
     { icon: MessageCircle, label: c.whatsapp, value: site.phone, href: `https://wa.me/${site.whatsapp}`, external: true },
@@ -23,9 +49,10 @@ export default function Contact() {
         <div className="container-w grid gap-12 lg:grid-cols-[1.5fr_1fr]">
           <div className="card reveal p-6 md:p-10">
             <h2 className="display-3 mb-8">{c.formTitle}</h2>
-            <ContactForm />
+            <ContactForm key={prefill.key} defaultService={prefill.service} defaultMessage={prefillMessage} />
           </div>
           <aside className="space-y-8">
+            <AvailabilityBadge />
             <div>
               <h2 className="text-lg font-semibold t-primary">{c.directTitle}</h2>
               <ul className="mt-5 space-y-4">

@@ -33,7 +33,7 @@ function BookingForm({ start, channels, onDone, onChange }: { start: string; cha
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5">
+    <form method="post" onSubmit={submit} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--line)] p-4">
         <p className="flex items-center gap-2 font-medium t-primary"><CalendarCheck className="h-5 w-5" aria-hidden="true" />{formatSlot(start, intl)}</p>
         <button type="button" onClick={onChange} className="text-sm underline t-secondary">{b.change}</button>

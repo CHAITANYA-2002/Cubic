@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
 import { api } from "@shared/routes";
 import { useI18n } from "@/i18n";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 /** Posts one address to /api/newsletter (stored in D1, listed in the admin Subscribers tab). */
 async function subscribe(payload: { email: string; botcheck: string }): Promise<void> {
@@ -19,6 +20,7 @@ export function NewsletterForm() {
   const n = t.common.newsletter;
   const [invalid, setInvalid] = useState(false);
   const mutation = useMutation({ mutationFn: subscribe });
+  const hydrated = useHydrated();
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,7 +45,7 @@ export function NewsletterForm() {
           {n.success}
         </p>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="newsletter-form">
+        <form method="post" onSubmit={onSubmit} noValidate className="newsletter-form">
           <label htmlFor="newsletter-email" className="sr-only">{n.label}</label>
           <input
             id="newsletter-email"
@@ -62,7 +64,7 @@ export function NewsletterForm() {
             <label htmlFor="newsletter-botcheck">Leave empty</label>
             <input id="newsletter-botcheck" name="botcheck" type="text" tabIndex={-1} autoComplete="off" />
           </div>
-          <button type="submit" className="btn btn-primary" disabled={mutation.isPending}>
+          <button type="submit" className="btn btn-primary" disabled={!hydrated || mutation.isPending}>
             {mutation.isPending ? n.sending : n.submit}
           </button>
           {(invalid || mutation.isError) && (
