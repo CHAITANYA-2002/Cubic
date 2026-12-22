@@ -8,6 +8,10 @@ export const faq: Dict["faq"] = {
   subtitle: "Klare Antworten zu Preis, Ablauf, Eigentum und Risiko. Ist Ihre Frage nicht dabei, fragen Sie uns – wir antworten innerhalb eines Werktags.",
   stillTitle: "Noch Fragen?",
   stillText: "Schicken Sie uns Ihre Frage. Sie erhalten eine klare Antwort von der Person, die Ihr Projekt umsetzen würde.",
+  searchLabel: "FAQ durchsuchen",
+  searchPlaceholder: "z. B. „Zahlungsbedingungen“ oder „Code-Eigentum“",
+  results: "Passende Antworten: {count}",
+  noResults: "Keine Antwort passt zu Ihrer Suche. Fragen Sie uns direkt – wir antworten innerhalb eines Werktags.",
   categories: [
     {
       id: "pricing",

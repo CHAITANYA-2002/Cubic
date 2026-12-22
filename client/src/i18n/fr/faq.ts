@@ -8,6 +8,10 @@ export const faq: Dict["faq"] = {
   subtitle: "Des réponses directes sur le prix, la méthode, la propriété et les risques. Si votre question n'y figure pas, posez-la-nous — nous répondons sous un jour ouvré.",
   stillTitle: "Encore une question ?",
   stillText: "Envoyez-la-nous. Vous aurez une réponse directe de la personne qui développerait votre projet.",
+  searchLabel: "Rechercher dans la FAQ",
+  searchPlaceholder: "Par ex. « conditions de paiement » ou « propriété du code »",
+  results: "Réponses correspondantes : {count}",
+  noResults: "Aucune réponse ne correspond à votre recherche. Posez-nous la question directement — nous répondons sous un jour ouvré.",
   categories: [
     {
       id: "pricing",
