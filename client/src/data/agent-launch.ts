@@ -54,12 +54,13 @@ export const agentLaunch = {
     changesTitle: "What changes for you",
     tryThis: "Try it",
     open: "Open the live demo",
+    demoLabel: "Demo · sample data",
     chatNote: "The “Ask us anything” chat on this site is an assistant we built and run ourselves. Try it as a sample of the same craft.",
     systems: [
       {
         key: "frontdesk",
         label: "AI front desk",
-        title: "Never lose a booking again, even after hours.",
+        title: "Bookings answered around the clock, even after hours.",
         text: "An AI receptionist that books and reschedules appointments around the clock, fills last-minute cancellations from a waitlist and follows up with enquiries that went quiet.",
         does: ["Chat agent that books, reschedules and answers questions", "Automatic waitlist offers when a slot is cancelled", "Re-engagement messages for leads that never booked", "Owner dashboard with the week’s calendar and what the agent did"],
         changes: "Bookings stop slipping away after hours and to no-shows, and old enquiries are followed up without anyone on your team having to chase them.",
@@ -80,7 +81,7 @@ export const agentLaunch = {
         title: "Follow-ups that run themselves, with a person in control.",
         text: "Agents that take repetitive communication off your team. One researches prospects, writes personal outreach and books meetings for a person to close. The other sends the right customer email at every stage, and nothing leaves without approval.",
         does: ["Prospect research and fit scoring", "Personalised multi-step sequences, with every reply sorted", "Seven customer-lifecycle stages mapped end to end", "Deliverability and compliance checks, then one-click approval, before every send"],
-        changes: "Your team stops spending hours researching, writing and chasing. Every message goes out on time, on brand and approved, and the hours you get back go to customers instead of inboxes.",
+        changes: "Your team no longer spends its day researching, writing and chasing. Every message goes out on time and approved by a person.",
         fit: "Suited to sales-led teams and to regulated businesses that cannot risk a careless email.",
         demos: [
           {
@@ -103,7 +104,7 @@ export const agentLaunch = {
         key: "revenue",
         label: "Revenue intelligence",
         title: "Every number that matters, on one screen.",
-        text: "One dashboard for revenue, customers, sales pipeline, invoices, email and live chat, so the question “how are we doing this month?” takes seconds, not an afternoon.",
+        text: "One dashboard for revenue, customers, sales pipeline, invoices, email and live chat, so “how are we doing this month?” has one place to look.",
         does: ["Revenue and customer metrics with date ranges and comparisons", "Multi-pipeline CRM and lead inbox", "Invoicing, trials and billing views in more than one currency", "Email and live chat operations in the same app"],
         changes: "You stop checking five tools to understand the month. Revenue, customers, pipeline and cash owed sit in one place, in the detail you need to decide what to do next.",
         fit: "Built for subscription businesses; suited to any business that wants its numbers in one place.",

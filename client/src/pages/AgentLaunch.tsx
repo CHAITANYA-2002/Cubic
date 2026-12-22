@@ -49,6 +49,7 @@ function SystemRow({ system, index }: { system: LaunchSystem; index: number }) {
         <ul className="mt-7 space-y-4">
           {system.demos.map((demo) => (
             <li key={demo.url} className="launch-demo">
+              <p className="label mb-1">{a.launch.demoLabel}</p>
               <p className="font-semibold t-primary">{demo.name} <span className="font-normal t-muted">· {demo.text}</span></p>
               <p className="mt-1 text-sm t-secondary"><strong className="t-primary">{a.launch.tryThis}:</strong> {demo.tryThis}</p>
               <a href={demo.url} target="_blank" rel="noopener noreferrer" className="link-more">
