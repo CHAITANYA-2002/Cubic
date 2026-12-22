@@ -57,6 +57,15 @@ export type ConsultationRequest = {
   utm: string;
   createdAt: string;
   updatedAt: string;
+  /** 0005: account links, dedupe and close reason. Defaults in LEAD_DEFAULTS (shared/os.ts). */
+  clientId: number | null;
+  contactId: number | null;
+  duplicateOf: number | null;
+  closeReason: string;
+  closeNote: string;
+  firstResponseAt: string;
+  referredByClientId: number | null;
+  phoneDigits: string;
 };
 
 export type Subscriber = { id: number; email: string; subscribedAt: string };

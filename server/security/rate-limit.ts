@@ -36,4 +36,6 @@ export const LIMITS = {
   login: (ip: string): Window => ({ key: `login:${ip}`, max: 5, windowMs: 15 * 60 * 1000 }),
   contact: (ip: string): Window => ({ key: `contact:${ip}`, max: 5, windowMs: 60 * 1000 }),
   newsletter: (ip: string): Window => ({ key: `newsletter:${ip}`, max: 5, windowMs: 60 * 1000 }),
+  portal: (ip: string): Window => ({ key: `portal:${ip}`, max: 20, windowMs: 10 * 60 * 1000 }),
+  totp: (userId: number): Window => ({ key: `totp:${userId}`, max: 5, windowMs: 15 * 60 * 1000 }),
 };

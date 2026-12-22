@@ -7,6 +7,7 @@ import { loadDoc } from "../docs";
 import { logActivity } from "../os/activity";
 import { randomHex } from "../security/crypto";
 import { timelineEntry } from "../crm/timeline";
+import { findOpenDuplicate, newLeadDefaults, repeatEnquiry } from "../crm/dedupe";
 import { computeSlots, type Busy, type Host } from "./slots";
 
 export const loadScheduling = (db: D1Database): Promise<Scheduling> => loadDoc(db, "scheduling", schedulingInput);
@@ -44,16 +45,15 @@ export const newManageToken = () => randomHex(24);
 type Visitor = { name: string; email: string; phone: string; company: string; topic: string };
 
 /**
- * The lead behind a booking: an open lead with the same email is reused, otherwise a new one is
- * created (source "Call booking") and given to the host. Returns the lead id.
+ * The lead behind a booking: an open lead with the same email or phone is reused (noted, bumped
+ * and set back to New), otherwise a new one is created (source "Call booking") and given to the
+ * host. Returns the lead id.
  */
 export async function leadForBooking(db: D1Database, visitor: Visitor, hostId: number, startLabel: string): Promise<number> {
-  const existing = await db
-    .prepare("SELECT id FROM leads WHERE email = ? AND status <> 'Closed' ORDER BY id DESC LIMIT 1")
-    .bind(visitor.email)
-    .first<{ id: number }>();
+  const existing = await findOpenDuplicate(db, visitor);
   if (existing) {
-    await timelineEntry(db, "lead", existing.id, "meeting", `Booked a call for ${startLabel}`, null).run();
+    const said = `Booked a call for ${startLabel}${visitor.topic ? ` — ${visitor.topic}` : ""}`;
+    await db.batch(repeatEnquiry(db, existing, visitor, "Call booking", said, "meeting"));
     return existing.id;
   }
   const stamp = new Date().toISOString();
@@ -71,6 +71,7 @@ export async function leadForBooking(db: D1Database, visitor: Visitor, hostId: n
     assignedTo: hostId,
     page: "/book",
     utm: "",
+    ...newLeadDefaults(visitor.phone),
     createdAt: stamp,
     updatedAt: stamp,
   };

@@ -1,12 +1,14 @@
 import { Hono } from "hono";
-import { bookingPatchInput, manualBookingInput, type Booking } from "../../shared/crm";
-import { schedulingInput } from "../../shared/team";
+import { bookingPatchInput, manualBookingInput, type Booking, type TimelineEntity } from "../../shared/crm";
+import { can, schedulingInput } from "../../shared/team";
 import type { AppEnv } from "../env";
-import { bookings, users } from "../db/tables";
+import type { D1Database } from "../db/d1";
+import { bookings, projects, users, type UserRow } from "../db/tables";
 import { HttpError, parseId, readJson } from "../http";
 import { saveDoc } from "../docs";
 import { assertAdmin, assertMayTouch, scopeWhere } from "../crm/access";
 import { timelineEntry } from "../crm/timeline";
+import { assertClientExists } from "../os/records";
 import { buildIcs } from "./slots";
 import { bookingSummary, istLabel, loadScheduling, newManageToken } from "./store";
 
@@ -50,6 +52,8 @@ bookingAdminRoutes.post("/api/os/calls", async (c) => {
     outcome: "",
     locale: "en",
     manageToken: newManageToken(),
+    clientId: null,
+    projectId: null,
     createdAt: stamp,
     updatedAt: stamp,
   };
@@ -68,17 +72,53 @@ bookingAdminRoutes.patch("/api/os/calls/:id", async (c) => {
   assertMayTouch(user, booking.hostId);
   const input = bookingPatchInput.parse(await readJson(c));
   if (input.hostId && input.hostId !== booking.hostId) assertAdmin(user);
+  const links = await resolveLinks(db, user, booking, input);
 
   const rules = await loadScheduling(db);
-  const { start, ...rest } = input;
+  const { start, clientId: _client, projectId: _project, ...rest } = input;
   const moved = start ? { startAt: new Date(start).toISOString(), endAt: new Date(Date.parse(start) + rules.callMinutes * 60_000).toISOString() } : {};
-  const updated = bookings.firstRow(await bookings.update(db, id, { ...rest, ...moved, updatedAt: new Date().toISOString() }).run());
-  if (booking.leadId && input.status && input.status !== booking.status) {
+  const updated = bookings.firstRow(await bookings.update(db, id, { ...rest, ...links, ...moved, updatedAt: new Date().toISOString() }).run());
+  if (input.status && input.status !== booking.status) {
+    const target = outcomeTarget({ ...booking, ...links });
     const note = input.outcome ? `${input.status}: ${input.outcome}` : `Call marked ${input.status}`;
-    await timelineEntry(db, "lead", booking.leadId, "call", note, user).run();
+    if (target) await timelineEntry(db, target.entity, target.id, "call", target.entity === "lead" ? note : `Call with ${booking.name}. ${note}`, user).run();
   }
   return c.json(updated);
 });
+
+type Links = Pick<Booking, "clientId" | "projectId">;
+
+/**
+ * Linking a call to an account or project. A project implies its account; each link needs the
+ * role to open that section, and the record must exist.
+ */
+async function resolveLinks(db: D1Database, user: UserRow, booking: Booking, input: { clientId?: number | null; projectId?: number | null }): Promise<Partial<Links>> {
+  if (input.clientId === undefined && input.projectId === undefined) return {};
+  if (input.clientId) {
+    if (!can(user.role, "clients")) throw new HttpError(403, "Your role cannot link calls to accounts.");
+    await assertClientExists(db, input.clientId);
+  }
+  const projectId = input.projectId === undefined ? booking.projectId : input.projectId;
+  const project = projectId ? await projects.byId(db, projectId) : null;
+  if (input.projectId) {
+    if (!can(user.role, "projects")) throw new HttpError(403, "Your role cannot link calls to projects.");
+    if (!project) throw new HttpError(400, "Choose an existing project");
+    if (input.clientId && input.clientId !== project.clientId) throw new HttpError(400, "That project belongs to another account.");
+    return { clientId: project.clientId, projectId: project.id };
+  }
+  const clientId = input.clientId === undefined ? booking.clientId : input.clientId;
+  // A kept project link survives only while it belongs to the linked account.
+  const keepProject = project && clientId === project.clientId ? project.id : null;
+  return { clientId: clientId ?? null, projectId: keepProject };
+}
+
+/** Where a call's outcome is logged: the project if linked, else the account, else the lead. */
+function outcomeTarget(call: Pick<Booking, "projectId" | "clientId" | "leadId">): { entity: TimelineEntity; id: number } | null {
+  if (call.projectId) return { entity: "project", id: call.projectId };
+  if (call.clientId) return { entity: "client", id: call.clientId };
+  if (call.leadId) return { entity: "lead", id: call.leadId };
+  return null;
+}
 
 bookingAdminRoutes.get("/api/os/calls/:id/ics", async (c) => {
   const booking = await bookings.byId(c.env.DB, parseId(c));

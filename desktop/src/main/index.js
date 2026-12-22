@@ -1,17 +1,23 @@
 "use strict";
 const path = require("node:path");
 const fs = require("node:fs");
-const { app, BrowserWindow, WebContentsView, Tray, Menu, Notification, ipcMain, shell, session, globalShortcut, nativeImage, dialog } = require("electron");
+const { app, BrowserWindow, WebContentsView, Tray, Menu, Notification, ipcMain, shell, session, globalShortcut, nativeImage, dialog, safeStorage } = require("electron");
 const { Settings } = require("./settings");
 const { siteStatus, runSteps, isRepo, GIT_ACTIONS } = require("./sites");
-const { freshItems, unreadCount } = require("./poller");
-const { writeBackup, listBackups, summarize, backupDue } = require("./backup");
+const { freshItems, unreadCount, dueItems } = require("./poller");
+const { writeBackup, listBackups, summarize, summarizeBackup, backupDue } = require("./backup");
+const { encryptText } = require("./vault");
+const { PassphraseStore } = require("./keystore");
+const { buildQuickAdd, localDate } = require("./quickadd");
+const { createFeatures } = require("./features");
 
 const RENDERER = path.join(__dirname, "..", "renderer");
 const SIDEBAR = 76;
 const PARTITION = "persist:cubic-os";
 
 let settings;
+let passphrases;
+let features;
 let win = null;
 let osView = null;
 let quickWin = null;
@@ -157,6 +163,20 @@ function send(channel, payload) {
   if (win && !win.isDestroyed()) win.webContents.send(channel, payload);
 }
 
+/** Opens a Cubic OS page (an /admin path from the API or our own code) in the OS panel. */
+function openOs(href) {
+  showWindow("os");
+  if (typeof href === "string" && href.startsWith("/admin")) osView.webContents.loadURL(osOrigin() + href);
+}
+
+/** A Windows notification; clicking it opens `href` in Cubic OS, or just the window. */
+function notify(title, body, href) {
+  if (!Notification.isSupported()) return;
+  const note = new Notification({ title, body: body || "Cubic OS", icon: path.join(RENDERER, "icon.png") });
+  note.on("click", () => (href ? openOs(href) : showWindow()));
+  note.show();
+}
+
 function openQuickAdd() {
   if (quickWin && !quickWin.isDestroyed()) {
     quickWin.show();
@@ -181,11 +201,21 @@ function openQuickAdd() {
 
 // ---------------------------------------------------------------- tray and notifications
 
+/** "Due this week": compliance, renewal and SLA items from the latest feed, each opening its record. */
+function dueMenu() {
+  const due = dueItems(latestActivity);
+  if (!due.length) return { label: "Due this week: nothing", enabled: false };
+  const shown = due.slice(0, 12).map((item) => ({ label: item.title.slice(0, 80), click: () => openOs(item.href) }));
+  const more = due.length > shown.length ? [{ type: "separator" }, { label: `${due.length - shown.length} more in Cubic OS…`, click: () => showWindow("os") }] : [];
+  return { label: `Due this week (${due.length})`, submenu: [...shown, ...more] };
+}
+
 function trayMenu() {
   const count = unreadCount(latestActivity, settings.get().lastSeenActivity);
   return Menu.buildFromTemplate([
     { label: count ? `Open Cubic Desk (${count} new)` : "Open Cubic Desk", click: () => showWindow("os") },
-    { label: "Quick add lead or task…", accelerator: "CommandOrControl+Shift+L", click: openQuickAdd },
+    { label: "Quick add lead, task, time or ticket…", accelerator: "CommandOrControl+Shift+L", click: openQuickAdd },
+    dueMenu(),
     { type: "separator" },
     { label: "Websites", click: () => showWindow("sites") },
     { label: "Back up Cubic OS now", click: () => runBackup(true) },
@@ -233,17 +263,9 @@ async function poll() {
     latestActivity = Array.isArray(feed.items) ? feed.items : [];
     const fresh = freshItems(latestActivity, announced, primed);
     primed = true;
-    if (Notification.isSupported()) {
-      fresh.slice(0, 5).forEach((item) => {
-        const note = new Notification({ title: item.title, body: item.detail || "Cubic OS", icon: path.join(RENDERER, "icon.png") });
-        note.on("click", () => {
-          showWindow("os");
-          osView.webContents.loadURL(osOrigin() + item.href);
-        });
-        note.show();
-      });
-      if (fresh.length > 5) new Notification({ title: `${fresh.length - 5} more updates`, body: "Open Cubic Desk to see everything." }).show();
-    }
+    fresh.slice(0, 5).forEach((item) => notify(item.title, item.detail, item.href));
+    if (fresh.length > 5) notify(`${fresh.length - 5} more updates`, "Open Cubic Desk to see everything.");
+    features.onPoll();
     send("desk:poll", { ok: true, at: new Date().toISOString() });
   } catch (error) {
     send("desk:poll", { ok: false, at: new Date().toISOString(), error: error.message });
@@ -259,13 +281,34 @@ function startPolling() {
 
 // ---------------------------------------------------------------- backups
 
+/** The text to write: plain JSON, or an encrypted envelope when encryption is on. */
+async function backupContent(data) {
+  const json = JSON.stringify(data, null, 2);
+  if (!settings.get().backupEncrypt) return { content: json, encrypted: false };
+  const passphrase = passphrases.get();
+  // Never fall back to plain JSON silently once the owner asked for encryption.
+  if (!passphrase) throw new Error("Backup encryption is on but the passphrase could not be read. Set it again in Settings.");
+  return { content: await encryptText(json, passphrase), encrypted: true };
+}
+
+/** Tells Cubic OS when the last backup ran, for the dashboard's backup age. Best effort. */
+async function reportBackup(at) {
+  try {
+    await osApi("POST", "/api/os/health/backup", { at });
+  } catch {
+    /* older server or a role without settings access: the local backup still counts */
+  }
+}
+
 async function runBackup(manual) {
   const s = settings.get();
   try {
     const data = await osApi("GET", "/api/os/export");
-    const json = JSON.stringify(data, null, 2);
-    const file = writeBackup(s.backupDir, json, s.backupKeep);
-    settings.update({ lastBackupAt: new Date().toISOString() });
+    const { content, encrypted } = await backupContent(data);
+    const file = writeBackup(s.backupDir, content, s.backupKeep, encrypted);
+    const at = new Date().toISOString();
+    settings.update({ lastBackupAt: at });
+    reportBackup(at);
     if (manual && Notification.isSupported()) new Notification({ title: "Backup saved", body: path.basename(file) }).show();
     send("desk:backup", { ok: true, file });
     return { ok: true, file, counts: summarize(data) };
@@ -309,6 +352,8 @@ function registerIpc() {
     activity: latestActivity,
     unread: unreadCount(latestActivity, settings.get().lastSeenActivity),
     running: [...running],
+    passphraseSaved: passphrases.has(),
+    encryptionAvailable: passphrases.available(),
   }));
   handle("desk:panel", (panel) => {
     if (["os", "sites", "content", "backups", "settings", "help"].includes(panel)) setPanel(panel);
@@ -382,7 +427,16 @@ function registerIpc() {
     const safe = path.basename(String(name));
     const full = path.join(dir, safe);
     if (!fs.existsSync(full)) throw new Error("Backup not found");
-    return summarize(fs.readFileSync(full, "utf8"));
+    return summarizeBackup(fs.readFileSync(full, "utf8"), passphrases.get());
+  });
+  handle("desk:backup-passphrase", (passphrase) => {
+    // An empty value forgets the passphrase and turns encryption off; old .enc files then need it typed again.
+    if (passphrase === "" || passphrase === null) {
+      passphrases.clear();
+      return settings.update({ backupEncrypt: false });
+    }
+    passphrases.set(String(passphrase));
+    return settings.update({ backupEncrypt: true });
   });
   handle("desk:backup-folder", () => {
     fs.mkdirSync(settings.get().backupDir, { recursive: true });
@@ -390,6 +444,7 @@ function registerIpc() {
   });
   handle("desk:settings-save", (patch) => {
     const before = settings.get();
+    if (patch && patch.backupEncrypt === true && !passphrases.has()) throw new Error("Set a backup passphrase before turning encryption on.");
     const next = settings.update(patch || {});
     applyLoginItem();
     if (next.pollSeconds !== before.pollSeconds) startPolling();
@@ -401,33 +456,14 @@ function registerIpc() {
     return result.canceled ? null : result.filePaths[0];
   });
   handle("desk:quick-add", async (input) => {
-    const kind = input && input.kind;
-    if (kind === "lead") {
-      const body = {
-        name: String(input.name || "").slice(0, 100),
-        email: String(input.email || "").slice(0, 254),
-        phone: String(input.phone || "").slice(0, 30),
-        company: String(input.company || "").slice(0, 120),
-        service: String(input.service || "").slice(0, 100),
-        message: String(input.message || "").slice(0, 3000),
-        source: String(input.source || "Other"),
-      };
-      const lead = await osApi("POST", "/api/os/leads", body);
-      poll();
-      return { ok: true, id: lead && lead.id };
-    }
-    if (kind === "task") {
-      const body = {
-        title: String(input.title || "").slice(0, 240),
-        dueDate: /^\d{4}-\d{2}-\d{2}$/.test(input.dueDate || "") ? input.dueDate : "",
-        priority: ["Low", "Normal", "High"].includes(input.priority) ? input.priority : "Normal",
-        notes: String(input.notes || "").slice(0, 2000),
-      };
-      const task = await osApi("POST", "/api/os/tasks", body);
-      return { ok: true, id: task && task.id };
-    }
-    throw new Error("Choose lead or task");
+    const { path: apiPath, body } = buildQuickAdd(input, localDate());
+    const saved = await osApi("POST", apiPath, body);
+    if (input.kind === "lead" || input.kind === "ticket") poll();
+    return { ok: true, id: saved && saved.id };
   });
+  handle("desk:quick-options", () => features.getOptions());
+  handle("desk:client-sites", () => features.siteState());
+  handle("desk:client-sites-check", () => features.checkSites());
   handle("desk:quick-open", () => openQuickAdd());
   handle("desk:quick-close", () => quickWin && !quickWin.isDestroyed() && quickWin.close());
   handle("desk:open-external", (url) => {
@@ -440,6 +476,8 @@ function registerIpc() {
 app.whenReady().then(() => {
   app.setAppUserModelId("com.cubictech.desk");
   settings = new Settings(app.getPath("userData"), app.getPath("home"));
+  passphrases = new PassphraseStore(app.getPath("userData"), safeStorage);
+  features = createFeatures({ osApi, settings, notify, send });
   registerIpc();
   createWindow();
   if (process.argv.includes("--hidden")) win.once("ready-to-show", () => win.hide());
@@ -452,9 +490,13 @@ app.whenReady().then(() => {
   applyLoginItem();
   startPolling();
   scheduleBackups();
+  features.start();
 
-  // Polling pauses while the laptop sleeps; catch up on wake.
-  require("electron").powerMonitor.on("resume", () => poll());
+  // Polling pauses while the laptop sleeps; catch up on wake (feed, Monday nudge, site checks).
+  require("electron").powerMonitor.on("resume", () => {
+    poll();
+    features.tick();
+  });
   // After the user signs in inside the Cubic OS tab, poll straight away.
   osView.webContents.on("did-navigate-in-page", () => !primed && poll());
 });

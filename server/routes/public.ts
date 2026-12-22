@@ -9,9 +9,39 @@ import { hit, LIMITS } from "../security/rate-limit";
 import { currencyFor, normaliseCountry } from "../site/geo";
 import { loadSite } from "../site/settings";
 import { chooseAssignee } from "../crm/assign";
+import { findOpenDuplicate, newLeadDefaults, repeatEnquiry } from "../crm/dedupe";
 import { notifyTeam } from "../mail";
 
 export const publicRoutes = new Hono<AppEnv>();
+
+type Enquiry = Pick<ConsultationRequest, "name" | "email" | "phone" | "company" | "service" | "budget" | "message" | "page" | "utm">;
+
+/**
+ * Someone who already has an open lead (same email or phone) is noted on that lead instead of
+ * getting a second one. Returns the lead id and whether it was a repeat.
+ */
+async function saveEnquiry(db: AppEnv["Bindings"]["DB"], input: Enquiry, source: string): Promise<{ id: number; repeat: boolean }> {
+  const existing = await findOpenDuplicate(db, input);
+  if (existing) {
+    await db.batch(repeatEnquiry(db, existing, input, source, input.message));
+    return { id: existing.id, repeat: true };
+  }
+  const stamp = new Date().toISOString();
+  const lead: Omit<ConsultationRequest, "id"> = {
+    ...input,
+    status: "New",
+    notes: "",
+    source,
+    assignedTo: await chooseAssignee(db),
+    ...newLeadDefaults(input.phone),
+    createdAt: stamp,
+    updatedAt: stamp,
+  };
+  const [inserted] = await db.batch([leads.insert(db, lead), ...logActivity(db, "lead", `New enquiry from ${lead.name}${lead.company ? ` (${lead.company})` : ""}`)]);
+  const row = leads.firstRow(inserted);
+  if (!row) throw new Error("Lead insert returned no row");
+  return { id: row.id, repeat: false };
+}
 
 const rejectBots = (botcheck: string | undefined) => {
   if (botcheck && botcheck.trim() !== "") throw new HttpError(400, "Submission rejected.");
@@ -23,25 +53,12 @@ publicRoutes.post(api.contact.submit.path, async (c) => {
   const { botcheck, ...input } = api.contact.submit.input.parse(await readJson(c));
   rejectBots(botcheck);
 
-  const stamp = new Date().toISOString();
-  const lead: Omit<ConsultationRequest, "id"> = {
-    ...input,
-    status: "New",
-    notes: "",
-    source: input.page.startsWith("chaitanyakhurana.com") ? "Portfolio form" : "Website form",
-    assignedTo: await chooseAssignee(db),
-    createdAt: stamp,
-    updatedAt: stamp,
-  };
-  const [inserted] = await db.batch([
-    leads.insert(db, lead),
-    ...logActivity(db, "lead", `New enquiry from ${lead.name}${lead.company ? ` (${lead.company})` : ""}`),
-  ]);
-  const row = leads.firstRow(inserted);
-  if (!row) throw new Error("Lead insert returned no row");
-  const facts = [`${row.name} <${row.email}>${row.phone ? ` · ${row.phone}` : ""}`, row.company, row.service ? `Service: ${row.service}` : "", row.budget ? `Budget: ${row.budget}` : ""];
-  const details = `${facts.filter(Boolean).join("\n")}\n\n${row.message}`;
-  await notifyTeam(c.env, `New enquiry: ${row.name}${row.company ? ` (${row.company})` : ""}`, details, row.email);
+  const source = input.page.startsWith("chaitanyakhurana.com") ? "Portfolio form" : "Website form";
+  const row = await saveEnquiry(db, input, source);
+  const facts = [`${input.name} <${input.email}>${input.phone ? ` · ${input.phone}` : ""}`, input.company, input.service ? `Service: ${input.service}` : "", input.budget ? `Budget: ${input.budget}` : ""];
+  const details = `${facts.filter(Boolean).join("\n")}\n\n${input.message}`;
+  const subject = `${row.repeat ? "Repeat enquiry" : "New enquiry"}: ${input.name}${input.company ? ` (${input.company})` : ""}`;
+  await notifyTeam(c.env, subject, details, input.email);
   // The visitor needs to know it arrived, not what is stored about them.
   return c.json({ id: row.id, ok: true }, 201);
 });

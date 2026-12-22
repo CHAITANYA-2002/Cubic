@@ -10,7 +10,8 @@ const rupees = z.coerce.number().int().min(0).max(1_000_000_000);
 const email = z.string().trim().toLowerCase().email("Enter a valid email").max(254);
 const phone = text(30).refine((value) => value === "" || value.replace(/\D/g, "").length >= 7, "Enter a valid phone number");
 
-export const LEAD_SOURCES = ["Website form", "Portfolio form", "Chatbot", "Call booking", "WhatsApp", "Phone", "Email", "Referral", "LinkedIn", "Event", "Other"] as const;
+export const LEAD_SOURCES = ["Website form", "Portfolio form", "Chatbot", "Call booking", "WhatsApp", "Phone", "Email", "Referral", "Partner", "Warm network", "Outbound", "LinkedIn", "Event", "Other"] as const;
+export const LEAD_CLOSE_REASONS = ["Qualified", "Disqualified", "Duplicate", "Referred out", "No response", "Spam"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 /** A lead the team adds by hand (a WhatsApp message, a referral, a phone call). */
@@ -31,13 +32,21 @@ export const leadPatchInput = z.object({
   notes: text(3000).optional(),
   assignedTo: z.coerce.number().int().positive().nullable().optional(),
   source: z.enum(LEAD_SOURCES).optional(),
+  name: text(100).min(2).optional(),
+  email: email.or(z.literal("")).optional(),
+  phone: phone.optional(),
+  company: text(120).optional(),
+  service: text(100).optional(),
+  closeReason: z.enum(LEAD_CLOSE_REASONS).or(z.literal("")).optional(),
+  closeNote: text(400).optional(),
+  referredByClientId: z.coerce.number().int().positive().nullable().optional(),
 });
 
 // ---- Timeline ----
 
 export const TIMELINE_ENTITIES = ["lead", "deal", "client", "project"] as const;
 export type TimelineEntity = (typeof TIMELINE_ENTITIES)[number];
-export const TIMELINE_KINDS = ["note", "call", "email", "whatsapp", "meeting"] as const;
+export const TIMELINE_KINDS = ["note", "call", "email", "whatsapp", "meeting", "referral_ask", "referral_out"] as const;
 
 export const timelineInput = z.object({
   kind: z.enum(TIMELINE_KINDS).default("note"),
@@ -58,6 +67,7 @@ export type TimelineEntry = {
 // ---- Tasks ----
 
 export const TASK_PRIORITIES = ["Low", "Normal", "High"] as const;
+export const TASK_REPEATS = ["", "weekly", "monthly", "quarterly"] as const;
 
 export const taskInput = z.object({
   title: text(240).min(2, "Describe the task"),
@@ -69,10 +79,14 @@ export const taskInput = z.object({
   entityLabel: text(200).default(""),
   assignedTo: z.coerce.number().int().positive().nullable().default(null),
   notes: text(2000).default(""),
+  milestoneId: text(40).default(""),
+  waitingOnClient: z.boolean().default(false),
+  repeat: z.enum(TASK_REPEATS).default(""),
 });
 
 export type Task = z.infer<typeof taskInput> & {
   id: number;
+  sequenceRunId: number | null;
   createdBy: number | null;
   completedAt: string;
   createdAt: string;
@@ -104,6 +118,8 @@ export const bookingPatchInput = z.object({
   meetingLink: text(300).optional(),
   hostId: z.coerce.number().int().positive().optional(),
   start: z.string().datetime().optional(),
+  clientId: z.coerce.number().int().positive().nullable().optional(),
+  projectId: z.coerce.number().int().positive().nullable().optional(),
 });
 
 export const manualBookingInput = z.object({
@@ -137,6 +153,8 @@ export type Booking = {
   outcome: string;
   locale: string;
   manageToken: string;
+  clientId: number | null;
+  projectId: number | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -205,5 +223,8 @@ export const expenseInput = z.object({
   amountInr: rupees.refine((value) => value > 0, "Enter the amount"),
   gstInr: rupees.default(0),
   projectId: z.coerce.number().int().positive().nullable().default(null),
+  vendorGstin: text(15).default(""),
+  vendorInvoiceNo: text(60).default(""),
+  itcEligible: z.boolean().default(false),
 });
 export type Expense = z.infer<typeof expenseInput> & { id: number; createdAt: string; updatedAt: string };

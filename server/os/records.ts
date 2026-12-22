@@ -17,7 +17,16 @@ export function buildDeal(input: DealInput, previous?: Deal): Omit<Deal, "id"> {
   const stageChanged = previous && previous.stage !== input.stage;
   const probability = input.probability ?? (stageChanged || !previous ? STAGE_PROBABILITY[input.stage] : previous.probability);
   const stamp = now();
-  return { ...input, probability, createdAt: previous?.createdAt ?? stamp, updatedAt: stamp };
+  return {
+    ...input,
+    probability,
+    wonAt: previous?.wonAt ?? "",
+    lostAt: previous?.lostAt ?? "",
+    stageChangedAt: previous?.stageChangedAt ?? "",
+    fxToInr: previous?.fxToInr ?? 1,
+    createdAt: previous?.createdAt ?? stamp,
+    updatedAt: stamp,
+  };
 }
 
 export function required<T>(row: T | null, message = "Not found"): T {

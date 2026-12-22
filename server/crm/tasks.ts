@@ -3,12 +3,17 @@ import { taskInput, type Task } from "../../shared/crm";
 import type { AppEnv } from "../env";
 import { tasks } from "../db/tables";
 import { HttpError, parseId, readJson } from "../http";
+import { istToday } from "../../shared/outreach";
+import { reconcileQuietly } from "../outreach/reconcile";
+import { taskFollowUps } from "../outreach/task-followups";
 import { allowedAssignee, assertMayTouch, scopeWhere } from "./access";
 
 /** Follow-ups and to-dos. Mounted behind requireUser + the "tasks" area. */
 export const taskRoutes = new Hono<AppEnv>();
 
 taskRoutes.get("/api/os/tasks", async (c) => {
+  // Once a day this starts after-delivery / reactivation runs and stops finished ones (no cron on Pages).
+  await reconcileQuietly(c.env.DB, istToday());
   const scope = scopeWhere(c.get("user"));
   const rows = await tasks.all(c.env.DB, scope.where, scope.params);
   // Open first (soonest due first, undated last), then the 100 most recently finished.
@@ -26,6 +31,7 @@ taskRoutes.post("/api/os/tasks", async (c) => {
     ...input,
     assignedTo: allowedAssignee(user, input.assignedTo ?? user.id, user.id),
     createdBy: user.id,
+    sequenceRunId: null,
     completedAt: input.done ? stamp : "",
     createdAt: stamp,
     updatedAt: stamp,
@@ -45,7 +51,11 @@ taskRoutes.patch("/api/os/tasks/:id", async (c) => {
   const stamp = new Date().toISOString();
   const completedAt = input.done ? previous.completedAt || stamp : "";
   const assignedTo = allowedAssignee(user, "assignedTo" in body ? input.assignedTo : undefined, previous.assignedTo);
-  return c.json(tasks.firstRow(await tasks.update(db, id, { ...input, assignedTo, completedAt, updatedAt: stamp }).run()));
+  const next: Task = { ...previous, ...input, assignedTo, completedAt, updatedAt: stamp };
+  // Ticking a task off books the next repeat and logs sequence steps such as the referral ask.
+  const followUps = input.done && !previous.done ? await taskFollowUps(db, next, user, istToday()) : [];
+  const [updated] = await db.batch([tasks.update(db, id, { ...input, assignedTo, completedAt, updatedAt: stamp }), ...followUps]);
+  return c.json(tasks.firstRow(updated));
 });
 
 taskRoutes.delete("/api/os/tasks/:id", async (c) => {

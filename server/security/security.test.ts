@@ -46,6 +46,16 @@ describe("roles", () => {
     expect(can("admin", "team")).toBe(false);
     expect(can("admin", "invoices")).toBe(true);
   });
+  it("keeps the audit log with the owner and reports away from sales", () => {
+    expect(can("owner", "audit")).toBe(true);
+    expect(can("admin", "audit")).toBe(false);
+    expect(can("admin", "reports")).toBe(true);
+    expect(can("sales", "reports")).toBe(false);
+    expect(can("delivery", "reports")).toBe(false);
+    expect(can("delivery", "care")).toBe(true);
+    expect(can("delivery", "invoices")).toBe(false);
+    expect(can("delivery", "pipeline")).toBe(false);
+  });
 });
 
 describe("lead routing", () => {

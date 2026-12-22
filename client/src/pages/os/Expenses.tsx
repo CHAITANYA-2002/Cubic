@@ -6,7 +6,18 @@ import { useExpenses } from "@/lib/workspace-api";
 import { Actions, dangerButton, Empty, Field, FormError, ghostButton, inputClass, Modal, Panel, primaryButton, Stat } from "./ui";
 
 type Draft = Omit<Expense, "id" | "createdAt" | "updatedAt">;
-const blank = (): Draft => ({ date: todayIso(), category: "Software & tools", vendor: "", description: "", amountInr: 0, gstInr: 0, projectId: null });
+const blank = (): Draft => ({
+  date: todayIso(),
+  category: "Software & tools",
+  vendor: "",
+  description: "",
+  amountInr: 0,
+  gstInr: 0,
+  projectId: null,
+  vendorGstin: "",
+  vendorInvoiceNo: "",
+  itcEligible: false,
+});
 
 function ExpenseForm({ expense, onClose }: { expense: Expense | null; onClose: () => void }) {
   const { data } = useOsState();
@@ -36,6 +47,13 @@ function ExpenseForm({ expense, onClose }: { expense: Expense | null; onClose: (
         </Field>
       </div>
       <Field label="Description"><input value={draft.description} onChange={(e) => set("description", e.target.value)} className={inputClass} /></Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Vendor GSTIN" hint="Needed to claim input tax credit"><input value={draft.vendorGstin} maxLength={15} onChange={(e) => set("vendorGstin", e.target.value.toUpperCase().trim())} className={inputClass} placeholder="08ABCDE1234F1Z5" /></Field>
+        <Field label="Vendor invoice number"><input value={draft.vendorInvoiceNo} onChange={(e) => set("vendorInvoiceNo", e.target.value)} className={inputClass} /></Field>
+      </div>
+      <label className="flex items-center gap-2 text-sm t-secondary">
+        <input type="checkbox" checked={draft.itcEligible} onChange={(e) => set("itcEligible", e.target.checked)} /> Input tax credit eligible (counts in the GST return pack)
+      </label>
       <FormError error={save.error || remove.error} />
       <Actions>
         {expense && <button type="button" onClick={() => confirm("Delete this expense?") && remove.mutate(undefined, { onSuccess: onClose })} className={dangerButton}>Delete</button>}
@@ -55,9 +73,13 @@ export default function ExpensesView() {
   const byCategory = EXPENSE_CATEGORIES.map((category) => ({ category, sum: shown.filter((row) => row.category === category).reduce((s, r) => s + r.amountInr, 0) })).filter((row) => row.sum > 0);
   const months = Array.from(new Set(rows.map((row) => row.date.slice(0, 7)).concat(todayIso().slice(0, 7)))).sort().reverse();
 
+  const itc = shown.filter((row) => row.itcEligible).reduce((sum, row) => sum + row.gstInr, 0);
   const exportCsv = () => {
-    const body = shown.map((row) => [row.date, row.category, row.vendor, row.description, row.amountInr, row.gstInr]);
-    saveBlob(new Blob([toCsv([["Date", "Category", "Vendor", "Description", "Amount (INR)", "GST (INR)"], ...body])], { type: "text/csv" }), `cubic-expenses-${month}.csv`);
+    const body = shown.map((row) => [row.date, row.category, row.vendor, row.description, row.amountInr, row.gstInr, row.vendorGstin, row.vendorInvoiceNo, row.itcEligible ? "Yes" : "No"]);
+    saveBlob(
+      new Blob([toCsv([["Date", "Category", "Vendor", "Description", "Amount (INR)", "GST (INR)", "Vendor GSTIN", "Vendor invoice", "ITC eligible"], ...body])], { type: "text/csv" }),
+      `cubic-expenses-${month}.csv`,
+    );
   };
 
   return (
@@ -78,7 +100,7 @@ export default function ExpensesView() {
       </header>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         <Stat label="Spent" value={formatInr(total)} hint={`${shown.length} entries`} />
-        <Stat label="GST paid" value={formatInr(gst)} hint="Possible input credit" />
+        <Stat label="GST paid" value={formatInr(gst)} hint={`ITC eligible ${formatInr(itc)}`} />
         <Stat label="Biggest category" value={[...byCategory].sort((a, b) => b.sum - a.sum)[0]?.category ?? "—"} />
       </div>
       <Panel>

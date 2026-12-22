@@ -78,6 +78,7 @@ function Workspace() {
       <Switch>
         <Route path="/admin" component={Admin} />
         <Route path="/admin/print/:id" component={InvoicePrint} />
+        <Route path="/admin/:tab/:id" component={Admin} />
         <Route path="/admin/:tab" component={Admin} />
         <Route path="/portal/:token" component={Portal} />
       </Switch>

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { BOOKING_STATUSES, type Booking } from "@shared/crm";
 import { CALL_CHANNELS } from "@shared/team";
-import { downloadFile, osFetch, useOsMutation } from "@/lib/os-api";
+import { downloadFile, osFetch, useOsMutation, useOsState } from "@/lib/os-api";
+import { useCloseRecord, useRecordId } from "@/lib/record-link";
 import { isAdminRole, istDateTime, istInputToIso, isoToIstInput, nameOf, useCalls, useMe, useTeam } from "@/lib/workspace-api";
 import { AvailabilityEditor, SchedulingRules } from "./CallsSettings";
 import { AssigneeSelect } from "./parts";
@@ -40,6 +41,32 @@ function CallForm({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** Link a call to an account or project, so its outcome lands on that history instead of the lead's. */
+function CallLinks({ call, onSave }: { call: Booking; onSave: (body: Record<string, unknown>) => void }) {
+  const me = useMe();
+  const { data: state } = useOsState();
+  if (!state || !me.areas.includes("clients")) return null;
+  const projects = me.areas.includes("projects") ? state.projects.filter((p) => !call.clientId || p.clientId === call.clientId) : [];
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Field label="Account">
+        <select value={call.clientId ?? ""} onChange={(e) => onSave({ clientId: e.target.value ? Number(e.target.value) : null })} className={inputClass}>
+          <option value="">Not linked</option>
+          {state.clients.map((c) => <option key={c.id} value={c.id}>{c.company || c.name}</option>)}
+        </select>
+      </Field>
+      {me.areas.includes("projects") && (
+        <Field label="Project">
+          <select value={call.projectId ?? ""} onChange={(e) => onSave({ projectId: e.target.value ? Number(e.target.value) : null })} className={inputClass}>
+            <option value="">Not linked</option>
+            {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+        </Field>
+      )}
+    </div>
+  );
+}
+
 function CallDetail({ call, onClose }: { call: Booking; onClose: () => void }) {
   const me = useMe();
   const { data: team } = useTeam();
@@ -70,7 +97,8 @@ function CallDetail({ call, onClose }: { call: Booking; onClose: () => void }) {
       {isAdminRole(me.role) && (
         <Field label="Host"><AssigneeSelect value={call.hostId} onChange={(hostId) => hostId && update.mutate({ hostId })} label="Host" /></Field>
       )}
-      <Field label="Outcome / notes" hint="Saved to the lead's history when you close the call">
+      <CallLinks call={call} onSave={(body) => update.mutate(body)} />
+      <Field label="Outcome / notes" hint={`Saved to the ${call.projectId ? "project's" : call.clientId ? "account's" : "lead's"} history when you close the call`}>
         <textarea rows={3} value={outcome} onChange={(e) => setOutcome(e.target.value)} className={inputClass} placeholder="Needs a booking system, budget ₹3–4L, send proposal by Friday" />
       </Field>
       <FormError error={update.error} />
@@ -88,7 +116,10 @@ export default function CallsView() {
   const { data: calls = [], isLoading } = useCalls();
   const { data: team } = useTeam();
   const [adding, setAdding] = useState(false);
-  const [openId, setOpenId] = useState<number | null>(null);
+  const recordId = useRecordId();
+  const closeRecord = useCloseRecord("calls");
+  const [pickedId, setOpenId] = useState<number | null>(null);
+  const openId = pickedId ?? recordId;
   const [tab, setTab] = useState<"upcoming" | "past" | "availability">("upcoming");
   const now = new Date().toISOString();
   const upcoming = calls.filter((call) => call.status === "Scheduled" && call.endAt >= now);
@@ -97,6 +128,10 @@ export default function CallsView() {
   const shown = tab === "upcoming" ? upcoming : past;
   const byDay = shown.reduce<Record<string, Booking[]>>((groups, call) => ({ ...groups, [istDay(call.startAt)]: [...(groups[istDay(call.startAt)] ?? []), call] }), {});
   const open = calls.find((call) => call.id === openId) ?? null;
+  const closeCall = () => {
+    setOpenId(null);
+    if (recordId) closeRecord();
+  };
   const bookingUrl = typeof window === "undefined" ? "/book" : `${window.location.origin}/book`;
 
   return (
@@ -152,7 +187,7 @@ export default function CallsView() {
       )}
 
       <Modal open={adding} onClose={() => setAdding(false)} title="Schedule a call" wide>{adding && <CallForm onClose={() => setAdding(false)} />}</Modal>
-      <Modal open={open !== null} onClose={() => setOpenId(null)} title={open ? `Call with ${open.name}` : ""} wide>{open && <CallDetail call={open} onClose={() => setOpenId(null)} />}</Modal>
+      <Modal open={open !== null} onClose={closeCall} title={open ? `Call with ${open.name}` : ""} wide>{open && <CallDetail call={open} onClose={closeCall} />}</Modal>
     </div>
   );
 }

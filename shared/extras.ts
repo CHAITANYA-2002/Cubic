@@ -56,11 +56,35 @@ export function shiftDueDate(issueDate: string, dueDate: string, newIssueDate: s
 
 // ---- Search and activity ----
 
-export type SearchHit = { kind: "lead" | "deal" | "client" | "project" | "invoice" | "person" | "task"; id: number; title: string; detail: string; href: string };
+export type SearchHit = {
+  kind: "lead" | "deal" | "client" | "contact" | "project" | "invoice" | "person" | "task" | "ticket";
+  id: number;
+  title: string;
+  detail: string;
+  href: string;
+};
 
 export type ActivityItem = {
   key: string;
-  kind: "lead" | "call" | "chat" | "invoice-paid" | "invoice-overdue" | "task-due";
+  kind:
+    | "lead"
+    | "call"
+    | "chat"
+    | "invoice-paid"
+    | "invoice-overdue"
+    | "task-due"
+    | "lead-waiting"
+    | "quote-expiring"
+    | "quote-decided"
+    | "change-decided"
+    | "milestone-approved"
+    | "project-silent"
+    | "client-owes"
+    | "ticket-new"
+    | "sla-breach"
+    | "renewal-due"
+    | "compliance-due"
+    | "security";
   title: string;
   detail: string;
   at: string;

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Settings } from "@shared/os";
 import { downloadFile, osFetch, useOsMutation, useOsState } from "@/lib/os-api";
+import { BillingSettings } from "./billing/BillingSettings";
 import { Actions, Field, FormError, ghostButton, inputClass, Panel, primaryButton } from "./ui";
 
 type TextKey = { [K in keyof Settings]: Settings[K] extends string ? K : never }[keyof Settings];
@@ -64,7 +65,8 @@ export default function SettingsView() {
   }
 
   return (
-    <form onSubmit={submit} className="max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-6">
+    <form onSubmit={submit} className="space-y-6">
       <header>
         <p className="label mb-2">Firm</p>
         <h1 className="text-3xl t-primary">Settings</h1>
@@ -100,5 +102,8 @@ export default function SettingsView() {
         <button disabled={save.isPending} className={primaryButton}>{saved ? "Saved ✓" : save.isPending ? "Saving…" : "Save settings"}</button>
       </Actions>
     </form>
+    {/* Billing & GST lives in its own app doc with its own save and audit trail. */}
+    <BillingSettings />
+    </div>
   );
 }

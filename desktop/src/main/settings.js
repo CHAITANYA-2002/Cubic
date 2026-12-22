@@ -12,6 +12,10 @@ function defaults(home) {
     backupKeep: 30,
     lastBackupAt: "",
     lastSeenActivity: "",
+    // The passphrase itself lives in backup-key.bin (safeStorage), never in this file.
+    backupEncrypt: false,
+    weeklyNudge: true,
+    lastNudgeAt: "",
     sites: [
       {
         id: "cubic",
@@ -47,6 +51,9 @@ function sanitize(input, base) {
   if (Number.isInteger(input.backupKeep) && input.backupKeep >= 3 && input.backupKeep <= 365) out.backupKeep = input.backupKeep;
   if (typeof input.lastBackupAt === "string") out.lastBackupAt = input.lastBackupAt;
   if (typeof input.lastSeenActivity === "string") out.lastSeenActivity = input.lastSeenActivity;
+  if (typeof input.backupEncrypt === "boolean") out.backupEncrypt = input.backupEncrypt;
+  if (typeof input.weeklyNudge === "boolean") out.weeklyNudge = input.weeklyNudge;
+  if (typeof input.lastNudgeAt === "string" && input.lastNudgeAt.length <= 40) out.lastNudgeAt = input.lastNudgeAt;
   if (Array.isArray(input.sites)) {
     // Only the repo folder of a known site may change; deploy commands are fixed in code.
     out.sites = base.sites.map((site) => {

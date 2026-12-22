@@ -10,8 +10,10 @@
 <body class="quick">
   <main class="panel">
     <div class="tabs" role="tablist">
-      <button class="btn primary" data-kind="lead" role="tab">New lead</button>
-      <button class="btn ghost" data-kind="task" role="tab">New task</button>
+      <button class="btn primary" data-kind="lead" role="tab">Lead</button>
+      <button class="btn ghost" data-kind="task" role="tab">Task</button>
+      <button class="btn ghost" data-kind="time" role="tab">Log time</button>
+      <button class="btn ghost" data-kind="ticket" role="tab">Ticket</button>
     </div>
     <form id="lead" class="form">
       <label>Name *<input name="name" required minlength="2" autofocus /></label>
@@ -20,7 +22,7 @@
       <label>Company<input name="company" /></label>
       <label>Came from
         <select name="source">
-          <option>WhatsApp</option><option>Phone</option><option>Email</option><option>Referral</option><option>LinkedIn</option><option>Event</option><option>Other</option>
+          <option>WhatsApp</option><option>Phone</option><option>Email</option><option>Referral</option><option>Partner</option><option>Warm network</option><option>Outbound</option><option>LinkedIn</option><option>Event</option><option>Other</option>
         </select>
       </label>
       <label>What do they need?<textarea name="message" rows="3"></textarea></label>
@@ -32,6 +34,25 @@
       <label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label>
       <label>Notes<textarea name="notes" rows="3"></textarea></label>
       <div class="btns"><button class="btn primary">Save task</button><span class="msg muted"></span></div>
+    </form>
+    <form id="time" class="form" hidden>
+      <label>Project *<select name="projectId" required data-options="projects"></select></label>
+      <label>Time spent *<input name="minutes" required placeholder="45, 1h 30m or 1:30" /></label>
+      <label>Date<input name="date" type="date" /></label>
+      <label>What did you work on?<textarea name="note" rows="3" maxlength="400"></textarea></label>
+      <p class="muted small">Time is logged for margin only. Pricing stays fixed-price.</p>
+      <div class="btns"><button class="btn primary">Log time</button><span class="msg muted"></span></div>
+    </form>
+    <form id="ticket" class="form" hidden>
+      <label>Account *<select name="clientId" required data-options="clients"></select></label>
+      <label>Title *<input name="title" required minlength="2" maxlength="160" /></label>
+      <label>Who asked?<input name="requesterName" maxlength="100" /></label>
+      <label>Came in by
+        <select name="source"><option>Email</option><option>WhatsApp</option><option>Phone</option><option>Manual</option></select>
+      </label>
+      <label>Priority<select name="priority"><option>Normal</option><option>Urgent</option><option>Low</option></select></label>
+      <label>Details<textarea name="body" rows="3" maxlength="4000"></textarea></label>
+      <div class="btns"><button class="btn primary">Save ticket</button><span class="msg muted"></span></div>
     </form>
   </main>
   <script src="quick.js"></script>

@@ -69,6 +69,8 @@ bookingPublicRoutes.post("/api/booking", async (c) => {
     outcome: "",
     locale: input.locale,
     manageToken: newManageToken(),
+    clientId: null,
+    projectId: null,
     createdAt: stamp,
     updatedAt: stamp,
   };

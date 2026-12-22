@@ -1,14 +1,18 @@
 import { z } from "zod";
+import { BILLING_CURRENCIES } from "./money";
 
 // Cubic OS — the firm's internal operating system. Money is stored as whole rupees.
 
 export const DEAL_STAGES = ["Lead", "Qualified", "Discovery", "Proposal", "Negotiation", "Won", "Lost"] as const;
 export const PROJECT_STATUSES = ["Planning", "Active", "Review", "Delivered", "On hold"] as const;
 export const MILESTONE_STATUSES = ["Pending", "In progress", "Done"] as const;
-export const INVOICE_STATUSES = ["Draft", "Sent", "Paid", "Cancelled"] as const;
+export const INVOICE_STATUSES = ["Draft", "Sent", "Part-paid", "Paid", "Cancelled", "Accepted", "Declined"] as const;
 export const INVOICE_KINDS = ["invoice", "quote"] as const;
-export const GST_MODES = ["none", "igst", "cgst_sgst"] as const;
+export const GST_MODES = ["none", "igst", "cgst_sgst", "export_lut"] as const;
 export const LEAD_STATUSES = ["New", "Contacted", "Closed"] as const;
+export const ACCOUNT_STAGES = ["Target", "Prospect", "Client", "Partner", "Churned"] as const;
+export const OUTREACH_STATUSES = ["", "Researched", "Contacted", "Replied", "Disqualified"] as const;
+export const LOST_REASONS = ["Price", "Timing", "No budget", "Went elsewhere", "No decision", "Bad fit", "No reply"] as const;
 
 export const STAGE_PROBABILITY: Record<(typeof DEAL_STAGES)[number], number> = {
   Lead: 5,
@@ -24,6 +28,8 @@ const text = (max: number) => z.string().trim().max(max);
 const optionalText = (max: number) => text(max).optional().default("");
 const rupees = z.coerce.number().int().min(0).max(1_000_000_000);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD").or(z.literal(""));
+const ref = z.coerce.number().int().positive().nullable().optional().default(null);
+const currency = z.enum(BILLING_CURRENCIES).default("INR");
 
 export const dealInput = z.object({
   title: text(160).min(2, "Give the deal a name"),
@@ -43,6 +49,12 @@ export const dealInput = z.object({
   leadId: z.coerce.number().int().positive().nullable().optional().default(null),
   assignedTo: z.coerce.number().int().positive().nullable().optional().default(null),
   notes: optionalText(4000),
+  contactId: ref,
+  referredByClientId: ref,
+  currency,
+  lostReasonCode: z.enum(LOST_REASONS).or(z.literal("")).optional().default(""),
+  /** Whole units of `currency` when it is not INR. */
+  valueForeign: rupees.default(0),
 });
 
 export const clientInput = z.object({
@@ -53,6 +65,23 @@ export const clientInput = z.object({
   gstin: optionalText(20),
   address: optionalText(400),
   notes: optionalText(4000),
+  stage: z.enum(ACCOUNT_STAGES).default("Client"),
+  website: optionalText(200),
+  domain: optionalText(120),
+  country: z.string().trim().regex(/^[A-Z]{2}$/).default("IN"),
+  stateCode: z.string().regex(/^\d{2}$/).or(z.literal("")).default(""),
+  industry: optionalText(80),
+  size: optionalText(40),
+  source: optionalText(80),
+  referredByClientId: ref,
+  currency,
+  assignedTo: ref,
+  outreachStatus: z.enum(OUTREACH_STATUSES).default(""),
+  observedTrigger: optionalText(400),
+  warmth: z.coerce.number().int().min(0).max(10).default(0),
+  wedgeService: optionalText(100),
+  researchedOn: isoDate.optional().default(""),
+  partnerTerms: optionalText(400),
 });
 
 export const milestoneInput = z.object({
@@ -82,12 +111,17 @@ export const projectInput = z.object({
   milestones: z.array(milestoneInput).max(40).default([]),
   updates: z.array(projectUpdateInput).max(200).default([]),
   notes: optionalText(4000),
+  leadUserId: ref,
+  currency,
+  estimatedHours: z.coerce.number().min(0).max(10_000).default(0),
 });
 
 export const lineItemInput = z.object({
   description: text(300).min(1, "Describe the line item"),
   qty: z.coerce.number().positive().max(10_000),
+  /** Whole units of the invoice's currency (the name is kept for stored JSON). */
   rateInr: rupees,
+  sac: z.string().regex(/^\d{4,8}$/).or(z.literal("")).optional().default(""),
 });
 
 export const invoiceInput = z.object({
@@ -102,6 +136,12 @@ export const invoiceInput = z.object({
   status: z.enum(INVOICE_STATUSES).default("Draft"),
   paidDate: isoDate.optional().default(""),
   notes: optionalText(2000),
+  dealId: ref,
+  milestoneId: optionalText(40),
+  currency,
+  fxToInr: z.coerce.number().positive().max(100_000).default(1),
+  placeOfSupply: z.string().regex(/^\d{2}$/).or(z.literal("")).default(""),
+  cancelReason: optionalText(300),
 });
 
 export const settingsInput = z.object({
@@ -132,11 +172,14 @@ export type ProjectUpdate = z.infer<typeof projectUpdateInput>;
 export type LineItem = z.infer<typeof lineItemInput>;
 export type Settings = z.infer<typeof settingsInput>;
 
+export type ChecklistItem = { id: string; label: string; done: boolean; due?: string; ref?: string };
+export type ProjectChecklists = Partial<Record<"kickoff" | "clientOwes" | "dod" | "handover" | "close", ChecklistItem[]>>;
+
 type Stamped = { id: number; createdAt: string; updatedAt: string };
-export type Deal = Omit<DealInput, "probability"> & Stamped & { probability: number };
+export type Deal = Omit<DealInput, "probability"> & Stamped & { probability: number; wonAt: string; lostAt: string; stageChangedAt: string; fxToInr: number };
 export type Client = ClientInput & Stamped & { portalToken: string };
-export type Project = ProjectInput & Stamped;
-export type Invoice = InvoiceInput & Stamped & { number: string };
+export type Project = ProjectInput & Stamped & { checklists: ProjectChecklists; deliveredAt: string };
+export type Invoice = InvoiceInput & Stamped & { number: string; lutArn: string; decidedAt: string; decidedBy: string };
 export type Activity = { id: number; at: string; kind: string; text: string };
 
 export type Lead = {
@@ -156,7 +199,48 @@ export type Lead = {
   utm: string;
   createdAt: string;
   updatedAt: string;
+  clientId: number | null;
+  contactId: number | null;
+  duplicateOf: number | null;
+  closeReason: string;
+  closeNote: string;
+  firstResponseAt: string;
+  referredByClientId: number | null;
+  phoneDigits: string;
 };
+
+/** New lead columns (0005) with their stored defaults, for every lead insert. */
+export const LEAD_DEFAULTS = {
+  clientId: null,
+  contactId: null,
+  duplicateOf: null,
+  closeReason: "",
+  closeNote: "",
+  firstResponseAt: "",
+  referredByClientId: null,
+  phoneDigits: "",
+} as const;
+
+/** New account columns (0005) with their stored defaults, for client inserts built outside clientInput. */
+export const CLIENT_DEFAULTS = {
+  stage: "Client",
+  website: "",
+  domain: "",
+  country: "IN",
+  stateCode: "",
+  industry: "",
+  size: "",
+  source: "",
+  referredByClientId: null,
+  currency: "INR",
+  assignedTo: null,
+  outreachStatus: "",
+  observedTrigger: "",
+  warmth: 0,
+  wedgeService: "",
+  researchedOn: "",
+  partnerTerms: "",
+} as const;
 
 export type Dashboard = {
   newLeads: number;
@@ -202,7 +286,9 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 /** Shared by the server, the admin UI and the client portal so every view agrees on the total. */
 export function invoiceTotals(invoice: Pick<InvoiceInput, "items" | "gstMode" | "gstRate">): InvoiceTotals {
   const subtotal = round2(invoice.items.reduce((sum, item) => sum + item.qty * item.rateInr, 0));
-  const tax = invoice.gstMode === "none" ? 0 : round2((subtotal * invoice.gstRate) / 100);
+  // Export under LUT carries no IGST; only the two domestic heads are taxed.
+  const taxed = invoice.gstMode === "igst" || invoice.gstMode === "cgst_sgst";
+  const tax = taxed ? round2((subtotal * invoice.gstRate) / 100) : 0;
   const half = round2(tax / 2);
   return {
     subtotal,
@@ -218,7 +304,8 @@ export function invoiceTotals(invoice: Pick<InvoiceInput, "items" | "gstMode" | 
 export const invoiceLabel = (invoice: Pick<Invoice, "id" | "number">) => invoice.number || `Draft #${invoice.id}`;
 
 export function isInvoiceOverdue(invoice: Pick<Invoice, "kind" | "status" | "dueDate">, today: string): boolean {
-  return invoice.kind === "invoice" && invoice.status === "Sent" && invoice.dueDate !== "" && invoice.dueDate < today;
+  // Outstanding = Sent or Part-paid.
+  return invoice.kind === "invoice" && (invoice.status === "Sent" || invoice.status === "Part-paid") && invoice.dueDate !== "" && invoice.dueDate < today;
 }
 
 export function todayIso(now = new Date()): string {

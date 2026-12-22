@@ -3,6 +3,7 @@ import { ROLE_LABELS } from "@shared/team";
 import { osFetch, useOsMutation } from "@/lib/os-api";
 import { useMe } from "@/lib/workspace-api";
 import { AvailabilityEditor } from "./CallsSettings";
+import { SessionsPanel, SignInHistory, TwoFactorPanel } from "./security/AccountSecurity";
 import { Actions, Field, FormError, inputClass, Panel, primaryButton } from "./ui";
 
 function Profile() {
@@ -67,8 +68,13 @@ export default function AccountView() {
         <div className="space-y-6">
           <Profile />
           <Password />
+          <TwoFactorPanel />
+          <SessionsPanel />
         </div>
-        <AvailabilityEditor />
+        <div className="space-y-6">
+          <AvailabilityEditor />
+          <SignInHistory />
+        </div>
       </div>
     </div>
   );

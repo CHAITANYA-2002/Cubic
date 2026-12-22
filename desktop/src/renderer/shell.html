@@ -14,7 +14,7 @@
     <button data-panel="content" class="nav" title="Edit website content"><span class="ico">✎</span><span>Content</span></button>
     <button data-panel="backups" class="nav" title="Daily backups of Cubic OS"><span class="ico">⛁</span><span>Backups</span></button>
     <span class="grow"></span>
-    <button id="quick" class="nav" title="Quick add a lead or task (Ctrl+Shift+L)"><span class="ico">＋</span><span>Add</span></button>
+    <button id="quick" class="nav" title="Quick add a lead, task, time or ticket (Ctrl+Shift+L)"><span class="ico">＋</span><span>Add</span></button>
     <button data-panel="help" class="nav" title="How to use Cubic Desk"><span class="ico">?</span><span>Help</span></button>
     <button data-panel="settings" class="nav" title="Settings"><span class="ico">⚙</span><span>Settings</span></button>
   </nav>
@@ -31,6 +31,12 @@
         <button id="refresh-sites" class="btn">Check now</button>
       </header>
       <div id="sites" class="sites"></div>
+      <div class="card">
+        <div class="row"><h2>Client sites</h2><button id="check-client-sites" class="btn">Check now</button></div>
+        <p class="muted small">Domain and SSL items from Cubic OS → Care &amp; support → Client assets, checked from this laptop every 6 hours. Read-only: no deploys, no repo. Windows alerts you when a site is down or its certificate has 14 days or fewer left.</p>
+        <p id="client-sites-meta" class="muted small"></p>
+        <table class="table"><thead><tr><th>Site</th><th>Account</th><th>Status</th><th>HTTPS certificate</th></tr></thead><tbody id="client-sites"></tbody></table>
+      </div>
       <div class="card">
         <div class="row"><h2>Activity log</h2><button id="clear-log" class="link">Clear</button></div>
         <pre id="log" class="log" aria-live="polite">Deploy, pull and push output appears here.</pre>
@@ -67,6 +73,7 @@
         <div class="btns"><button id="backup-now" class="btn primary">Back up now</button><button id="backup-folder" class="btn ghost">Open folder</button></div>
       </header>
       <p class="muted">A full copy of Cubic OS (leads, deals, clients, projects, invoices, tasks, calls, chats, hiring, people, campaigns, settings) is saved to this laptop once a day while the app is open and signed in. The newest 30 are kept.</p>
+      <p id="backup-mode" class="muted small"></p>
       <p id="backup-last" class="muted"></p>
       <div class="card"><table class="table"><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody id="backups"></tbody></table></div>
       <div class="card" id="backup-detail" hidden><h2 id="backup-detail-title"></h2><div id="backup-counts" class="counts"></div></div>
@@ -80,9 +87,19 @@
         <label class="check"><input name="startAtLogin" type="checkbox" /> Start Cubic Desk when Windows starts (in the tray)</label>
         <label>Backup folder<span class="pick"><input name="backupDir" required /><button type="button" class="btn ghost" data-pick="backupDir">Choose…</button></span></label>
         <label>Backups to keep<input name="backupKeep" type="number" min="3" max="365" required /></label>
+        <label class="check"><input name="backupEncrypt" type="checkbox" /> Encrypt backups (needs a backup passphrase, below)</label>
+        <label class="check"><input name="weeklyNudge" type="checkbox" /> Remind me on Monday at 09:00 IST to do the weekly review</label>
         <label>CubicTech repo folder<span class="pick"><input name="repo-cubic" required /><button type="button" class="btn ghost" data-pick="repo-cubic">Choose…</button></span></label>
         <label>Portfolio repo folder<span class="pick"><input name="repo-portfolio" required /><button type="button" class="btn ghost" data-pick="repo-portfolio">Choose…</button></span></label>
         <div class="btns"><button class="btn primary">Save settings</button><span id="settings-msg" class="muted"></span></div>
+      </form>
+      <form id="passphrase-form" class="card form">
+        <h2>Backup passphrase</h2>
+        <p class="muted small">Encrypted backups end in <code>.json.enc</code> (AES-256-GCM, key from scrypt). Windows keeps the passphrase for this account, so daily backups run on their own. Write it down somewhere safe: without it an encrypted backup cannot be opened, not even by us.</p>
+        <p id="passphrase-status" class="muted small"></p>
+        <label>New passphrase (12 characters or more)<input name="passphrase" type="password" autocomplete="new-password" minlength="12" maxlength="256" required /></label>
+        <label>Type it again<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required /></label>
+        <div class="btns"><button class="btn primary">Save passphrase and encrypt</button><button type="button" id="forget-passphrase" class="btn ghost danger">Forget passphrase</button><span id="passphrase-msg" class="muted"></span></div>
       </form>
       <p class="muted small" id="version"></p>
     </section>
@@ -97,7 +114,9 @@
           <li><b>Sites</b>: both websites green? If not, read the log.</li>
         </ol></div>
         <div class="card"><h2>Shortcuts</h2><ul>
-          <li><b>Ctrl+Shift+L</b> anywhere in Windows: quick add a lead or task.</li>
+          <li><b>Ctrl+Shift+L</b> anywhere in Windows: quick add a lead, task, time entry or support ticket.</li>
+          <li>Tray icon → <b>Due this week</b>: compliance dates, renewals and SLA breaches, each opening its record.</li>
+          <li>Monday 09:00 IST: a reminder opens the weekly review in Reports.</li>
           <li><b>Ctrl+K</b> inside Cubic OS: search everything.</li>
           <li><b>Alt+←</b> / <b>Alt+→</b>: back and forward in Cubic OS. <b>F5</b>: reload.</li>
           <li>Closing the window keeps Cubic Desk in the tray, so alerts still arrive. Quit from the tray icon.</li>

@@ -1,21 +1,25 @@
-import { useState, type FormEvent } from "react";
 import { Link, useParams } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   BarChart3,
   Bot,
   Briefcase,
+  CalendarCheck,
   CalendarClock,
   CheckSquare,
   FileText,
   FolderKanban,
   Globe,
   Inbox,
+  LifeBuoy,
+  LineChart,
   LogOut,
   Mail,
   Megaphone,
   MessagesSquare,
   Receipt,
+  ScrollText,
+  Send,
   Settings as SettingsIcon,
   ShieldCheck,
   UserCircle,
@@ -26,7 +30,7 @@ import {
 } from "lucide-react";
 import { ROLE_LABELS, type Area } from "@shared/team";
 import { PageMeta } from "@/components/PageMeta";
-import { signIn, signOut, useAdminSession, useNoIndex } from "@/lib/os-api";
+import { signOut, useAdminSession, useNoIndex } from "@/lib/os-api";
 import { MeContext } from "@/lib/workspace-api";
 import DashboardView from "./os/Dashboard";
 import LeadsView from "./os/Leads";
@@ -48,78 +52,41 @@ import CampaignsView from "./os/Campaigns";
 import TeamView from "./os/Team";
 import AccountView from "./os/Account";
 import CommandBar from "./os/CommandBar";
+import Login from "./os/Login";
+import OutreachView from "./os/outreach/OutreachView";
+import CareView from "./os/care/CareView";
+import ComplianceView from "./os/care/ComplianceView";
+import ReportsView from "./os/reports/ReportsView";
+import AuditView from "./os/audit/AuditView";
 
 type Tab = { id: string; label: string; icon: LucideIcon; view: () => JSX.Element; area: Area | null; group: string };
 
 const tabs: Tab[] = [
   { id: "dashboard", label: "Dashboard", icon: BarChart3, view: DashboardView, area: "dashboard", group: "Today" },
   { id: "tasks", label: "Tasks", icon: CheckSquare, view: TasksView, area: "tasks", group: "Today" },
+  { id: "reports", label: "Reports", icon: LineChart, view: ReportsView, area: "reports", group: "Today" },
   { id: "leads", label: "Inbox", icon: Inbox, view: LeadsView, area: "leads", group: "Sales" },
   { id: "pipeline", label: "Pipeline", icon: Briefcase, view: PipelineView, area: "pipeline", group: "Sales" },
+  { id: "outreach", label: "Outreach", icon: Send, view: OutreachView, area: "leads", group: "Sales" },
   { id: "calls", label: "Calls", icon: CalendarClock, view: CallsView, area: "calls", group: "Sales" },
   { id: "chats", label: "Chats", icon: MessagesSquare, view: ChatsView, area: "chats", group: "Sales" },
   { id: "campaigns", label: "Campaigns", icon: Megaphone, view: CampaignsView, area: "campaigns", group: "Sales" },
-  { id: "clients", label: "Clients", icon: Users, view: ClientsView, area: "clients", group: "Delivery" },
+  { id: "clients", label: "Accounts", icon: Users, view: ClientsView, area: "clients", group: "Delivery" },
   { id: "projects", label: "Projects", icon: FolderKanban, view: ProjectsView, area: "projects", group: "Delivery" },
+  { id: "care", label: "Care & support", icon: LifeBuoy, view: CareView, area: "care", group: "Delivery" },
   { id: "invoices", label: "Invoices & quotes", icon: FileText, view: InvoicesView, area: "invoices", group: "Money" },
   { id: "expenses", label: "Expenses", icon: Receipt, view: ExpensesView, area: "expenses", group: "Money" },
+  { id: "compliance", label: "Renewals & compliance", icon: CalendarCheck, view: ComplianceView, area: "compliance", group: "Money" },
   { id: "hiring", label: "Hiring", icon: UserPlus, view: HiringView, area: "hiring", group: "Company" },
   { id: "people", label: "People", icon: UsersRound, view: PeopleView, area: "people", group: "Company" },
   { id: "chatbot", label: "Chatbot", icon: Bot, view: KnowledgeView, area: "knowledge", group: "Website" },
   { id: "site", label: "Site", icon: Globe, view: SiteView, area: "site", group: "Website" },
   { id: "subscribers", label: "Subscribers", icon: Mail, view: SubscribersView, area: "subscribers", group: "Website" },
   { id: "team", label: "Team", icon: ShieldCheck, view: TeamView, area: "team", group: "Admin" },
+  { id: "audit", label: "Audit log", icon: ScrollText, view: AuditView, area: "audit", group: "Admin" },
   { id: "settings", label: "Settings", icon: SettingsIcon, view: SettingsView, area: "settings", group: "Admin" },
   { id: "account", label: "My account", icon: UserCircle, view: AccountView, area: null, group: "Admin" },
 ];
-
-function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setBusy(true);
-    setError("");
-    try {
-      await signIn(email.trim(), password);
-      setPassword("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Sign in failed");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <main className="flex min-h-screen items-center justify-center px-4">
-      <form onSubmit={submit} className="glass-card w-full max-w-md p-8">
-        <p className="label mb-4">Private access</p>
-        <h1 className="mb-2 text-3xl t-primary">Cubic OS</h1>
-        <p className="mb-6 text-sm t-muted">Sales, delivery and billing for the CubicTech team.</p>
-        <label htmlFor="admin-email" className="mb-1.5 block text-xs font-medium t-secondary">Work email <span className="t-muted">(owner: leave blank)</span></label>
-        <input id="admin-email" name="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className="glow-input mb-3" autoFocus />
-        <label htmlFor="admin-password" className="mb-1.5 block text-xs font-medium t-secondary">Password</label>
-        <input
-          id="admin-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="glow-input mb-3"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? "admin-login-error" : undefined}
-        />
-        {error && <p id="admin-login-error" role="alert" className="mb-3 text-sm text-red-400">{error}</p>}
-        <button disabled={busy} className="btn-primary h-12 w-full rounded-xl disabled:opacity-50">{busy ? "Signing in…" : "Sign in"}</button>
-      </form>
-    </main>
-  );
-}
 
 export default function Admin() {
   useNoIndex();

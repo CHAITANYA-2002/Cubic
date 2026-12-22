@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { isResponseKind } from "../../shared/accounts";
 import { TIMELINE_ENTITIES, timelineInput, type TimelineEntity } from "../../shared/crm";
 import { can, type Area } from "../../shared/team";
 import type { AppEnv } from "../env";
@@ -42,6 +43,12 @@ timelineRoutes.post("/api/os/timeline/:entity/:id", async (c) => {
   const id = parseId(c);
   await assertAccess(db, user, entity, id);
   const input = timelineInput.parse(await readJson(c));
-  const row = timeline.firstRow(await timelineEntry(db, entity, id, input.kind, input.text, user).run());
-  return c.json(row, 201);
+  const entry = timelineEntry(db, entity, id, input.kind, input.text, user);
+  // The first call, email, WhatsApp or meeting logged on a lead is its first response.
+  const firstResponse =
+    entity === "lead" && isResponseKind(input.kind)
+      ? [db.prepare("UPDATE leads SET first_response_at = ? WHERE id = ? AND first_response_at = ''").bind(new Date().toISOString(), id)]
+      : [];
+  const [inserted] = await db.batch([entry, ...firstResponse]);
+  return c.json(timeline.firstRow(inserted), 201);
 });

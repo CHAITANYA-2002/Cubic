@@ -16,4 +16,16 @@ function unreadCount(items, lastSeenIso) {
   return items.filter((item) => item.at > (lastSeenIso || "")).length;
 }
 
-module.exports = { freshItems, unreadCount };
+const DUE_KINDS = ["compliance-due", "renewal-due", "sla-breach"];
+
+/**
+ * The tray's "Due this week": compliance and renewal reminders and SLA breaches from the latest
+ * feed, newest first. Only items that link into Cubic OS are kept, since each one is a menu link.
+ */
+function dueItems(items) {
+  return (Array.isArray(items) ? items : [])
+    .filter((item) => item && DUE_KINDS.includes(item.kind) && typeof item.href === "string" && item.href.startsWith("/admin"))
+    .sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+}
+
+module.exports = { freshItems, unreadCount, dueItems, DUE_KINDS };

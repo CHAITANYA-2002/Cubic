@@ -8,11 +8,13 @@ import { formatDate } from "@/lib/os-api";
 const KIND_LABEL: Record<SearchHit["kind"], string> = {
   lead: "Lead",
   deal: "Deal",
-  client: "Client",
+  client: "Account",
+  contact: "Contact",
   project: "Project",
   invoice: "Invoice",
   person: "Person",
   task: "Task",
+  ticket: "Ticket",
 };
 
 /** Ctrl/Cmd+K search across the workspace. */

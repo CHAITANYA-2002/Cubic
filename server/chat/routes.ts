@@ -3,14 +3,16 @@ import { chatbotSettingsInput, chatLeadInput, chatTurnInput, kbInput, type ChatM
 import type { Lead } from "../../shared/os";
 import type { AppEnv } from "../env";
 import { chats, kbEntries, leads } from "../db/tables";
-import { clientIp, HttpError, parseId, readJson } from "../http";
+import { HttpError, parseId, readJson } from "../http";
 import { loadDoc, saveDoc } from "../docs";
 import { notifyTeam } from "../mail";
 import { logActivity } from "../os/activity";
+import { ipHash } from "../security/ip";
 import { hit } from "../security/rate-limit";
 import { loadSite } from "../site/settings";
 import { assertAdmin } from "../crm/access";
 import { chooseAssignee } from "../crm/assign";
+import { findOpenDuplicate, newLeadDefaults, repeatEnquiry } from "../crm/dedupe";
 import { timelineEntry } from "../crm/timeline";
 import { buildCorpus } from "./knowledge";
 import { fallbackAnswer, history, readModelText, systemPrompt } from "./prompt";
@@ -21,12 +23,6 @@ const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-
 const KEEP_MESSAGES = 60;
 
 const loadChatSettings = (db: AppEnv["Bindings"]["DB"]) => loadDoc(db, "chatbot", chatbotSettingsInput);
-
-async function ipHash(c: Context<AppEnv>): Promise<string> {
-  const data = new TextEncoder().encode(`${clientIp(c)}|${c.env.SESSION_SECRET ?? "cubic"}`);
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-  return Array.from(digest.slice(0, 16), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 async function findChat(db: AppEnv["Bindings"]["DB"], sessionId: string) {
   return chats.firstRow(await db.prepare("SELECT * FROM chats WHERE session_id = ?").bind(sessionId).all());
@@ -43,6 +39,41 @@ async function askModel(c: Context<AppEnv>, messages: Array<{ role: string; cont
     }
   }
   return "";
+}
+
+type ChatVisitor = { name: string; email: string; phone: string; message: string };
+
+/** A chat visitor with an open lead is noted on it; otherwise a new Chatbot lead. Returns its id. */
+async function saveChatLead(db: AppEnv["Bindings"]["DB"], input: ChatVisitor, page: string): Promise<number> {
+  const message = input.message || "Left details in the website chat.";
+  const existing = await findOpenDuplicate(db, input);
+  if (existing) {
+    await db.batch(repeatEnquiry(db, existing, input, "Chatbot", message));
+    return existing.id;
+  }
+  const stamp = new Date().toISOString();
+  const lead: Omit<Lead, "id"> = {
+    name: input.name,
+    email: input.email,
+    phone: input.phone,
+    company: "",
+    service: "",
+    budget: "",
+    message,
+    status: "New",
+    notes: "",
+    source: "Chatbot",
+    assignedTo: await chooseAssignee(db),
+    page,
+    utm: "",
+    ...newLeadDefaults(input.phone),
+    createdAt: stamp,
+    updatedAt: stamp,
+  };
+  const [inserted] = await db.batch([leads.insert(db, lead), ...logActivity(db, "lead", `Chatbot lead: ${lead.name}`)]);
+  const row = leads.firstRow(inserted);
+  if (!row) throw new Error("Lead insert returned no row");
+  return row.id;
 }
 
 /** Public chatbot endpoints. */
@@ -110,30 +141,12 @@ chatPublicRoutes.post("/api/chat/lead", async (c) => {
     .map((message) => `${message.role === "user" ? "Visitor" : "Assistant"}: ${message.content}`)
     .join("\n");
   const stamp = new Date().toISOString();
-  const lead: Omit<Lead, "id"> = {
-    name: input.name,
-    email: input.email,
-    phone: input.phone,
-    company: "",
-    service: "",
-    budget: "",
-    message: input.message || "Left details in the website chat.",
-    status: "New",
-    notes: "",
-    source: "Chatbot",
-    assignedTo: await chooseAssignee(db),
-    page: chat?.page ?? "",
-    utm: "",
-    createdAt: stamp,
-    updatedAt: stamp,
-  };
-  const [inserted] = await db.batch([leads.insert(db, lead), ...logActivity(db, "lead", `Chatbot lead: ${lead.name}`)]);
-  const row = leads.firstRow(inserted);
-  if (!row) throw new Error("Lead insert returned no row");
+  const leadId = await saveChatLead(db, input, chat?.page ?? "");
+  const message = input.message || "Left details in the website chat.";
   await Promise.all([
-    transcript ? timelineEntry(db, "lead", row.id, "system", `Chat transcript:\n${transcript}`, null).run() : null,
-    chat ? chats.update(db, chat.id, { leadId: row.id, updatedAt: stamp }).run() : null,
-    notifyTeam(c.env, `Chatbot lead: ${lead.name}`, `${lead.name} <${lead.email}> ${lead.phone}\n\n${lead.message}\n\n${transcript}`, lead.email),
+    transcript ? timelineEntry(db, "lead", leadId, "system", `Chat transcript:\n${transcript}`, null).run() : null,
+    chat ? chats.update(db, chat.id, { leadId, updatedAt: stamp }).run() : null,
+    notifyTeam(c.env, `Chatbot lead: ${input.name}`, `${input.name} <${input.email}> ${input.phone}\n\n${message}\n\n${transcript}`, input.email),
   ]);
   return c.json({ ok: true }, 201);
 });

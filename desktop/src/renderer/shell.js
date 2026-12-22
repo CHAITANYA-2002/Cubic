@@ -85,8 +85,38 @@ async function loadSites() {
   const sites = state.settings.sites;
   const box = $("#sites");
   if (!box.children.length) box.innerHTML = sites.map(siteCard).join("");
+  renderClientSites(await desk.clientSites());
   await Promise.all(sites.map(async (site) => renderStatus(site.id, await desk.siteStatus(site.id))));
 }
+
+// ---------------------------------------------------------------- client sites (read-only)
+
+function clientSiteRow(r) {
+  const status = r.ok ? `<span class="good">Up</span> · ${r.ms} ms` : `<span class="warn">${r.status ? `Down (${r.status})` : "No reply"}</span>`;
+  const ssl =
+    typeof r.sslDays !== "number" ? `<span class="warn">unknown</span>` : r.sslDays <= 14 ? `<span class="warn">${r.sslDays} days left</span>` : `<span class="good">${r.sslDays} days left</span>`;
+  const names = r.assets.map((a) => `${a.kind}: ${a.name}${a.nextRenewal ? ` (renews ${a.nextRenewal})` : ""}`).join("\n");
+  return `<tr><td title="${esc(names)}">${esc(r.host)}</td><td>${esc(r.clients.join(", ") || "—")}</td><td>${status}</td><td>${ssl}</td></tr>`;
+}
+
+function renderClientSites(data) {
+  if (!data) return;
+  const meta = data.error ? `<span class="warn">${esc(data.error)}</span>` : data.checkedAt ? `Checked ${esc(new Date(data.checkedAt).toLocaleString("en-IN"))}` : "Not checked yet. Sign in to Cubic OS; the first check runs a minute after the app starts.";
+  $("#client-sites-meta").innerHTML = meta;
+  $("#client-sites").innerHTML = data.results.length
+    ? data.results.map(clientSiteRow).join("")
+    : `<tr><td colspan="4" class="muted">No Domain or SSL items with a web address in the client asset register.</td></tr>`;
+}
+
+$("#check-client-sites").addEventListener("click", async (e) => {
+  e.target.disabled = true;
+  $("#client-sites-meta").textContent = "Checking…";
+  try {
+    renderClientSites(await desk.checkClientSites());
+  } finally {
+    e.target.disabled = false;
+  }
+});
 
 document.addEventListener("click", async (event) => {
   const btn = event.target.closest("button");
@@ -161,8 +191,11 @@ async function loadBackups() {
   const list = await desk.backupList();
   const last = state.settings.lastBackupAt;
   $("#backup-last").textContent = last ? `Last backup: ${new Date(last).toLocaleString("en-IN")}` : "No backup yet. Sign in to Cubic OS, then press Back up now.";
+  $("#backup-mode").textContent = state.settings.backupEncrypt
+    ? "New backups are encrypted (.json.enc) with your backup passphrase."
+    : "New backups are plain JSON. Turn on encryption in Settings to protect them.";
   $("#backups").innerHTML = list.length
-    ? list.map((f) => `<tr><td>${esc(f.name)}</td><td>${(f.size / 1024).toFixed(0)} KB</td><td class="right"><button class="link" data-backup="${esc(f.name)}">What's inside</button></td></tr>`).join("")
+    ? list.map((f) => `<tr><td>${esc(f.name)}${f.encrypted ? ` <span class="muted small">encrypted</span>` : ""}</td><td>${(f.size / 1024).toFixed(0)} KB</td><td class="right"><button class="link" data-backup="${esc(f.name)}">What's inside</button></td></tr>`).join("")
     : `<tr><td colspan="3" class="muted">No backups yet.</td></tr>`;
 }
 $("#backup-now").addEventListener("click", async (e) => {
@@ -185,27 +218,69 @@ function fillSettings() {
   f.startAtLogin.checked = s.startAtLogin;
   f.backupDir.value = s.backupDir;
   f.backupKeep.value = s.backupKeep;
+  f.backupEncrypt.checked = s.backupEncrypt;
+  f.backupEncrypt.disabled = !state.passphraseSaved;
+  f.weeklyNudge.checked = s.weeklyNudge;
+  $("#passphrase-status").textContent = !state.encryptionAvailable
+    ? "Windows cannot protect a passphrase on this account, so encryption is not available."
+    : state.passphraseSaved
+      ? "A passphrase is saved on this laptop. Saving a new one applies to future backups; older files still need the old one."
+      : "No passphrase saved yet.";
   f["repo-cubic"].value = s.sites.find((x) => x.id === "cubic").repo;
   f["repo-portfolio"].value = s.sites.find((x) => x.id === "portfolio").repo;
   $("#version").textContent = `Cubic Desk ${state.version}`;
 }
+const ipcMessage = (error) => (error.message || String(error)).replace(/^Error invoking remote method '[^']+': (Error: )?/, "");
+
+function flash(sel, text) {
+  $(sel).textContent = text;
+  setTimeout(() => ($(sel).textContent = ""), 3500);
+}
+
 $("#settings-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const f = event.target;
-  const next = await desk.saveSettings({
-    osUrl: f.osUrl.value.trim(),
-    pollSeconds: Number(f.pollSeconds.value),
-    startAtLogin: f.startAtLogin.checked,
-    backupDir: f.backupDir.value.trim(),
-    backupKeep: Number(f.backupKeep.value),
-    sites: [
-      { id: "cubic", repo: f["repo-cubic"].value.trim() },
-      { id: "portfolio", repo: f["repo-portfolio"].value.trim() },
-    ],
-  });
-  state.settings = next;
-  $("#settings-msg").textContent = "Saved.";
-  setTimeout(() => ($("#settings-msg").textContent = ""), 2500);
+  try {
+    state.settings = await desk.saveSettings({
+      osUrl: f.osUrl.value.trim(),
+      pollSeconds: Number(f.pollSeconds.value),
+      startAtLogin: f.startAtLogin.checked,
+      backupDir: f.backupDir.value.trim(),
+      backupKeep: Number(f.backupKeep.value),
+      backupEncrypt: f.backupEncrypt.checked,
+      weeklyNudge: f.weeklyNudge.checked,
+      sites: [
+        { id: "cubic", repo: f["repo-cubic"].value.trim() },
+        { id: "portfolio", repo: f["repo-portfolio"].value.trim() },
+      ],
+    });
+    flash("#settings-msg", "Saved.");
+  } catch (error) {
+    flash("#settings-msg", ipcMessage(error));
+  }
+  fillSettings();
+});
+
+$("#passphrase-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const f = event.target;
+  if (f.passphrase.value !== f.confirm.value) return flash("#passphrase-msg", "The two passphrases do not match.");
+  try {
+    await desk.setPassphrase(f.passphrase.value);
+    f.reset();
+    flash("#passphrase-msg", "Saved. New backups are encrypted.");
+  } catch (error) {
+    flash("#passphrase-msg", ipcMessage(error));
+  }
+  state = await desk.state();
+  fillSettings();
+});
+
+$("#forget-passphrase").addEventListener("click", async () => {
+  if (!confirm("Forget the backup passphrase? New backups go back to plain JSON, and existing .json.enc files open only with the passphrase typed again.")) return;
+  await desk.setPassphrase("");
+  state = await desk.state();
+  flash("#passphrase-msg", "Forgotten. Backups are plain JSON again.");
   fillSettings();
 });
 
@@ -219,6 +294,7 @@ desk.on("desk:running", (ids) => {
   setBusy();
 });
 desk.on("desk:os-offline", () => ($("#offline").hidden = false));
+desk.on("desk:client-sites", renderClientSites);
 desk.on("desk:backup", async () => {
   state = await desk.state();
   if (!$("#panel-backups").hidden) loadBackups();

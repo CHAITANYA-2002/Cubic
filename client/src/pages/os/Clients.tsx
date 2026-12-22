@@ -1,115 +1,118 @@
-import { useState, type FormEvent } from "react";
-import { invoiceTotals, type Client, type ClientInput } from "@shared/os";
-import { formatInr, osFetch, useOsMutation, useOsState } from "@/lib/os-api";
-import ClientDocuments from "./ClientDocuments";
-import { Actions, dangerButton, Empty, Field, FormError, ghostButton, inputClass, Modal, Panel, primaryButton } from "./ui";
+import { useMemo, useState } from "react";
+import { useLocation } from "wouter";
+import { accountCsvRows, daysSince, healthOf, sortByHealth, type AccountRow } from "@shared/accounts";
+import { todayIso } from "@shared/os";
+import { useAccounts, type AccountStageFilter } from "@/lib/crm-api";
+import { formatDate, saveBlob, toCsv } from "@/lib/os-api";
+import { recordHref, useCloseRecord, useRecordId } from "@/lib/record-link";
+import { AccountDrawer } from "./accounts/AccountDrawer";
+import { AccountForm } from "./accounts/AccountForm";
+import { Badge, Empty, ghostButton, inputClass, Modal, Panel, primaryButton } from "./ui";
 
-const blankClient = (): ClientInput => ({ name: "", company: "", email: "", phone: "", gstin: "", address: "", notes: "" });
+// The Accounts tab (tab id stays "clients"). Targets live in Outreach.
+const CHIPS: Array<[AccountStageFilter, string]> = [
+  ["all", "All"],
+  ["Client", "Clients"],
+  ["Prospect", "Prospects"],
+  ["Partner", "Partners"],
+  ["Churned", "Churned"],
+];
+const SORTS = { health: "Health (needs attention first)", touch: "Last touch (oldest first)", name: "Name", deals: "Open deals" } as const;
+type SortKey = keyof typeof SORTS;
+const HEALTH_TONE = { active: "good", quiet: "warn", dormant: "bad" } as const;
 
-export const portalUrl = (client: Client) => `${window.location.origin}/portal/${client.portalToken}`;
+const accountName = (row: AccountRow) => row.company || row.name;
 
-function ClientForm({ client, onClose }: { client: Client | null; onClose: () => void }) {
-  const [draft, setDraft] = useState<ClientInput>(client ? { ...client } : blankClient());
-  const set = <K extends keyof ClientInput>(key: K, value: ClientInput[K]) => setDraft((prev) => ({ ...prev, [key]: value }));
-  const save = useOsMutation((body: ClientInput) => (client ? osFetch("PATCH", `/api/os/clients/${client.id}`, body) : osFetch("POST", "/api/os/clients", body)));
-  const remove = useOsMutation(() => osFetch("DELETE", `/api/os/clients/${client!.id}`));
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    save.mutate(draft, { onSuccess: onClose });
+function sortRows(rows: AccountRow[], key: SortKey, today: string): AccountRow[] {
+  if (key === "health") return sortByHealth(rows, today);
+  const touchAge = (row: AccountRow) => daysSince(row.lastTouchAt || row.createdAt, today);
+  const compare: Record<Exclude<SortKey, "health">, (a: AccountRow, b: AccountRow) => number> = {
+    touch: (a, b) => touchAge(b) - touchAge(a),
+    name: (a, b) => accountName(a).localeCompare(accountName(b)),
+    deals: (a, b) => b.openDeals - a.openDeals,
   };
+  return [...rows].sort(compare[key]);
+}
 
+function AccountCard({ row, today, onOpen }: { row: AccountRow; today: string; onOpen: () => void }) {
+  const health = healthOf(row, today);
   return (
-    <form onSubmit={submit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Contact name"><input required value={draft.name} onChange={(e) => set("name", e.target.value)} className={inputClass} /></Field>
-        <Field label="Company"><input value={draft.company} onChange={(e) => set("company", e.target.value)} className={inputClass} /></Field>
-        <Field label="Email"><input type="email" value={draft.email} onChange={(e) => set("email", e.target.value)} className={inputClass} /></Field>
-        <Field label="Phone"><input value={draft.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass} /></Field>
-        <Field label="Client GSTIN" hint="Needed on B2B tax invoices"><input value={draft.gstin} onChange={(e) => set("gstin", e.target.value.toUpperCase())} className={inputClass} /></Field>
+    <button onClick={onOpen} className="block w-full rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-left transition-colors hover:bg-white/[0.04]">
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="font-semibold t-primary">{accountName(row)}</p>
+        <Badge tone="info">{row.stage}</Badge>
+        <Badge tone={HEALTH_TONE[health]}>{health}</Badge>
+        {row.dormant && <Badge tone="bad">Dormant 90d</Badge>}
+        <span className="ml-auto text-xs t-muted">Last touch {row.lastTouchAt ? formatDate(row.lastTouchAt) : "never"}</span>
       </div>
-      <Field label="Billing address"><textarea rows={3} value={draft.address} onChange={(e) => set("address", e.target.value)} className={inputClass} /></Field>
-      <Field label="Notes"><textarea rows={3} value={draft.notes} onChange={(e) => set("notes", e.target.value)} className={inputClass} /></Field>
-      <FormError error={save.error || remove.error} />
-      <Actions>
-        {client && <button type="button" onClick={() => confirm("Delete this client?") && remove.mutate(undefined, { onSuccess: onClose })} className={dangerButton}>Delete</button>}
-        <button disabled={save.isPending} className={primaryButton}>{save.isPending ? "Saving…" : "Save client"}</button>
-      </Actions>
-    </form>
+      <p className="mt-1 text-xs t-muted">
+        {[row.primaryContact || row.name, row.email, row.domain].filter(Boolean).join(" · ")}
+      </p>
+      <p className="mt-2 text-xs t-secondary">{row.openDeals} open deal{row.openDeals === 1 ? "" : "s"} · {row.activeProjects} active project{row.activeProjects === 1 ? "" : "s"}</p>
+    </button>
   );
 }
 
 export default function ClientsView() {
-  const { data, isLoading } = useOsState();
-  const [editing, setEditing] = useState<Client | null | "new">(null);
-  const [copied, setCopied] = useState<number | null>(null);
-  const [docsFor, setDocsFor] = useState<Client | null>(null);
-  const rotate = useOsMutation((id: number) => osFetch("POST", `/api/os/clients/${id}/rotate-portal`));
+  const [stage, setStage] = useState<AccountStageFilter>("all");
+  const [sort, setSort] = useState<SortKey>("health");
+  const [search, setSearch] = useState("");
+  const [adding, setAdding] = useState(false);
+  const { data = [], isLoading } = useAccounts(stage);
+  const openId = useRecordId();
+  const close = useCloseRecord("clients");
+  const [, navigate] = useLocation();
+  const today = todayIso();
 
-  if (isLoading || !data) return <p className="t-muted">Loading…</p>;
-
-  async function copyPortal(client: Client) {
-    try {
-      await navigator.clipboard.writeText(portalUrl(client));
-      setCopied(client.id);
-    } catch {
-      prompt("Copy the portal link:", portalUrl(client));
-    }
-  }
+  const rows = useMemo(() => {
+    const needle = search.trim().toLowerCase();
+    const matching = data.filter((row) => !needle || `${row.name} ${row.company} ${row.email} ${row.domain} ${row.primaryContact}`.toLowerCase().includes(needle));
+    return sortRows(matching, sort, today);
+  }, [data, search, sort, today]);
+  const open = openId === null ? null : data.find((row) => row.id === openId);
 
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label mb-2">Relationships</p>
-          <h1 className="text-3xl t-primary">Clients</h1>
+          <p className="label mb-2">Companies, contacts and relationship health</p>
+          <h1 className="text-3xl t-primary">Accounts</h1>
         </div>
-        <button onClick={() => setEditing("new")} className={primaryButton}>New client</button>
+        <div className="flex gap-2">
+          <button onClick={() => saveBlob(new Blob([toCsv(accountCsvRows(rows))], { type: "text/csv" }), `cubic-accounts-${today}.csv`)} className={ghostButton}>Export CSV</button>
+          <button onClick={() => setAdding(true)} className={primaryButton}>New account</button>
+        </div>
       </header>
 
-      <FormError error={rotate.error} />
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Stage">
+          {CHIPS.map(([value, label]) => (
+            <button key={value} type="button" aria-pressed={stage === value} onClick={() => setStage(value)} className={`rounded-full border px-3 py-1 text-xs ${stage === value ? "border-white/40 bg-white/10 t-primary" : "border-white/10 t-muted"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <input value={search} onChange={(e) => setSearch(e.target.value)} className={`${inputClass} max-w-xs`} placeholder="Search name, email, domain" aria-label="Search accounts" />
+        <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={`${inputClass} !w-auto`}>
+          {(Object.keys(SORTS) as SortKey[]).map((key) => <option key={key} value={key}>{SORTS[key]}</option>)}
+        </select>
+      </div>
 
-      {data.clients.length === 0 ? (
-        <Panel><Empty>No clients yet. Win a deal in the pipeline, or add one here.</Empty></Panel>
+      {isLoading ? (
+        <p className="t-muted">Loading…</p>
+      ) : rows.length === 0 ? (
+        <Panel><Empty>No accounts here yet. Qualify a lead, win a deal, or add one.</Empty></Panel>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {data.clients.map((client) => {
-            const projects = data.projects.filter((p) => p.clientId === client.id);
-            const invoices = data.invoices.filter((i) => i.clientId === client.id && i.kind === "invoice");
-            const billed = invoices.filter((i) => i.status !== "Draft" && i.status !== "Cancelled").reduce((s, i) => s + invoiceTotals(i).total, 0);
-            const paid = invoices.filter((i) => i.status === "Paid").reduce((s, i) => s + invoiceTotals(i).total, 0);
-            return (
-              <Panel key={client.id}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-semibold t-primary">{client.company || client.name}</p>
-                    <p className="text-xs t-muted">{client.company ? `${client.name} · ` : ""}{client.email} {client.phone && `· ${client.phone}`}</p>
-                  </div>
-                  <button onClick={() => setEditing(client)} className={ghostButton}>Edit</button>
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
-                  <div><p className="text-[11px] uppercase tracking-wider t-muted">Projects</p><p className="t-primary">{projects.length}</p></div>
-                  <div><p className="text-[11px] uppercase tracking-wider t-muted">Billed</p><p className="t-primary">{formatInr(billed)}</p></div>
-                  <div><p className="text-[11px] uppercase tracking-wider t-muted">Paid</p><p className="t-primary">{formatInr(paid)}</p></div>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-white/5 pt-4">
-                  <button onClick={() => setDocsFor(client)} className={ghostButton}>Documents</button>
-                  <button onClick={() => copyPortal(client)} className={ghostButton}>{copied === client.id ? "Link copied" : "Copy portal link"}</button>
-                  <a href={portalUrl(client)} target="_blank" rel="noreferrer" className={ghostButton}>Preview portal</a>
-                  <button onClick={() => confirm("Revoke the current portal link and issue a new one?") && rotate.mutate(client.id)} className="px-2 text-xs t-muted hover:t-primary">Reset link</button>
-                </div>
-              </Panel>
-            );
-          })}
+        <div className="grid gap-3 lg:grid-cols-2">
+          {rows.map((row) => <AccountCard key={row.id} row={row} today={today} onOpen={() => navigate(recordHref("clients", row.id))} />)}
         </div>
       )}
 
-      <Modal open={docsFor !== null} onClose={() => setDocsFor(null)} title={docsFor ? `Documents · ${docsFor.company || docsFor.name}` : ""} wide>
-        {docsFor && <ClientDocuments clientId={docsFor.id} />}
+      <Modal open={openId !== null} onClose={close} title={open ? accountName(open) : "Account"} wide>
+        {openId !== null && <AccountDrawer clientId={openId} onDeleted={close} />}
       </Modal>
-
-      <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing === "new" ? "New client" : "Edit client"} wide>
-        {editing !== null && <ClientForm client={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
+      <Modal open={adding} onClose={() => setAdding(false)} title="New account" wide>
+        {adding && <AccountForm account={null} stage={stage === "all" ? "Client" : stage} onClose={() => setAdding(false)} />}
       </Modal>
     </div>
   );

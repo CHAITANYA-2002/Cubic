@@ -31,15 +31,19 @@ export const AREAS = [
   "site",
   "settings",
   "team",
+  "reports",
+  "care",
+  "compliance",
+  "audit",
 ] as const;
 export type Area = (typeof AREAS)[number];
 
 const EVERYTHING = new Set<Area>(AREAS);
 const ACCESS: Record<Role, ReadonlySet<Area>> = {
   owner: EVERYTHING,
-  admin: new Set(AREAS.filter((area) => area !== "team")),
+  admin: new Set(AREAS.filter((area) => area !== "team" && area !== "audit")),
   sales: new Set<Area>(["dashboard", "leads", "pipeline", "calls", "chats", "tasks", "clients", "campaigns"]),
-  delivery: new Set<Area>(["dashboard", "tasks", "clients", "projects", "calls"]),
+  delivery: new Set<Area>(["dashboard", "tasks", "clients", "projects", "calls", "care"]),
 };
 
 export const can = (role: Role, area: Area) => ACCESS[role].has(area);
