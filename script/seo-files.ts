@@ -105,6 +105,7 @@ ${articles.map((article) => `- [${article.title}](${siteUrl}/insights/${article.
 
 ## Live work
 - ${siteUrl}/work — live builds with links; product demos are labelled as demos and run on sample data.
+- ${siteUrl}/built — ${en.built.metaDescription}
 
 ## Frequently asked questions
 ${faqs.join("\n\n")}
