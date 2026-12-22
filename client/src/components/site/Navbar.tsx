@@ -8,8 +8,9 @@ import { Preferences } from "./Preferences";
 const LINKS = [
   { href: "/services", key: "services" },
   { href: "/work", key: "work" },
-  // Desktop bar shows it from xl up (it overflows at lg in longer languages); always in the mobile menu.
-  { href: "/built", key: "built", wideOnly: true },
+  // Desktop bar shows it from 2xl (with Agent Launch at xl the bar overflows in German); always in
+  // the mobile menu and the footer.
+  { href: "/built", key: "built", widestOnly: true },
   { href: "/pricing", key: "pricing" },
   // Desktop bar shows it only from 1280px so the bar never wraps; the mobile menu always lists it.
   { href: "/agent-launch", key: "agentLaunch", wideOnly: true },
@@ -57,7 +58,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={isActive(location, link.href) ? "page" : undefined}
-              className={`${"wideOnly" in link ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-3 text-[0.84rem] transition-colors ${
+              className={`${"widestOnly" in link ? "hidden 2xl:inline-flex" : "wideOnly" in link ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-3 text-[0.84rem] transition-colors ${
                 isActive(location, link.href) ? "t-primary" : "t-secondary hover:t-primary"
               }`}
             >
@@ -91,6 +92,8 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(location, link.href) ? "page" : undefined}
+                // Tapping the page you are already on changes no route, so close the menu explicitly.
+                onClick={() => setOpen(false)}
                 className="py-2.5 text-[1.75rem] font-semibold tracking-tight t-primary"
               >
                 {t.common.nav[link.key]}
@@ -99,7 +102,7 @@ export function Navbar() {
           </nav>
           <div className="container-w flex flex-col gap-4 pb-6">
             <Preferences compact />
-            <Link href="/book" className="btn btn-primary btn-lg w-full">{t.common.cta.bookCall}</Link>
+            <Link href="/book" onClick={() => setOpen(false)} className="btn btn-primary btn-lg w-full">{t.common.cta.bookCall}</Link>
           </div>
         </div>
       )}

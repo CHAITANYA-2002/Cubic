@@ -15,7 +15,7 @@
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 /* Open menu: solid, no backdrop-filter (which would trap the fixed menu inside the header box). */
-.site-navbar.is-open { background: var(--bg-primary); border-bottom-color: var(--line); }
+.site-navbar.is-open { z-index: 65; background: var(--bg-primary); border-bottom-color: var(--line); backdrop-filter: none; transition: none; }
 .site-navbar nav a[aria-current="page"] { color: var(--t-primary); }
 .mobile-menu {
   position: fixed;
@@ -652,3 +652,7 @@
 @media (prefers-reduced-motion: reduce) { .availability.is-open .availability-dot { animation: none; } }
 /* The launcher sits on light sections too: a ring keeps its edge visible. */
 .chat-launcher { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
+
+/* From 1280px the header has room: keep the Book button on one line (.public-site .btn allows
+   wrapping elsewhere, which the narrower 1024-1279 bar still needs in longer languages). */
+@media (min-width: 1280px) { .site-navbar .btn { white-space: nowrap; } }
