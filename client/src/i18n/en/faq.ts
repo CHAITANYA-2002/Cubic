@@ -6,6 +6,10 @@ export const faq = {
   subtitle: "Straight answers on price, process, ownership and risk. If yours isn't here, ask us — we reply within one working day.",
   stillTitle: "Still have a question?",
   stillText: "Send it over. You'll get a straight answer from the person who'd build your project.",
+  searchLabel: "Search the FAQ",
+  searchPlaceholder: "Try “payment terms” or “code ownership”",
+  results: "Matching answers: {count}",
+  noResults: "No answers match your search. Ask us directly — we reply within one working day.",
   categories: [
     {
       id: "pricing",
