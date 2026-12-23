@@ -209,6 +209,9 @@ const headers = `/*
 
 /portal/*
   X-Robots-Tag: noindex, nofollow
+
+https://cubictech.pages.dev/*
+  X-Robots-Tag: noindex
 `;
 
 export async function writeSeoFiles(outDir: string, siteUrl: string, locales: readonly string[], paths: string[]) {

@@ -61,7 +61,7 @@ export const about = {
   metaDescription: "CubicTech is a principal-led software studio in India building websites, web apps and AI systems for businesses in India, the US, Europe and the Middle East.",
   eyebrow: "About",
   title: "A small studio, deliberately.",
-  intro: "CubicTech is an independent software studio based in India, led by its founder, Chaitanya Khurana. We build websites, web applications, AI agents and marketing systems for businesses that have outgrown spreadsheets, WhatsApp groups and off-the-shelf tools.",
+  intro: "CubicTech, also written Cubic Tech, is an independent software studio based in India, led by its founder, Chaitanya Khurana. We build websites, web applications, AI agents and marketing systems for businesses that have outgrown spreadsheets, WhatsApp groups and off-the-shelf tools.",
   storyTitle: "Why we work this way",
   story: [
     "Most agencies sell you a senior team and hand you to whoever is free. We do the opposite: the person who scopes your project is the person who designs and builds it.",

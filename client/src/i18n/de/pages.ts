@@ -63,7 +63,7 @@ export const about: Dict["about"] = {
   metaDescription: "CubicTech ist ein inhabergeführtes Softwarestudio in Indien für Websites, Web-Apps und KI-Systeme – für Unternehmen in Indien, den USA, Europa und Nahost.",
   eyebrow: "Über uns",
   title: "Ein kleines Studio – ganz bewusst.",
-  intro: "CubicTech ist ein unabhängiges Softwarestudio mit Sitz in Indien, geführt von seinem Gründer Chaitanya Khurana. Wir entwickeln Websites, Webanwendungen, KI-Agenten und Marketingsysteme für Unternehmen, denen Tabellenkalkulationen, WhatsApp-Gruppen und Standard-Tools nicht mehr reichen.",
+  intro: "CubicTech, auch Cubic Tech geschrieben, ist ein unabhängiges Softwarestudio mit Sitz in Indien, geführt von seinem Gründer Chaitanya Khurana. Wir entwickeln Websites, Webanwendungen, KI-Agenten und Marketingsysteme für Unternehmen, denen Tabellenkalkulationen, WhatsApp-Gruppen und Standard-Tools nicht mehr reichen.",
   storyTitle: "Warum wir so arbeiten",
   story: [
     "Die meisten Agenturen verkaufen Ihnen ein Senior-Team und übergeben Sie dann an den, der gerade frei ist. Wir machen es umgekehrt: Wer Ihr Projekt plant, konzipiert und entwickelt es auch.",

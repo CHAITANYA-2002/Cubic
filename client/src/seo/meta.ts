@@ -31,6 +31,9 @@ const LEGAL: Record<string, { title: string; description: string }> = {
   "/cookies": { title: "Cookie Policy | CubicTech", description: "The essential cookies and browser storage the CubicTech website uses, why it needs them, and how you can control or clear them." },
 };
 
+/** Other ways people write the name. Trading name: firm/COMPANY.md. */
+export const BRAND_ALIASES = ["Cubic Tech", "Cubic Technologies"];
+
 /** The founder's personal site, as linked from the About page. */
 const FOUNDER_SITE = "https://chaitanyakhurana.com";
 export const FOUNDER_ID = `${SITE_URL}/about#founder`;
@@ -69,7 +72,7 @@ function organization(site: SiteSettings, t: Dict): JsonLd {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: "CubicTech",
-    alternateName: "Cubic Technologies",
+    alternateName: BRAND_ALIASES,
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
     image: OG_IMAGE,
@@ -97,13 +100,18 @@ function organization(site: SiteSettings, t: Dict): JsonLd {
   };
 }
 
-const website = (locale: Locale): JsonLd => ({
+/**
+ * One site, described the same way on every page and in every language: the shared @id must not carry a
+ * different url per locale. Search engines take the site name from here, with the host as a fallback.
+ */
+const website = (): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  url: absoluteUrl("/", locale),
+  url: `${SITE_URL}/`,
   name: "CubicTech",
-  inLanguage: locale,
+  alternateName: [BRAND_ALIASES[0], new URL(SITE_URL).host],
+  inLanguage: [...LOCALES],
   publisher: { "@id": `${SITE_URL}/#organization` },
 });
 
@@ -243,7 +251,7 @@ const blog = (): JsonLd => ({
 
 /** Title, description and structured data for a page. Shared by the prerenderer and the client. */
 export function metaFor(path: string, locale: Locale, t: Dict, site: SiteSettings = DEFAULT_SITE): PageMetaData {
-  const base = { path, locale, localized: isLocalized(path), jsonLd: [organization(site, t), website(locale)] };
+  const base = { path, locale, localized: isLocalized(path), jsonLd: [organization(site, t), website()] };
   const home = { name: t.common.brand, path: "/" };
   const page = (title: string, description: string, extra: JsonLd[] = [], crumbs: Array<{ name: string; path: string }> = []) => ({
     ...base,

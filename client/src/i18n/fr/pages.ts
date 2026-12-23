@@ -63,7 +63,7 @@ export const about: Dict["about"] = {
   metaDescription: "CubicTech, studio indien dirigé par son fondateur : sites, applications web et IA pour entreprises en croissance (Inde, États-Unis, Europe, Moyen-Orient).",
   eyebrow: "À propos",
   title: "Un petit studio, par choix.",
-  intro: "CubicTech est un studio logiciel indépendant basé en Inde, dirigé par son fondateur, Chaitanya Khurana. Nous créons des sites web, des applications web, des agents IA et des systèmes marketing pour les entreprises qui ont dépassé le stade des tableurs, des groupes WhatsApp et des outils standard.",
+  intro: "CubicTech, aussi écrit Cubic Tech, est un studio logiciel indépendant basé en Inde, dirigé par son fondateur, Chaitanya Khurana. Nous créons des sites web, des applications web, des agents IA et des systèmes marketing pour les entreprises qui ont dépassé le stade des tableurs, des groupes WhatsApp et des outils standard.",
   storyTitle: "Pourquoi nous travaillons ainsi",
   story: [
     "La plupart des agences vous vendent une équipe senior, puis vous confient à la personne disponible. Nous faisons l'inverse : la personne qui cadre votre projet est celle qui le conçoit et le développe.",
