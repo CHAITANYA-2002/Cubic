@@ -5,6 +5,7 @@ import { formatMoney, type BillingCurrency } from "@shared/money";
 import type { PortalViewV2 } from "@shared/delivery";
 import { PageMeta } from "@/components/PageMeta";
 import { InvoiceDocument } from "@/components/InvoiceDocument";
+import { LogoMark } from "@/components/site/Logo";
 import { usePortal } from "@/lib/delivery-api";
 import { formatDate, useNoIndex } from "@/lib/os-api";
 import { PortalQuoteActions } from "./os/billing/PortalQuoteActions";
@@ -122,7 +123,7 @@ export default function Portal() {
       <main className="mx-auto min-h-screen max-w-4xl px-4 py-12 md:py-16">
         <header className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-8">
           <div>
-            <p className="label mb-3">{data.business.businessName} · Client portal</p>
+            <div className="mb-3 flex items-center gap-3"><LogoMark /><p className="label">{data.business.businessName} · Client portal</p></div>
             <h1 className="text-3xl t-primary md:text-4xl">{data.client.company || data.client.name}</h1>
           </div>
           <div className="text-right text-sm t-muted">

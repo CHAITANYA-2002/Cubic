@@ -28,6 +28,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
+import { LogoMark } from "@/components/site/Logo";
 import { ROLE_LABELS, type Area } from "@shared/team";
 import { PageMeta } from "@/components/PageMeta";
 import { signOut, useAdminSession, useNoIndex } from "@/lib/os-api";
@@ -120,7 +121,7 @@ export default function Admin() {
       <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
         <aside className="border-b border-white/10 bg-black/40 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between px-5 py-5">
-            <Link href="/" className="text-lg font-semibold t-primary">Cubic<span className="text-[var(--accent-primary)]">OS</span></Link>
+            <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold t-primary"><LogoMark /><span>Cubic<span className="text-[var(--accent-primary)]">OS</span></span></Link>
             <button onClick={handleSignOut} className="t-muted hover:t-primary lg:hidden" aria-label="Sign out"><LogOut className="h-4 w-4" /></button>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:overflow-y-auto" aria-label="Workspace">

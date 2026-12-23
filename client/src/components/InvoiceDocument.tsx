@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { GST_STATES, type CreditNote, type ForeignAccount } from "@shared/billing";
 import { formatMoney, type BillingCurrency } from "@shared/money";
 import { invoiceLabel, invoiceTotals, type Invoice, type LineItem, type Settings } from "@shared/os";
+import { LogoMark } from "@/components/site/Logo";
 
 export type InvoiceParty = { name: string; company: string; email?: string; gstin?: string; address?: string; country?: string };
 export type InvoiceBusiness = Partial<Settings> & Pick<Settings, "businessName">;
@@ -77,7 +78,10 @@ export function DocumentHeader({ business, title, number, iec, children }: { bus
   return (
     <header className="flex flex-wrap items-start justify-between gap-6 border-b border-neutral-200 pb-6">
       <div>
-        <p className="text-2xl font-semibold tracking-tight text-neutral-900">{business.businessName}</p>
+        <p className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-neutral-900">
+          <LogoMark className="h-7 w-7 [--logo-copper:#b0763f]" />
+          {business.businessName}
+        </p>
         {business.legalName && business.legalName !== business.businessName && <p>{business.legalName}</p>}
         {business.address && <p className="whitespace-pre-line text-neutral-600">{business.address}</p>}
         <p className="text-neutral-600">{[business.email, business.phone].filter(Boolean).join(" · ")}</p>

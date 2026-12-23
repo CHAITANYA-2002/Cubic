@@ -177,7 +177,7 @@ On mobile, show direct contacts **first** (WhatsApp is the fastest path for Indi
   (and 640px `srcset`), `width`/`height` set, lazy below the fold.
 - Icons = `lucide-react`, 18–20px, stroke 1.75, inside a 44px `--brand-soft` tile, gold.
 - No stock photography, no illustrations, no 3D, no emoji.
-- OG image: `client/public/og.png` (1200×630, dark/gold) — keep in sync with the hero headline.
+- OG image: `client/public/share-card.png` (1200×630, built from `brand/share-card.svg`) — keep in sync with the hero headline.
 
 ---
 

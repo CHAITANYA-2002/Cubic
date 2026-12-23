@@ -8,7 +8,7 @@ import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES, agentLaunch } from "@/data/agen
 import { lastModified } from "@/data/insights/types";
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://cubictech.chaitanyakhurana.com";
-export const OG_IMAGE = `${SITE_URL}/og.png`;
+export const OG_IMAGE = `${SITE_URL}/share-card.png`;
 
 export type JsonLd = Record<string, unknown>;
 export type PageMetaData = {
@@ -71,7 +71,7 @@ function organization(site: SiteSettings, t: Dict): JsonLd {
     name: "CubicTech",
     alternateName: "Cubic Technologies",
     url: SITE_URL,
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-touch-icon.png`, width: 180, height: 180 },
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
     image: OG_IMAGE,
     description: t.common.footer.blurb,
     email: site.email,

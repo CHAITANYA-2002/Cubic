@@ -175,8 +175,12 @@ ${faqs.join("\n\n")}
 `;
 }
 
+// The last three keep old brand image links alive: social previews and browsers may still hold them.
 const redirects = `/admin/* /admin 200
 /portal/* /admin 200
+/og.png /share-card.png 301
+/favicon.png /icon-192.png 301
+/logo-mark.svg /favicon.svg 301
 `;
 
 const headers = `/*

@@ -254,6 +254,9 @@
 @view-transition { navigation: auto; }
 
 @media print {
+  /* Paper is white: browsers darken text for print but not SVG fills. */
+  .logo { color: #0a0a0a; --logo-copper: #b0763f; }
+  .site-footer { background: none; }
   .reveal, .reveal-img, .reveal img, .reveal-img img, .process-steps > li, .mask-words .w > span,
   .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w > :first-child, .scroll-type-row, .service-card {
     opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important;

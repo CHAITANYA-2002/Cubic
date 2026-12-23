@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { LogoMark } from "@/components/site/Logo";
 import { signInCode, signInStep } from "@/lib/security-api";
 
 const errorText = (err: unknown, fallback: string) => (err instanceof Error ? err.message : fallback);
@@ -103,6 +104,7 @@ export default function Login() {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="glass-card w-full max-w-md p-8">
+        <LogoMark className="mb-6 h-[42px] w-[42px] t-primary" />
         <p className="label mb-4">Private access</p>
         <h1 className="mb-2 text-3xl t-primary">Cubic OS</h1>
         <p className="mb-6 text-sm t-muted">{challenge ? "Two-factor sign-in is on for this account." : "Sales, delivery and billing for the CubicTech team."}</p>
