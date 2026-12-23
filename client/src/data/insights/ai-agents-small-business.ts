@@ -9,6 +9,7 @@ export const aiAgentsSmallBusiness: Article = {
   published: "2026-12-03",
   service: "ai-solutions",
   cover: { src: "/images/photos/code-screens.webp", alt: "Several screens showing code in a dark room." },
+  art: "agent",
   takeaways: [
     "AI agents are good at reading, writing, sorting and drafting, at volume and at any hour.",
     "They are not reliable on their own. Anything that reaches a customer or touches money needs rules, checks and, at first, a human approval.",

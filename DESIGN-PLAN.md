@@ -21,6 +21,15 @@ Read before touching code: `HANDOFF.md`, `CLAUDE.md`/`AGENTS.md`, `client/src/in
 >   reveals, hero screenshot zoom on scroll, word-by-word statement, pinned horizontal work rail,
 >   sticky process steps, Lenis on desktop. Transform/opacity only; content stays visible without JS.
 > - **Buttons:** pills (light on black, dark on paper) plus "Learn more ›" text links (`MoreLink`).
+> - **Line drawings** (2026-12-23, asked for by the owner; replaces the "no illustrations, no gradients" rule above):
+>   isometric SVG drawings of what we build (`components/art`), one per service, standing on warm light (`.aurora`).
+>   They are drawn in code from `iso.ts`, so no image files and no three.js. Real screenshots stay the proof on /work.
+> - **Scroll scenes:** `home/SystemScene.tsx` (camera through the connected system) and `site/StepArc.tsx` (steps on an arc,
+>   also on service pages and Agent Launch). Both read as plain sections without JavaScript or with reduced motion.
+> - **Insights is a light page** (`<Layout tone="light">`): featured guide, topic filter, list rows (`styles/journal.css`).
+> - **Say less** (2026-12-23, owner): one line per idea on the page; detail that only some visitors need goes in a `Fold`.
+>   Prices, scope, exclusions and terms are never removed, only folded. Home shows six builds, /work shows all.
+> - **Scenes glide:** `usePinned` eases after the scroll and scenes change transform and opacity only, one layer per part.
 > The honesty, i18n, RTL, prerender and accessibility rules below still apply in full.
 
 ---

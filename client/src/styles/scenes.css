@@ -1,0 +1,153 @@
+/* ===========================================================
+   Pinned scroll scenes: the system drawing (home/SystemScene.tsx) and the step arc (site/StepArc.tsx).
+   Base rules are the still version: no JavaScript, reduced motion, print. `.motion-ok` reserves the scroll
+   length before the first paint, and `.is-live` hands the layout to the scene once its script runs.
+   While a scene moves, only transform and opacity change, each on its own layer: nothing is repainted.
+   =========================================================== */
+
+/* ---------- The drawing itself ---------- */
+.system-map { position: relative; }
+.map-station, .parcel, .pulse { position: absolute; }
+.iso.parcel, .pulse { opacity: 0; height: auto; }
+.iso .parcel-top { fill: var(--iso-hot-2); }
+.pulse { aspect-ratio: 1; border-radius: 999px; background: var(--logo-copper); }
+@keyframes ride {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  9%, 91% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0); }
+}
+
+/* ---------- System scene ---------- */
+.system-pin { padding-block: var(--section-space); overflow: clip; }
+.system-head { text-align: center; }
+.system-head .display-2 { margin-inline: auto; max-width: 30ch; }
+.system-close { margin-top: 1.5rem; }
+.system-close .display-2 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); max-width: none; }
+.system-camera { position: relative; width: min(94vw, 66rem); margin: 2rem auto; }
+.system-cards { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .system-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .system-cards { grid-template-columns: repeat(4, 1fr); } }
+.system-card { display: flex; flex-direction: column; padding: 2rem; border-radius: var(--card-radius); background: var(--surface); }
+.system-card .display-3 { font-size: 1.6rem; }
+.system-card-text { margin-top: 0.75rem; line-height: 1.6; }
+.system-card-link { margin-top: auto; padding-top: 0.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .system { height: 680vh; height: 680svh; }
+  /* These sections pin; the curtain that opens other light sections would clip their whole length. */
+  .public-site main > section:is(.system, .arc) { animation: none; }
+  .system.is-live .system-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 6rem 0; }
+  .system.is-live .system-head { position: relative; z-index: 1; display: grid; justify-items: center; pointer-events: none; }
+  .system.is-live .system-head > * { grid-area: 1 / 1; margin-top: 0; will-change: opacity, translate; }
+  .system.is-live .system-close { align-self: center; opacity: 0; }
+  .system.is-live .system-close .display-2 { font-size: clamp(1.9rem, 4vw, 3.2rem); max-width: 24ch; }
+  .system.is-live .system-head > .is-active { pointer-events: auto; }
+  .system.is-live .system-stage { position: absolute; inset: 0; overflow: clip; }
+  /* Drawn at its closest size and scaled down for the wide shot, so close-ups stay sharp. */
+  .system.is-live .system-camera { width: min(158vw, 268svh, 146rem); margin: 0; transform-origin: 0 0; will-change: transform; }
+  .system.is-live :is(.map-station, .map-ground) { will-change: opacity; }
+
+  /* Three boxes per belt, a third of a cycle apart, so the stream never breaks. */
+  .motion-ok .system-map .parcel { animation: ride 9s linear infinite; animation-delay: calc(var(--slot) * -3s); }
+  .motion-ok .system-map .pulse { animation: ride 4.8s linear infinite; animation-delay: calc(var(--delay) * -1.2s); }
+  .system.is-live:not(.is-seen) :is(.parcel, .pulse) { animation-play-state: paused; }
+
+  .system.is-live .system-cards { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .system.is-live .system-card {
+    position: absolute; opacity: 0; will-change: opacity, translate;
+    box-shadow: 0 40px 80px -48px rgba(70, 40, 16, 0.45), 0 0 0 1px var(--line);
+  }
+  .system.is-live .system-card.is-active { pointer-events: auto; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .system.is-live .system-card { inset-inline-end: max(2.5rem, calc((100% - 1240px) / 2 + 2.5rem)); top: 54%; width: min(26rem, 34vw); padding: 2.75rem; transform: translateY(-50%); }
+  .system.is-live .system-card .display-3 { font-size: 2.2rem; }
+  .system.is-live .system-card-text { margin-top: 1rem; font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  /* Fewer moving pieces on a small screen: two boxes per belt, evenly spaced, and no pulses. */
+  .system-map :is(.pulse, .is-extra) { display: none; }
+  .motion-ok .system-map .parcel { animation-delay: calc(var(--slot) * -2.25s); }
+  .system.is-live .system-camera { width: min(300vw, 150svh); }
+  .system.is-live .system-pin { padding-top: 5rem; }
+  .system.is-live .system-card { inset-inline: 1.25rem; bottom: 5.5rem; padding: 1.5rem 1.6rem; }
+  .system.is-live .system-card .display-3 { font-size: 1.5rem; margin-top: 0.4rem; }
+  .system.is-live .system-card-text { margin-top: 0.5rem; }
+  .system.is-live .system-head .lead { font-size: 1.05rem; }
+}
+
+/* ---------- Step arc ---------- */
+.arc { --arc-glow: rgba(164, 104, 58, 0.2); --pad: 1.1rem; }
+.arc.theme-light { --arc-glow: rgba(224, 168, 112, 0.34); }
+.arc-pin { padding-block: var(--section-space); background: radial-gradient(38% 46% at 62% 52%, var(--arc-glow), transparent 78%); }
+[dir="rtl"] .arc-pin { background: radial-gradient(38% 46% at 38% 52%, var(--arc-glow), transparent 78%); }
+.arc-grid { display: grid; gap: 3rem; }
+.arc-lead { max-width: 28rem; }
+.arc-ring, .arc-index, .arc-card, .arc-glow { display: none; }
+.arc-steps { display: grid; gap: 2.25rem; }
+.arc-step { position: relative; display: flex; align-items: flex-start; gap: 1.5rem; }
+.arc-dot {
+  position: relative; display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 999px;
+  color: var(--t-primary); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong);
+}
+.arc-body { position: relative; min-width: 0; padding-top: 0.8rem; }
+.arc-body h3 { font-size: 1.3rem; }
+.arc-body p { max-width: 27rem; padding-top: 0.45rem; line-height: 1.6; }
+.arc-tag { display: inline-block; margin-inline-start: 0.7rem; padding: 0.1rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0; color: var(--t-secondary); vertical-align: 0.14em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .arc { height: calc(100vh + (var(--steps) - 1) * 72vh); height: calc(100svh + (var(--steps) - 1) * 72svh); }
+  .arc.is-live .arc-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 3.5rem 0; overflow: clip; }
+  .arc.is-live .arc-grid { height: 100%; align-items: center; gap: 0; }
+  .arc.is-live .arc-stage { --r: 26rem; --dot: 3.5rem; position: relative; height: 100%; clip-path: inset(0 -50vw); }
+  .arc.is-live .arc-ring {
+    display: block; position: absolute; top: 50%; inset-inline-start: calc(var(--pad) + var(--dot) / 2); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-top: calc(var(--r) * -1);
+    border: 1px solid var(--brand); border-radius: 999px; opacity: 0.7;
+    mask-image: linear-gradient(transparent 8%, #000 34%, #000 66%, transparent 92%); clip-path: inset(0 50% 0 0);
+  }
+  [dir="rtl"] .arc.is-live .arc-ring { clip-path: inset(0 0 0 50%); }
+  .arc.is-live .arc-steps { position: absolute; inset: 50% 0 auto; display: block; }
+  .arc.is-live .arc-step { position: absolute; inset-inline: 0 auto; width: max-content; max-width: min(100%, 34rem); align-items: center; padding-block: 1.35rem; padding-inline: var(--pad) 2.25rem; will-change: transform, opacity; }
+  .arc.is-live .arc-card {
+    display: block; position: absolute; inset: 0; border-radius: 3rem; background: var(--surface); opacity: 0; will-change: opacity, transform;
+    border: 1px solid var(--brand); box-shadow: 0 0 5rem -1rem var(--glow-a), 0 1.5rem 4rem -2rem var(--glow-b);
+  }
+  .arc.is-live .arc-dot { width: var(--dot); height: var(--dot); }
+  .arc.is-live .arc-dot > svg { position: relative; }
+  .arc.is-live .arc-glow { display: block; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(150deg, #e0a873, #8a4f2c); opacity: 0; will-change: opacity; }
+  .arc.is-live .is-active .arc-dot { color: #fff; }
+  .arc.is-live .arc-body { padding-top: 0; }
+  .arc.is-live .arc-body > * { will-change: transform, opacity; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .arc.is-live .arc-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto; column-gap: 3.5rem; }
+  .arc.is-live .arc-stage { --r: min(28rem, 50svh); }
+  .arc.is-live .arc-copy .display-2 { font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
+  .arc.is-live .arc-index { display: grid; justify-items: end; }
+  .arc-index button { display: flex; align-items: center; gap: 0.6rem; min-height: 2.4rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--t-muted); transition: color 0.2s ease; }
+  .arc-index button::before { content: ""; width: 1.25rem; height: 1px; background: currentColor; transform: scaleX(0.6); transform-origin: 100% 50%; transition: transform 0.4s var(--ease-out); }
+  .arc-index button:hover, .arc-index .is-active { color: var(--t-primary); }
+  .arc-index .is-active::before { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .arc { --pad: 0.7rem; }
+  .arc.is-live .arc-grid { grid-template-rows: auto minmax(0, 1fr); padding-top: 1.5rem; }
+  .arc.is-live .arc-stage { --dot: 3rem; }
+  .arc.is-live .arc-step { gap: 1rem; padding-block: 1.1rem; padding-inline-end: 1.4rem; }
+  .arc.is-live .arc-card { border-radius: 2.2rem; box-shadow: 0 0 2.5rem -0.75rem var(--glow-a); }
+  .arc.is-live .arc-copy .display-2 { font-size: clamp(1.75rem, 6.6vw, 2.6rem); }
+  .arc.is-live .arc-lead { display: none; }
+  .arc.is-live .arc-copy .mt-8 { margin-top: 1.1rem; }
+}
+
+@media print {
+  .motion-ok .system, .motion-ok .arc { height: auto; }
+  .system.is-live .system-pin, .arc.is-live .arc-pin { position: static; height: auto; }
+  .system.is-live .system-stage, .arc.is-live :is(.arc-ring, .arc-card) { display: none; }
+  .system.is-live .system-cards { position: static; display: grid; }
+  .system.is-live .system-card { position: static; transform: none; width: auto; }
+  .system.is-live .system-head > * { grid-area: auto; }
+  .system.is-live :is(.system-card, .system-head > *), .arc.is-live :is(.arc-step, .arc-body > *) { opacity: 1 !important; translate: none !important; transform: none !important; }
+  .arc.is-live .arc-stage { height: auto; clip-path: none; }
+  .arc.is-live :is(.arc-steps, .arc-step) { position: static; }
+}

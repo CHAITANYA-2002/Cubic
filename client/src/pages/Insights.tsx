@@ -1,52 +1,106 @@
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArticleCover } from "@/components/insights/ArticleCover";
 import { Layout } from "@/components/site/Layout";
-import { CtaBand, PageHero } from "@/components/site/blocks";
+import { CtaBand, Headline } from "@/components/site/blocks";
 import { articles, readingMinutes, type Article } from "@/data/insights";
 import { useI18n } from "@/i18n";
+import { formatDate } from "@/lib/format-date";
 
-export const formatDate = (iso: string, intl: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+type Order = "newest" | "oldest";
 
-function ArticleCard({ article }: { article: Article }) {
+const [featured] = articles;
+const TOPICS = Array.from(new Set(articles.map((article) => article.topic)));
+
+function Meta({ article }: { article: Article }) {
   const { t, intl } = useI18n();
   return (
-    <li className="reveal">
-      <Link href={`/insights/${article.slug}`} className="insight-card group">
-        <img src={article.cover.src} alt="" className="insight-card-img" loading="lazy" decoding="async" />
-        <p className="label mb-4">
-          <span>{article.topic}</span>
-          <span aria-hidden="true"> · </span>
-          <span>{readingMinutes(article)} {t.insights.minRead}</span>
-        </p>
-        <h2 lang="en" dir="ltr" className="text-2xl font-semibold leading-snug t-primary md:text-[1.65rem]">{article.title}</h2>
-        <p lang="en" dir="ltr" className="mt-4 leading-relaxed t-secondary">{article.excerpt}</p>
-        <p className="mt-auto flex items-center justify-between gap-4 pt-8 text-sm">
-          <time dateTime={article.published} className="t-muted">{formatDate(article.published, intl)}</time>
-          <span className="inline-flex items-center gap-1 font-medium t-primary">
-            {t.insights.read}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" aria-hidden="true" />
-          </span>
-        </p>
+    <span className="text-sm t-muted">
+      <time dateTime={article.published}>{formatDate(article.published, intl, "short")}</time> · {readingMinutes(article)} {t.insights.minRead}
+    </span>
+  );
+}
+
+function Feature() {
+  const { t } = useI18n();
+  return (
+    <section className="container-w pb-[var(--section-space)]">
+      <Link href={`/insights/${featured.slug}`} className="journal-feature group">
+        <ArticleCover article={featured} eager />
+        <div>
+          <p className="label">{t.insights.featured} · {featured.topic}</p>
+          <h2 lang="en" dir="ltr" className="display-3 mt-4">{featured.title}</h2>
+          <p lang="en" dir="ltr" className="mt-4 leading-relaxed t-secondary">{featured.excerpt}</p>
+          <p className="mt-5"><Meta article={featured} /></p>
+          <p className="journal-read mt-5">{t.insights.read}<ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" /></p>
+        </div>
+      </Link>
+    </section>
+  );
+}
+
+function Row({ article }: { article: Article }) {
+  return (
+    <li>
+      <Link href={`/insights/${article.slug}`} className="journal-row group">
+        <ArticleCover article={article} />
+        <h3 lang="en" dir="ltr">{article.title}</h3>
+        <p className="journal-row-meta"><span className="label">{article.topic}</span><Meta article={article} /></p>
       </Link>
     </li>
   );
 }
 
-export default function Insights() {
+function Latest() {
   const { t, locale } = useI18n();
   const i = t.insights;
+  const [topic, setTopic] = useState<string | null>(null);
+  const [order, setOrder] = useState<Order>("newest");
+  // The featured guide already sits above the full list; it joins the list again once a topic is picked.
+  const shown = useMemo(() => {
+    const list = articles.filter((article) => (topic ? article.topic === topic : article.slug !== featured.slug));
+    return order === "newest" ? list : [...list].reverse();
+  }, [topic, order]);
+
   return (
-    <Layout>
-      <PageHero eyebrow={i.eyebrow} title={i.title} subtitle={i.subtitle} />
-      <section className="pb-[var(--section-space)]">
-        <div className="container-w">
-          {locale !== "en" && <p className="mb-8 rounded-md bg-[var(--bg-subtle)] p-3 text-sm t-secondary">{i.englishNote}</p>}
-          <ul className="grid gap-5 md:grid-cols-2">
-            {articles.map((article) => <ArticleCard key={article.slug} article={article} />)}
-          </ul>
+    <section className="container-w pb-[var(--section-space)]" aria-labelledby="latest-title">
+      <div className="journal-head">
+        <h2 id="latest-title" className="display-3">{i.latest}</h2>
+        <label className="journal-sort">
+          <span>{i.sort}:</span>
+          <select value={order} onChange={(event) => setOrder(event.target.value === "oldest" ? "oldest" : "newest")}>
+            <option value="newest">{i.newest}</option>
+            <option value="oldest">{i.oldest}</option>
+          </select>
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+        </label>
+      </div>
+      <div className="journal-filter" role="group" aria-label={i.filter}>
+        {[null, ...TOPICS].map((name) => (
+          <button key={name ?? "all"} type="button" aria-pressed={topic === name} onClick={() => setTopic(name)}>{name ?? i.all}</button>
+        ))}
+      </div>
+      {locale !== "en" && <p className="mt-6 rounded-md bg-[var(--surface)] p-3 text-sm t-secondary">{i.englishNote}</p>}
+      <ul className="journal-list">{shown.map((article) => <Row key={article.slug} article={article} />)}</ul>
+    </section>
+  );
+}
+
+export default function Insights() {
+  const { t } = useI18n();
+  const i = t.insights;
+  return (
+    <Layout tone="light">
+      <section className="journal-mast">
+        <div className="container-w text-center">
+          <p className="label rise mb-4">{i.eyebrow}</p>
+          <h1 className="display-2 mx-auto max-w-3xl"><Headline text={i.title} animate /></h1>
+          <p className="lead rise rise-2 mx-auto mt-6 max-w-2xl">{i.subtitle}</p>
         </div>
       </section>
+      <Feature />
+      <Latest />
       <CtaBand title={i.ctaTitle} text={i.ctaText} />
     </Layout>
   );

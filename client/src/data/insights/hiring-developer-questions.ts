@@ -9,6 +9,7 @@ export const hiringDeveloperQuestions: Article = {
   published: "2026-12-03",
   service: "web-development",
   cover: { src: "/images/photos/code-laptop.webp", alt: "Code open in an editor on a laptop." },
+  art: "contract",
   takeaways: [
     "Ask to open live work, not screenshots.",
     "Never pay 100% upfront. Tie payments to milestones you can see.",

@@ -2,11 +2,12 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, Check } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { CtaBand, FaqList, Headline, MoreLink } from "@/components/site/blocks";
+import { ArticleCover } from "@/components/insights/ArticleCover";
 import { ArticleSections, sectionId } from "@/components/insights/ArticleBody";
 import { findArticle, readingMinutes, relatedArticles } from "@/data/insights";
 import { useI18n } from "@/i18n";
+import { formatDate } from "@/lib/format-date";
 import NotFound from "./not-found";
-import { formatDate } from "./Insights";
 
 export default function InsightArticle() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -17,7 +18,7 @@ export default function InsightArticle() {
   const related = relatedArticles(article);
 
   return (
-    <Layout>
+    <Layout tone="light">
       <div className="reading-progress" aria-hidden="true" />
       <article>
         <header className="container-w pb-10 pt-12 md:pt-20">
@@ -35,7 +36,7 @@ export default function InsightArticle() {
             <span aria-hidden="true">·</span>
             <span>{readingMinutes(article)} {i.minRead}</span>
           </p>
-          <img src={article.cover.src} alt={article.cover.alt} className="article-cover mt-10" {...{ fetchpriority: "high" }} decoding="async" />
+          <ArticleCover article={article} alt={article.cover.alt} eager className="article-cover mt-10" />
         </header>
 
         <div className="container-w grid gap-12 pb-[var(--section-space)] lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20">
@@ -82,7 +83,7 @@ export default function InsightArticle() {
               {related.map((other) => (
                 <li key={other.slug}>
                   <Link href={`/insights/${other.slug}`} className="insight-card group">
-                    <img src={other.cover.src} alt="" className="insight-card-img" loading="lazy" decoding="async" />
+                    <ArticleCover article={other} className="insight-card-img" />
                     <p className="label mb-4">{other.topic} · {readingMinutes(other)} {i.minRead}</p>
                     <h3 lang="en" dir="ltr" className="text-xl font-semibold leading-snug t-primary">{other.title}</h3>
                     <p lang="en" dir="ltr" className="mt-3 leading-relaxed t-secondary">{other.excerpt}</p>

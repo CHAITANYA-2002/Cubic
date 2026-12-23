@@ -9,6 +9,7 @@ export const websiteCostIndia: Article = {
   published: "2026-12-03",
   service: "web-development",
   cover: { src: "/images/photos/laptop-glow.webp", alt: "A laptop lit up on a dark desk." },
+  art: "website",
   takeaways: [
     "A one-page landing site, a ten-page business website and a web app with logins are three different products with three different prices.",
     "The price is driven by unique designs, custom features, content, integrations and languages, not by the technology.",

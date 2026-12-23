@@ -1,4 +1,5 @@
 import type { OfferId } from "@shared/site";
+import type { ArtName } from "@/components/art/IsoArt";
 import type { ServiceSlug } from "../services";
 
 // Insights articles are written in English (like the legal pages) and rendered in every locale
@@ -32,8 +33,10 @@ export type Article = {
   published: string;
   updated?: string;
   service: ServiceSlug;
-  /** Header image, also shown on the index card and used as the share image. */
+  /** Header image, also shown in the list and used as the share image. */
   cover: Cover;
+  /** A line drawing shown on the site in place of the cover image. */
+  art?: ArtName;
   takeaways: string[];
   sections: Section[];
   faqs: Array<{ q: string; a: string }>;

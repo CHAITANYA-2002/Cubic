@@ -1,9 +1,11 @@
 import { Link, useParams } from "wouter";
 import { ChevronRight } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
-import { CheckList, CtaBand, FaqList, Headline, MoreLink, OfferPrice, Photo, SectionHeader } from "@/components/site/blocks";
+import { IsoArt } from "@/components/art/IsoArt";
+import { CheckList, CtaBand, FaqList, Headline, MoreLink, OfferPrice, SectionHeader } from "@/components/site/blocks";
+import { ProjectSteps } from "@/components/site/ProjectSteps";
 import { RelatedWork } from "@/components/work/RelatedWork";
-import { SERVICE_LINE, SERVICE_OFFER, SERVICE_PHOTO, isServiceSlug } from "@/data/services";
+import { SERVICE_ART, SERVICE_LINE, SERVICE_OFFER, isServiceSlug } from "@/data/services";
 import { useI18n } from "@/i18n";
 import NotFound from "./not-found";
 
@@ -39,12 +41,10 @@ export default function ServiceDetail() {
             <p className="mt-1 text-xs t-secondary">{t.common.price.vatNote}</p>
             <p className="mt-5 text-sm font-medium t-secondary">{t.services.detail.timelineTitle}</p>
             <p className="mt-1 font-semibold t-primary">{item.timeline}</p>
-            <div className="my-5 h-px bg-[var(--line)]" />
-            <CheckList items={[t.common.trust.fixedPrice, t.common.trust.milestones, t.common.trust.ownCode, t.common.trust.warranty]} className="text-sm" />
           </aside>
         </div>
         <div className="container-w pb-4">
-          <figure className="hero-figure"><Photo name={SERVICE_PHOTO[slug]} eager className="h-full w-full object-cover" /></figure>
+          <div className="hero-figure theme-light aurora"><IsoArt name={SERVICE_ART[slug]} /></div>
         </div>
       </section>
 
@@ -60,11 +60,11 @@ export default function ServiceDetail() {
         <div className="container-w grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="display-3"><Headline text={t.services.detail.whoTitle} /></h2>
-            <CheckList items={item.forWho} className="mt-6" />
+            <CheckList items={item.forWho.slice(0, 3)} className="mt-6" />
           </div>
           <div>
             <h2 className="display-3"><Headline text={t.services.detail.outcomesTitle} /></h2>
-            <CheckList items={item.outcomes} className="mt-6" />
+            <CheckList items={item.outcomes.slice(0, 3)} className="mt-6" />
           </div>
         </div>
       </section>
@@ -72,31 +72,11 @@ export default function ServiceDetail() {
       <section id="included" className="section-pad section-subtle">
         <div className="container-w">
           <SectionHeader title={t.services.detail.deliverablesTitle} />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {item.deliverables.map((deliverable) => (
-              <div key={deliverable.title} className="card reveal">
-                <h3 className="text-lg font-semibold tracking-tight t-primary">{deliverable.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed t-secondary">{deliverable.text}</p>
-              </div>
-            ))}
-          </div>
+          <FaqList items={item.deliverables.map(({ title, text }) => ({ q: title, a: text }))} />
         </div>
       </section>
 
-      <section id="process" className="section-pad">
-        <div className="container-w">
-          <SectionHeader title={t.services.detail.processTitle} />
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {t.home.process.steps.map((step, index) => (
-              <li key={step.title} className="reveal rule-top pt-6">
-                <p className="text-sm font-semibold t-muted">0{index + 1}</p>
-                <h3 className="mt-2 text-lg font-semibold tracking-tight t-primary">{step.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed t-secondary">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <div id="process"><ProjectSteps title={t.services.detail.processTitle} /></div>
 
       <div id="work">{line ? <RelatedWork line={line} /> : (
         <section className="section-pad section-subtle"><div className="container-w">

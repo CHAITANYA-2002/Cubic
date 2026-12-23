@@ -1,0 +1,64 @@
+/* ===========================================================
+   Insights (pages/Insights.tsx, pages/InsightArticle.tsx): a light reading surface.
+   =========================================================== */
+body:has(.public-site.theme-light) { background: #f5f5f7; }
+
+/* The light falls from the top here and fades out before the first article. */
+.journal-mast {
+  margin-top: -3.5rem;
+  padding-block: clamp(8.5rem, 14vw, 11rem) clamp(4rem, 8vw, 7rem);
+  background:
+    radial-gradient(58% 74% at 4% 0%, var(--glow-c), transparent 74%),
+    radial-gradient(56% 78% at 52% -14%, var(--glow-b), transparent 74%),
+    radial-gradient(54% 80% at 100% 2%, var(--glow-a), transparent 74%),
+    var(--bg-primary);
+}
+
+.journal-cover { overflow: hidden; border-radius: var(--card-radius); }
+.journal-cover:not(.art-panel) { background: var(--surface); }
+.journal-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 1.1s var(--ease-out); }
+.journal-cover .iso { transition: transform 1.1s var(--ease-out); }
+.group:hover .journal-cover :is(img, .iso) { transform: scale(1.03); }
+
+.journal-feature { display: grid; gap: 1.75rem; align-items: center; }
+.journal-feature .journal-cover { aspect-ratio: 16 / 10; border: 1px solid var(--line); }
+@media (min-width: 1024px) { .journal-feature { grid-template-columns: 1.65fr 1fr; gap: 3rem; } }
+.journal-feature h2 { font-size: clamp(1.75rem, 2.9vw, 2.6rem); }
+.journal-read { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; color: var(--t-primary); }
+.journal-read svg { transition: translate 0.4s var(--ease-out); }
+.group:hover .journal-read svg { translate: 4px 0; }
+[dir="rtl"] .group:hover .journal-read svg { translate: -4px 0; }
+
+.journal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.journal-sort { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; font-size: 0.9rem; color: var(--t-muted); }
+.journal-sort select { appearance: none; padding-block: 0.6rem; padding-inline: 0.2rem 1.5rem; background: transparent; color: var(--t-primary); font-weight: 500; cursor: pointer; }
+.journal-sort svg { position: absolute; inset-inline-end: 0; pointer-events: none; }
+
+.journal-filter {
+  position: sticky; top: 3.5rem; z-index: 20;
+  display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none;
+  margin-inline: -1.25rem; padding: 0.85rem 1.25rem;
+  background: var(--header-bg); border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+@media (min-width: 768px) { .journal-filter { margin-inline: 0; padding-inline: 0; } }
+.journal-filter::-webkit-scrollbar { display: none; }
+.journal-filter button {
+  flex: none; min-height: 2.75rem; padding-inline: 1.1rem; border-radius: 999px; border: 1px solid var(--line-strong);
+  font-size: 0.9rem; font-weight: 500; color: var(--t-primary); transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.journal-filter button:hover { border-color: var(--t-primary); }
+.journal-filter button[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+
+.journal-list > li { border-bottom: 1px solid var(--line); }
+.journal-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.4rem 1.1rem; align-items: start; padding-block: 1.5rem; }
+.journal-row .journal-cover { grid-row: span 2; aspect-ratio: 1; border-radius: 0.9rem; border: 1px solid var(--line); }
+.journal-row h3 { font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--t-primary); transition: color 0.2s ease; }
+.journal-row:hover h3 { color: var(--link); }
+.journal-row-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; }
+.journal-row-meta .label { font-size: 0.875rem; }
+@media (min-width: 768px) {
+  .journal-row { grid-template-columns: 13rem 1fr 11rem; gap: 2.5rem; align-items: center; padding-block: 2.25rem; }
+  .journal-row .journal-cover { grid-row: auto; aspect-ratio: 16 / 10; }
+  .journal-row-meta { flex-direction: column; align-items: flex-end; text-align: end; }
+}

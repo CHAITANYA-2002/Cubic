@@ -1,39 +1,32 @@
 import { useState } from "react";
-import { MousePointerClick } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
-import { CheckList, CtaBand, PageHero } from "@/components/site/blocks";
+import { CheckList, CtaBand, Fold, PageHero } from "@/components/site/blocks";
 import { BrowserFrame, KindBadge, LiveLink } from "@/components/work/ProjectCard";
 import { Testimonials } from "@/components/work/Testimonials";
 import { projects, SERVICE_LINES, type Project, type ServiceLine } from "@/data/work";
 import { useI18n } from "@/i18n";
 
-function ProjectFeature({ project, index }: { project: Project; index: number }) {
+function ProjectFeature({ project, eager }: { project: Project; eager: boolean }) {
   const { t } = useI18n();
   const copy = t.work.projects[project.slug];
   return (
-    <article id={project.slug} className="project-feature reveal grid scroll-mt-36 items-start gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className={index % 2 ? "lg:order-2" : ""}>
-        <BrowserFrame project={project} eager={index === 0} />
+    <article id={project.slug} className="project-feature reveal scroll-mt-36">
+      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <BrowserFrame project={project} eager={eager} />
       </a>
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <KindBadge kind={project.kind} />
-          <span className="text-sm t-muted">{copy.sector}</span>
-        </div>
-        <h2 className="display-3 mt-4">{project.name}</h2>
-        <p className="mt-4 text-lg leading-relaxed t-secondary">{copy.summary}</p>
-        <p className="mt-4 text-[0.95rem] leading-relaxed t-secondary"><span className="font-semibold t-primary">{t.work.problem}.</span> {copy.problem}</p>
-        <p className="mt-6 text-sm font-semibold t-primary">{t.work.built}</p>
-        <CheckList items={copy.built} className="mt-3 text-[0.95rem]" />
-        <p className="mt-6 text-sm t-muted" dir="ltr">{t.work.stack}: {project.stack.join(" · ")}</p>
-        <div className="mt-7 rounded-2xl bg-[var(--surface)] p-6">
-          <p className="flex items-center gap-2 text-sm font-semibold t-primary">
-            <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" /> {t.work.tryThis}
-          </p>
-          <p className="mt-1.5 text-sm t-secondary">{copy.tryThis}</p>
-        </div>
-        <LiveLink project={project} className="mt-6 text-base" />
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <KindBadge kind={project.kind} />
+        <span className="text-sm t-muted">{copy.sector}</span>
       </div>
+      <h2 className="display-3 mt-3">{project.name}</h2>
+      <p className="mt-3 leading-relaxed t-secondary">{copy.summary}</p>
+      <LiveLink project={project} className="mt-2 text-base" />
+      <Fold title={t.work.details} className="mt-3">
+        <p>{copy.problem}</p>
+        <CheckList items={copy.built} className="mt-5" />
+        <p className="mt-5"><span className="font-semibold t-primary">{t.work.tryThis}:</span> {copy.tryThis}</p>
+        <p className="mt-5 text-sm t-muted" dir="ltr">{project.stack.join(" · ")}</p>
+      </Fold>
     </article>
   );
 }
@@ -63,8 +56,8 @@ export default function CaseStudies() {
         </div>
       </div>
       <section className="section-pad">
-        <div className="container-w space-y-28 md:space-y-40">
-          {shown.map((project, index) => <ProjectFeature key={project.slug} project={project} index={index} />)}
+        <div className="container-w grid items-start gap-x-12 gap-y-20 md:grid-cols-2 lg:gap-x-16 lg:gap-y-28">
+          {shown.map((project, index) => <ProjectFeature key={project.slug} project={project} eager={index < 2} />)}
         </div>
       </section>
       <Testimonials />

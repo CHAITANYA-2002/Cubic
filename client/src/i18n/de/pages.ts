@@ -132,6 +132,7 @@ export const work: Dict["work"] = {
   built: "Was wir gebaut haben",
   stack: "Tech-Stack",
   tryThis: "Probieren Sie es aus",
+  details: "So wurde es gebaut",
   ctaTitle: "Möchten Sie so etwas für Ihr Unternehmen?",
   ctaText: "Ein 30-Minuten-Gespräch. Wir zeigen Ihnen live das ähnlichste Projekt und sagen Ihnen ehrlich, was Ihres erfordern würde.",
   testimonialsTitle: "Was unsere Kunden sagen",

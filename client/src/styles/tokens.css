@@ -123,6 +123,7 @@
   --btn-bg: #1d1d1f;
   --btn-fg: #fff;
   --btn-hover: #000;
+  --header-bg: rgba(250, 250, 252, 0.8);
   --input-bg: #fff;
   --input-border: rgba(0, 0, 0, 0.18);
   background: var(--bg-primary);

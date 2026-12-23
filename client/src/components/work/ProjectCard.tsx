@@ -54,7 +54,7 @@ export function LiveLink({ project, className = "" }: { project: Project; classN
   );
 }
 
-/** Compact card for grids on the home and service pages. */
+/** Compact card for the service pages: the screenshot does the talking. */
 export function ProjectCard({ project }: { project: Project }) {
   const { t } = useI18n();
   const copy = t.work.projects[project.slug];
@@ -68,8 +68,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="text-xs t-secondary">{copy.sector}</span>
       </div>
       <h3 className="mt-3 text-xl font-semibold tracking-tight t-primary">{project.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed t-secondary">{copy.summary}</p>
-      <LiveLink project={project} className="mt-4" />
+      <LiveLink project={project} className="mt-1" />
     </article>
   );
 }

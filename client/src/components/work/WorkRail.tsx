@@ -99,7 +99,6 @@ export function WorkRail({ projects }: { projects: Project[] }) {
                   <span className="text-sm t-muted">{copy.sector}</span>
                 </div>
                 <h3 className="display-3 mt-3">{project.name}</h3>
-                <p className="mt-3 max-w-xl t-secondary">{copy.summary}</p>
                 <LiveLink project={project} className="mt-2" />
               </li>
             );

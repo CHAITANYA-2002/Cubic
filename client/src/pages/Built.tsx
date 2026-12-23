@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
-import { CheckList, MoreLink, PageHero, SectionHeader } from "@/components/site/blocks";
+import { CheckList, Fold, MoreLink, PageHero, SectionHeader } from "@/components/site/blocks";
 import { Layout } from "@/components/site/Layout";
 import { BrowserFrame, KindBadge, LiveLink } from "@/components/work/ProjectCard";
 import { builtDemos, builtProducts, PRODUCT_ARTICLE, SYSTEM_ICON, SYSTEM_IDS, type SystemId } from "@/data/built";
 import type { Project } from "@/data/work";
 import { useI18n } from "@/i18n";
 
-/** Closes every section: the same "want this?" prompt with a call booking, plus an optional second action. */
+/** Closes the page: a "want this?" prompt with a call booking, plus an optional second action. */
 function WantThis({ children }: { children?: ReactNode }) {
   const { t } = useI18n();
   return (
@@ -51,8 +51,7 @@ function ProductFeature({ project }: { project: Project }) {
         <h3 className="display-3 mt-4">{project.name}</h3>
         <p className="mt-4 text-lg leading-relaxed t-secondary">{copy.summary}</p>
         <ProductFacts project={project} />
-        <p className="mt-6 text-sm font-semibold t-primary">{t.work.built}</p>
-        <CheckList items={copy.built} className="mt-3 text-[0.95rem]" />
+        <Fold title={t.work.details} className="mt-6"><CheckList items={copy.built} /></Fold>
         <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
           <Link href="/book" className="btn btn-primary">{t.built.products.walkthrough}</Link>
           <LiveLink project={project} />
@@ -73,7 +72,6 @@ function ProductsSection() {
         <div className="space-y-24">
           {builtProducts.map((project) => <ProductFeature key={project.slug} project={project} />)}
         </div>
-        <WantThis />
       </div>
     </section>
   );
@@ -104,9 +102,6 @@ function SystemSection() {
         <ul className="grid gap-5 md:grid-cols-3">
           {SYSTEM_IDS.map((id) => <SystemCard key={id} id={id} />)}
         </ul>
-        <WantThis>
-          <MoreLink href="/contact">{t.common.cta.contactUs}</MoreLink>
-        </WantThis>
       </div>
     </section>
   );
@@ -126,7 +121,6 @@ function DemoCard({ project }: { project: Project }) {
       </div>
       <h3 className="mt-3 text-xl font-semibold tracking-tight t-primary">{project.name}</h3>
       <p className="mt-1 text-sm t-muted">{copy.sector}</p>
-      <p className="mt-3 flex-1 text-sm leading-relaxed t-secondary">{copy.summary}</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-6">
         <LiveLink project={project} />
         <MoreLink href="/book">{t.built.demos.buildMine}<span className="sr-only"> — {project.name}</span></MoreLink>

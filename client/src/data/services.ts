@@ -1,5 +1,5 @@
-import { BrainCircuit, Globe, Layout, Megaphone, Monitor, Wrench, type LucideIcon } from "lucide-react";
 import type { OfferId } from "@shared/site";
+import type { ArtName } from "@/components/art/IsoArt";
 import type { ServiceLine } from "./work";
 
 // Non-text facts about each service. Copy lives in the i18n dictionaries (services.items[slug]).
@@ -23,23 +23,14 @@ export const SERVICE_OFFER: Record<ServiceSlug, OfferId> = {
   maintenance: "care",
 };
 
-export const SERVICE_ICON: Record<ServiceSlug, LucideIcon> = {
-  "web-development": Monitor,
-  "web-applications": Globe,
-  "ai-solutions": BrainCircuit,
-  "digital-marketing": Megaphone,
-  "ui-ux-design": Layout,
-  maintenance: Wrench,
-};
-
-/** Editorial photograph (client/public/images/photos) shown with each service. */
-export const SERVICE_PHOTO: Record<ServiceSlug, string> = {
-  "web-development": "code-screens",
+/** The line drawing (components/art) shown with each service. */
+export const SERVICE_ART: Record<ServiceSlug, ArtName> = {
+  "web-development": "website",
   "web-applications": "dashboard",
-  "ai-solutions": "code-dim",
-  "digital-marketing": "analytics",
-  "ui-ux-design": "ui-design",
-  maintenance: "code-laptop",
+  "ai-solutions": "agent",
+  "digital-marketing": "growth",
+  "ui-ux-design": "design",
+  maintenance: "support",
 };
 
 /** Which live work to show as proof on each service page. */

@@ -1,23 +1,27 @@
+import { IsoArt } from "@/components/art/IsoArt";
 import { Layout } from "@/components/site/Layout";
-import { CtaBand, Headline, PageHero, SectionHeader, TrustStrip } from "@/components/site/blocks";
+import { CtaBand, Fold, Headline, PageHero, SectionHeader } from "@/components/site/blocks";
 import { useI18n } from "@/i18n";
 
 // The founder's personal site: who is behind the studio, with their wider work.
 const FOUNDER_SITE = "https://chaitanyakhurana.com";
+
+/** Design it, build it, look after it: the three jobs one person does here. */
+const TRIO = ["design", "website", "support"] as const;
 
 export default function About() {
   const { t } = useI18n();
   const a = t.about;
   return (
     <Layout>
-      <PageHero eyebrow={a.eyebrow} title={a.title} subtitle={a.intro} photo="laptop-glow" />
+      <PageHero eyebrow={a.eyebrow} title={a.title} subtitle={a.intro} figure={<div className="hero-trio">{TRIO.map((name) => <IsoArt key={name} name={name} />)}</div>} />
 
       <section className="section-pad">
         <div className="container-w grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className="display-2 reveal"><Headline text={a.storyTitle} /></h2>
             <div className="reveal mt-8 space-y-6 text-[1.2rem] leading-relaxed t-secondary">
-              {a.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {a.story.slice(0, 2).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
           <aside className="reveal space-y-12">
@@ -30,7 +34,6 @@ export default function About() {
                   <p className="text-sm t-secondary">{a.founderRole}</p>
                 </div>
               </div>
-              <p className="mt-4 text-[0.95rem] leading-relaxed t-secondary">{a.founderText}</p>
               <a
                 href={FOUNDER_SITE}
                 target="_blank"
@@ -40,9 +43,8 @@ export default function About() {
                 chaitanyakhurana.com <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <div>
-              <p className="text-sm font-semibold t-muted">{a.backgroundTitle}</p>
-              <ol className="mt-4 space-y-5 border-s border-[#D6A77A]/30 ps-5">
+            <Fold title={a.backgroundTitle}>
+              <ol className="space-y-5 border-s border-[#D6A77A]/30 ps-5">
                 {a.background.map((step) => (
                   <li key={`${step.org}-${step.period}`} className="relative">
                     <span aria-hidden="true" className="absolute -start-[1.6rem] top-1.5 h-2 w-2 rounded-full bg-[#D6A77A]" />
@@ -54,7 +56,7 @@ export default function About() {
                   </li>
                 ))}
               </ol>
-            </div>
+            </Fold>
             <div>
               <p className="text-sm font-semibold t-muted">{a.factsTitle}</p>
               <dl className="fact-list mt-4">
@@ -81,7 +83,6 @@ export default function About() {
               </div>
             ))}
           </div>
-          <div className="mt-12"><TrustStrip /></div>
         </div>
       </section>
 

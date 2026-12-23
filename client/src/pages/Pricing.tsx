@@ -3,7 +3,7 @@ import type { OfferId } from "@shared/site";
 import { CurrencySelect } from "@/components/site/Preferences";
 import { Layout } from "@/components/site/Layout";
 import { Estimator } from "@/components/pricing/Estimator";
-import { CheckList, CtaBand, Headline, OfferPrice, PageHero, SectionHeader } from "@/components/site/blocks";
+import { CtaBand, FaqList, Fold, Headline, OfferPrice, PageHero } from "@/components/site/blocks";
 import { useI18n } from "@/i18n";
 import { useSite } from "@/lib/site";
 
@@ -27,38 +27,7 @@ export default function Pricing() {
         </Link>
       </div>
 
-      <section className="section-pad">
-        <div className="container-w">
-          <div className="reveal grid gap-8 card-accent p-7 md:grid-cols-[1.4fr_1fr] md:p-12">
-            <div>
-              <p className="label mb-3">{p.diagnostic.eyebrow}</p>
-              <h2 className="display-2"><Headline text={p.diagnostic.title} /></h2>
-              <p className="mt-4 leading-relaxed t-secondary">{p.diagnostic.text}</p>
-              <CheckList items={p.diagnostic.points} className="mt-6" />
-            </div>
-            <div className="flex flex-col justify-center rounded-2xl bg-[var(--bg-primary)] p-7">
-              <OfferPrice offer="diagnostic" className="text-4xl font-semibold tracking-tight t-primary" />
-              <p className="mt-1 text-sm t-secondary">{t.common.price.fixed}</p>
-              <Link href="/contact?estimate=diagnostic" className="btn btn-primary btn-lg mt-6">{p.diagnostic.cta}</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="pt-0">
-        <div className="container-w">
-          <div className="reveal grid gap-8 rounded-[var(--card-radius)] border border-[var(--brand)] bg-[var(--surface)] p-7 md:grid-cols-[1.2fr_1fr] md:p-12">
-            <div>
-              <p className="label mb-3 text-[var(--brand)]">⚡ {p.speed.eyebrow}</p>
-              <h2 className="display-2"><Headline text={p.speed.title} /></h2>
-              <p className="mt-4 leading-relaxed t-secondary">{p.speed.text}</p>
-            </div>
-            <CheckList items={p.speed.points} className="self-center" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-pad">
+      <section className="pb-[var(--section-space)] pt-6">
         <div className="container-w">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm t-secondary">{t.common.prefs.currencyNote}</p>
@@ -99,28 +68,35 @@ export default function Pricing() {
 
       <section className="pb-[var(--section-space)]">
         <div className="container-w">
+          <div className="reveal grid gap-8 card-accent p-7 md:grid-cols-[1.4fr_1fr] md:p-12">
+            <div>
+              <p className="label mb-3">{p.diagnostic.eyebrow}</p>
+              <h2 className="display-2"><Headline text={p.diagnostic.title} /></h2>
+              <p className="mt-4 leading-relaxed t-secondary">{p.diagnostic.text}</p>
+            </div>
+            <div className="flex flex-col justify-center rounded-2xl bg-[var(--bg-primary)] p-7">
+              <OfferPrice offer="diagnostic" className="text-4xl font-semibold tracking-tight t-primary" />
+              <p className="mt-1 text-sm t-secondary">{t.common.price.fixed}</p>
+              <Link href="/contact?estimate=diagnostic" className="btn btn-primary btn-lg mt-6">{p.diagnostic.cta}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-[var(--section-space)]">
+        <div className="container-w">
           <Estimator offers={ROWS} />
         </div>
       </section>
 
       <section className="section-pad section-subtle">
-        <div className="container-w grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+        <div className="container-w grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <h2 className="display-2 reveal"><Headline text={p.termsTitle} /></h2>
           <div>
-            <SectionHeader title={p.termsTitle} />
-            <div className="grid gap-5 sm:grid-cols-2">
-              {p.terms.map((term) => (
-                <div key={term.title} className="card reveal">
-                  <h3 className="text-lg font-semibold tracking-tight t-primary">{term.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed t-secondary">{term.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="display-3">{p.notIncluded.title}</h2>
-            <ul className="mt-5 list-disc space-y-2 ps-5 t-secondary">
-              {p.notIncluded.items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+            <FaqList items={p.terms.map(({ title, text }) => ({ q: title, a: text }))} />
+            <Fold title={p.notIncluded.title}>
+              <ul className="list-disc space-y-2 ps-5">{p.notIncluded.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </Fold>
           </div>
         </div>
       </section>

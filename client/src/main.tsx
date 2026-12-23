@@ -2,6 +2,9 @@ import { LOCALE_META, localeFromPath } from "./i18n/config";
 import "./index.css";
 import "./styles/sections.css";
 import "./styles/motion.css";
+import "./styles/art.css";
+import "./styles/scenes.css";
+import "./styles/journal.css";
 
 const locale = localeFromPath(window.location.pathname);
 const prerenderLocale = document.documentElement.lang;

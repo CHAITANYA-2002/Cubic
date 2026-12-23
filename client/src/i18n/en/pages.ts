@@ -130,6 +130,7 @@ export const work = {
   built: "What we built",
   stack: "Stack",
   tryThis: "Try this",
+  details: "How it was built",
   ctaTitle: "Want something like this for your business?",
   ctaText: "A 30-minute call. We'll show you the closest build live and tell you honestly what yours would take.",
   testimonialsTitle: "In their words",

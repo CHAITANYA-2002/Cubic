@@ -152,19 +152,6 @@
       to { clip-path: inset(0 0 round 0); }
     }
 
-    /* Photography drifts inside its frame. */
-    .feature-media img,
-    .hero-figure img {
-      scale: 1.14;
-      animation: img-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-    @keyframes img-drift {
-      from { translate: 0 -6%; }
-      to { translate: 0 6%; }
-    }
-
     /* Closing call to action: the pitch grows into place; the form beside it stays still. */
     .cta-band > .container-w > :first-child {
       animation: cta-in linear both;
@@ -174,27 +161,6 @@
     @keyframes cta-in {
       from { transform: scale(0.88); }
       to { transform: none; }
-    }
-
-    /* Oversized type rows slide in opposite directions with the scroll. */
-    .scroll-type-row {
-      --dir: -1;
-      animation: type-slide linear both;
-      animation-timeline: --scroll-type;
-      animation-range: cover 0% cover 100%;
-    }
-    [dir="rtl"] .scroll-type-row { --dir: 1; }
-    .scroll-type-row + .scroll-type-row { animation-direction: reverse; }
-    @keyframes type-slide { from { translate: 0 0; } to { translate: calc(var(--dir) * 38%) 0; } }
-
-    /* Process: a line fills down the steps as you read them. */
-    @media (min-width: 1024px) {
-      .process-steps::after {
-        animation: line-fill linear both;
-        animation-timeline: --steps;
-        animation-range: cover 25% contain 85%;
-      }
-      @keyframes line-fill { from { scale: 1 0; } to { scale: 1 1; } }
     }
 
     .drift-on-scroll {
@@ -218,8 +184,6 @@
     translate: 0 -4px;
     box-shadow: 0 28px 56px -36px rgba(0, 0, 0, 0.45);
   }
-  .service-card:hover .service-card-icon { scale: 1.08; }
-  .service-card-icon { transition: scale 0.45s var(--ease-out); }
 }
 
 /* Article reading progress: a thin bar that fills with the page scroll (no JavaScript). */
@@ -257,14 +221,14 @@
   /* Paper is white: browsers darken text for print but not SVG fills. */
   .logo { color: #0a0a0a; --logo-copper: #b0763f; }
   .site-footer { background: none; }
-  .reveal, .reveal-img, .reveal img, .reveal-img img, .process-steps > li, .mask-words .w > span,
-  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w > :first-child, .scroll-type-row, .service-card {
+  .reveal, .reveal-img, .reveal img, .reveal-img img, .mask-words .w > span,
+  .hero-copy, .zoom-on-scroll, .laptop-lid, .laptop-screen > *, section.theme-light, .cta-band > .container-w > :first-child, .service-card {
     opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; animation: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .words-load .w > span, .process-counter-num { animation: none; }
+  .rise, .words-load .w > span { animation: none; }
   .statement-words > span { opacity: 1; }
   .reveal-armed :is(.service-card, .service-actions).reveal { opacity: 1; transform: none; transition: none; }
 }

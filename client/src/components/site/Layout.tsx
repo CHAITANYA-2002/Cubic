@@ -45,7 +45,7 @@ function CookieBanner({ onClose }: { onClose: () => void }) {
 
 
 /** Chrome shared by every public page: skip link, header, footer, WhatsApp, cookie notice. */
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, tone }: { children: ReactNode; tone?: "light" }) {
   const revealRef = useReveal();
   useScrollMotion();
   const { t } = useI18n();
@@ -56,7 +56,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="public-site flex min-h-screen flex-col bg-[var(--bg-primary)]">
+    <div className={`public-site ${tone === "light" ? "theme-light" : ""} flex min-h-screen flex-col bg-[var(--bg-primary)]`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[70] focus:min-h-11 focus:rounded-xl focus:bg-[var(--surface-2)] focus:px-4 focus:py-2 focus:shadow">
         {t.common.skipToContent}
       </a>

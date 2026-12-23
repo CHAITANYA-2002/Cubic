@@ -67,26 +67,6 @@ export function MoreLink({ href, children, external = false, className = "" }: {
   );
 }
 
-/** A graded editorial photograph from /images/photos. Decorative unless given alt text. */
-export function Photo({ name, alt = "", className = "", eager = false, sizes = "(min-width: 1240px) 1160px, 100vw" }: {
-  name: string; alt?: string; className?: string; eager?: boolean; sizes?: string;
-}) {
-  return (
-    <img
-      src={`/images/photos/${name}-800.webp`}
-      srcSet={`/images/photos/${name}-800.webp 800w, /images/photos/${name}.webp 1600w`}
-      sizes={sizes}
-      width={1600}
-      height={900}
-      alt={alt}
-      aria-hidden={alt ? undefined : true}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      className={className}
-    />
-  );
-}
-
 export function SectionHeader({ eyebrow, title, subtitle, align = "start", action }: {
   eyebrow?: string; title: string; subtitle?: string; align?: "start" | "center"; action?: ReactNode;
 }) {
@@ -103,9 +83,9 @@ export function SectionHeader({ eyebrow, title, subtitle, align = "start", actio
   );
 }
 
-/** Inner-page hero: large type on black, then an optional full-width photograph that settles in on scroll. */
-export function PageHero({ eyebrow, title, subtitle, children, photo }: {
-  eyebrow: string; title: string; subtitle?: string; children?: ReactNode; photo?: string;
+/** Inner-page hero: large type, then an optional full-width drawing. */
+export function PageHero({ eyebrow, title, subtitle, children, figure }: {
+  eyebrow: string; title: string; subtitle?: string; children?: ReactNode; figure?: ReactNode;
 }) {
   return (
     <section className="page-hero">
@@ -115,11 +95,7 @@ export function PageHero({ eyebrow, title, subtitle, children, photo }: {
         {subtitle && <p className="lead rise rise-2 mt-7 max-w-2xl">{subtitle}</p>}
         {children && <div className="rise rise-3 mt-9">{children}</div>}
       </div>
-      {photo && (
-        <div className="container-w pb-4">
-          <figure className="hero-figure"><Photo name={photo} eager className="h-full w-full object-cover" /></figure>
-        </div>
-      )}
+      {figure && <div className="container-w pb-4"><div className="hero-figure theme-light aurora">{figure}</div></div>}
     </section>
   );
 }
@@ -134,6 +110,19 @@ export function CheckList({ items, className = "" }: { items: string[]; classNam
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Detail that not every visitor needs, one tap away. Native <details>, so it is readable without JavaScript. */
+export function Fold({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
+  return (
+    <details className={`faq-item fold ${className}`}>
+      <summary className="faq-q text-start">
+        <span className="flex-1">{title}</span>
+        <span className="faq-icon" aria-hidden="true" />
+      </summary>
+      <div className="fold-body">{children}</div>
+    </details>
   );
 }
 

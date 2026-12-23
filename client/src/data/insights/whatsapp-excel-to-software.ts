@@ -9,6 +9,7 @@ export const whatsappExcelToSoftware: Article = {
   published: "2026-12-03",
   service: "web-applications",
   cover: { src: "/images/photos/dashboard.webp", alt: "A business dashboard with charts on a screen." },
+  art: "board",
   takeaways: [
     "WhatsApp and Excel are a fine way to start. They become expensive when someone's job is copying data between them.",
     "Custom software pays back fastest on one painful workflow, not on an all-in-one system.",

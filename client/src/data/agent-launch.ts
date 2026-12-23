@@ -216,6 +216,7 @@ export const agentLaunch = {
     popular: "Best first step",
     suiteNote: `Launched one by one, the same three start at ${usd(SEPARATE_TOTAL)} in total.`,
     paymentNote: "40% to start, 30% at the midpoint, 30% at launch.",
+    helpTitle: "Not sure, or need something else?",
     excludedTitle: "Not included",
     excluded: [
       "Systems, agents or workflows beyond the option you choose",
@@ -259,6 +260,7 @@ export const agentLaunch = {
         best: "Best when standard tools don’t fit, and you want to own the result.",
       },
     ],
+    moreTitle: "What you get from each, and where the prices come from",
     note: "Ranges come from vendor and agency price pages and from client reviews on Clutch. Scope differs, so treat them as a guide.",
   },
 

@@ -1,0 +1,66 @@
+/* ===========================================================
+   Isometric line drawings (components/art) and the warm light behind them.
+   Lines and faces follow the surface; copper marks the part that matters.
+   =========================================================== */
+:root {
+  --iso-line: rgba(245, 245, 247, 0.42);
+  --iso-faint: rgba(245, 245, 247, 0.2);
+  --iso-ink: rgba(245, 245, 247, 0.82);
+  --iso-face: #17171a;
+  --iso-side: #0e0e10;
+  --iso-soft: rgba(217, 173, 128, 0.12);
+  --iso-hot-1: #f0c698;
+  --iso-hot-2: #a4683a;
+  --iso-hot-line: #2a1a0c;
+  --glow-a: rgba(217, 173, 128, 0.3);
+  --glow-b: rgba(196, 110, 78, 0.26);
+  --glow-c: rgba(92, 104, 168, 0.28);
+}
+.theme-light, .public-site .section-subtle {
+  --iso-line: rgba(60, 46, 34, 0.42);
+  --iso-faint: rgba(60, 46, 34, 0.2);
+  --iso-ink: rgba(40, 30, 22, 0.78);
+  --iso-face: #fff;
+  --iso-side: #f6f1ec;
+  --iso-soft: rgba(217, 173, 128, 0.2);
+  --iso-hot-1: #b8763f;
+  --iso-hot-2: #f0c7a2;
+  --iso-hot-line: #fff;
+  --glow-a: rgba(224, 168, 112, 0.5);
+  --glow-b: rgba(238, 168, 142, 0.5);
+  --glow-c: rgba(134, 142, 206, 0.42);
+}
+
+.iso { display: block; width: 100%; height: auto; overflow: visible; }
+.iso path { fill: none; stroke: var(--iso-line); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+.iso .iso-face { fill: var(--iso-face); }
+.iso .iso-side { fill: var(--iso-side); }
+.iso .iso-face-hot { fill: var(--iso-hot); }
+.iso .iso-side-hot { fill: var(--iso-hot-1); }
+.iso .iso-faint { stroke: var(--iso-faint); }
+.iso .iso-dash { stroke-dasharray: 3 4; }
+.iso .iso-ink { stroke: var(--iso-ink); stroke-width: 1.8; }
+.iso .iso-on-hot { stroke: var(--iso-hot-line); stroke-width: 1.5; }
+.iso .iso-fill-ink { fill: var(--iso-ink); stroke: none; }
+.iso .iso-fill-soft { fill: var(--iso-soft); stroke: none; }
+.iso .iso-fill-hot { fill: var(--iso-hot); stroke: none; }
+
+/* Warm light from the lower corners. Plain gradients, no blur filter, so it costs nothing to scroll. */
+.aurora {
+  background:
+    radial-gradient(70% 62% at 0% 92%, var(--glow-a), transparent 72%),
+    radial-gradient(62% 58% at 78% 100%, var(--glow-b), transparent 72%),
+    radial-gradient(46% 70% at 104% 82%, var(--glow-c), transparent 72%),
+    var(--bg-primary);
+}
+/* The frame a single drawing sits in. The parent gives it a shape; the drawing fits inside, centred. */
+.art-panel > .iso, .hero-figure > .iso { position: absolute; inset: 5%; width: 90%; height: 90%; }
+.art-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(90% 60% at 10% 108%, var(--glow-a), transparent 74%),
+    radial-gradient(80% 60% at 96% 108%, var(--glow-c), transparent 74%),
+    var(--surface);
+}
