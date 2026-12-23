@@ -52,13 +52,13 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <nav aria-label={t.common.accessibility.main} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={t.common.accessibility.main} className="hidden items-center lg:flex xl:gap-1 2xl:gap-0">
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(location, link.href) ? "page" : undefined}
-              className={`${"widestOnly" in link ? "hidden 2xl:inline-flex" : "wideOnly" in link ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-3 text-[0.84rem] transition-colors ${
+              className={`${"widestOnly" in link ? "hidden 2xl:inline-flex" : "wideOnly" in link ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center whitespace-nowrap px-2 text-[0.84rem] xl:px-3 2xl:px-2 transition-colors ${
                 isActive(location, link.href) ? "t-primary" : "t-secondary hover:t-primary"
               }`}
             >
@@ -67,9 +67,9 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex xl:gap-4">
           <Preferences />
-          <Link href="/book" className="btn btn-primary !min-h-9 whitespace-nowrap !px-4 !text-[0.84rem]">{t.common.cta.bookCall}</Link>
+          <Link href="/book" className="btn btn-primary !min-h-9 whitespace-nowrap !px-4 !text-[0.84rem]">{t.common.cta.bookCallShort}</Link>
         </div>
 
         <button

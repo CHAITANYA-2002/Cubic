@@ -10,7 +10,7 @@ export const PRODUCT_SLUGS: readonly ProjectSlug[] = ["briefcase"];
 
 /** Longer reading for a product, where an article about it already exists. */
 export const PRODUCT_ARTICLE: Partial<Record<ProjectSlug, string>> = {
-  briefcase: "/insights/private-ai-on-a-laptop",
+  briefcase: "/insights/private-ai-legal-review-on-a-laptop",
 };
 
 /** The systems that run this site, in page order. Copy: built.system.items[id]. */

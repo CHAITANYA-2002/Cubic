@@ -54,8 +54,9 @@ async function main() {
   let publicTemplate = template;
   for (const match of template.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)) {
     const href = match[0].match(/href="([^"]+)"/)?.[1];
-    if (!href?.startsWith("/") || !href.endsWith(".css")) continue;
-    const css = await fs.readFile(path.join(outDir, href.slice(1)), "utf8");
+    const file = href?.split("?")[0]; // fonts.css carries a ?v= so its year-long cache can be refreshed
+    if (!file?.startsWith("/") || !file.endsWith(".css")) continue;
+    const css = await fs.readFile(path.join(outDir, file.slice(1)), "utf8");
     publicTemplate = publicTemplate.replace(match[0], `<style data-stylesheet="${href}">${css}</style>`);
   }
 

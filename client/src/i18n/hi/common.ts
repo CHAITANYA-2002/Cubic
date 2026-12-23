@@ -23,6 +23,7 @@ export const common: Dict["common"] = {
   },
   cta: {
     bookCall: "फ्री कॉल बुक करें",
+    bookCallShort: "फ्री कॉल बुक करें",
     getQuote: "फिक्स्ड कोटेशन पाएँ",
     seeWork: "लाइव काम देखें",
     seePricing: "कीमतें देखें",

@@ -21,6 +21,7 @@ export const common = {
   },
   cta: {
     bookCall: "Book a free call",
+    bookCallShort: "Book a free call",
     getQuote: "Get a fixed quote",
     seeWork: "See live work",
     seePricing: "See pricing",

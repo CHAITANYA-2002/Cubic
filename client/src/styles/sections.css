@@ -656,7 +656,7 @@
 
 /* From 1280px the header has room: keep the Book button on one line (.public-site .btn allows
    wrapping elsewhere, which the narrower 1024-1279 bar still needs in longer languages). */
-@media (min-width: 1280px) { .site-navbar .btn { white-space: nowrap; } }
+@media (min-width: 1024px) { .site-navbar .btn { white-space: nowrap; } }
 
 /* ---------- Agent Launch: launchable systems, flow, flagship ---------- */
 .launch-row {

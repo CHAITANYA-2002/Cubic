@@ -23,6 +23,7 @@ export const common: Dict["common"] = {
   },
   cta: {
     bookCall: "احجز مكالمة مجانية",
+    bookCallShort: "احجز مكالمة مجانية",
     getQuote: "احصل على عرض سعر ثابت",
     seeWork: "شاهد أعمالنا الحيّة",
     seePricing: "اطّلع على الأسعار",
