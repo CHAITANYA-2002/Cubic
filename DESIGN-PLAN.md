@@ -30,6 +30,8 @@ Read before touching code: `HANDOFF.md`, `CLAUDE.md`/`AGENTS.md`, `client/src/in
 > - **Say less** (2026-12-23, owner): one line per idea on the page; detail that only some visitors need goes in a `Fold`.
 >   Prices, scope, exclusions and terms are never removed, only folded. Home shows six builds, /work shows all.
 > - **Scenes glide:** `usePinned` eases after the scroll and scenes change transform and opacity only, one layer per part.
+> - **Work page** (2026-12-23, owner: no 3D here): flat cards in each project's own colour; the page inside scrolls under
+>   the mouse (`<image>-tall.webp`, loaded on first hover). `embed` demos run in `LivePlayer`; their hosts go in `EMBED_HOSTS`.
 > The honesty, i18n, RTL, prerender and accessibility rules below still apply in full.
 
 ---

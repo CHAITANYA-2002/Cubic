@@ -300,7 +300,6 @@
 .fold { border-top: 1px solid var(--line); }
 .fold + .fold, .faq-list + .fold { border-top: 0; }
 .fold-body { padding-bottom: 1.75rem; line-height: 1.65; color: var(--t-secondary); }
-.project-feature .fold .faq-q { font-size: 1rem; }
 
 /* FAQ page navigation */
 .faq-nav a {

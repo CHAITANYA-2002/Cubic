@@ -5,6 +5,7 @@ import "./styles/motion.css";
 import "./styles/art.css";
 import "./styles/scenes.css";
 import "./styles/journal.css";
+import "./styles/work.css";
 
 const locale = localeFromPath(window.location.pathname);
 const prerenderLocale = document.documentElement.lang;

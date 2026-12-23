@@ -1,0 +1,74 @@
+/* ===========================================================
+   Work page: project cards (work/WorkCard.tsx) and the live player (work/LivePlayer.tsx).
+   =========================================================== */
+.work-grid { display: grid; gap: 4rem 2rem; align-items: start; }
+@media (min-width: 768px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5.5rem 2.25rem; } }
+.work-card { scroll-margin-top: 9rem; }
+/* Each panel takes its colour from the project's own screens, deep enough for white text. */
+.work-panel {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 1.75rem; aspect-ratio: 1 / 0.78;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tint) 52%, #0b0b0d), color-mix(in srgb, var(--tint) 24%, #0b0b0d));
+}
+.work-panel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: clamp(1.4rem, 2.6vw, 2.2rem); }
+.work-panel h2 { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+.work-panel-top p { margin-top: 0.35rem; color: rgba(255, 255, 255, 0.78); }
+.work-panel-top > span { flex: none; border: 0; background: rgba(0, 0, 0, 0.34); color: #fff; padding: 0.3rem 0.75rem; }
+:lang(hi) .work-panel h2, :lang(ar) .work-panel h2 { letter-spacing: 0; line-height: 1.3; }
+/* The window rests on the bottom edge and shows the top of the page. */
+.work-window {
+  position: relative; display: block; flex: 1; min-height: 0; overflow: hidden; container-type: size;
+  margin-inline: clamp(1.4rem, 2.6vw, 2.2rem); border-radius: 0.9rem 0.9rem 0 0; background: #111;
+  box-shadow: 0 1.5rem 4rem -1rem rgba(0, 0, 0, 0.55); transition: translate 0.6s var(--ease-out);
+}
+.work-window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.work-window .work-tall { inset: 0 0 auto; height: auto; opacity: 0; transition: opacity 0.35s ease, translate 0.9s var(--ease-out); }
+.work-play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 1.15rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; transition: background-color 0.2s ease; }
+.work-play:hover { background: var(--btn-hover); }
+.work-card .fold .faq-q { font-size: 1rem; }
+@media (min-width: 768px) {
+  .work-card.is-wide { grid-column: 1 / -1; }
+  .is-wide .work-panel { aspect-ratio: 2.32 / 1; display: grid; grid-template-columns: 0.6fr 1fr; }
+  .is-wide .work-panel-top { flex-direction: column; justify-content: flex-start; }
+  .is-wide .work-panel h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+  .is-wide .work-window { margin: clamp(1.4rem, 3.4vw, 3rem) 0 0; border-radius: 0.9rem 0 0 0; }
+  [dir="rtl"] .is-wide .work-window { border-radius: 0 0.9rem 0 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-panel:hover .work-window { translate: 0 -0.5rem; }
+  /* Once the long picture is in, the page scrolls to its end; leaving the card brings it back quickly. */
+  .work-panel .work-tall.is-ready { opacity: 1; }
+  .work-panel:hover .work-tall.is-ready { translate: 0 calc(-100% + 100cqh); transition: opacity 0.35s ease, translate 9s cubic-bezier(0.35, 0, 0.45, 1) 0.25s; }
+}
+
+/* ---------- Live player ---------- */
+.player { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; background: transparent; color: var(--t-primary); }
+.player::backdrop { background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(10px); }
+.player-box {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); width: min(96vw, 90rem); height: min(94dvh, 62rem); margin: 3dvh auto 0;
+  overflow: hidden; border: 1px solid var(--line-strong); border-radius: 1.25rem; background: var(--surface);
+}
+.player-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 0.85rem 1rem 0.85rem 1.4rem; border-bottom: 1px solid var(--line); }
+.player-mission strong { font-weight: 600; color: var(--t-primary); }
+.player-mission { font-size: 0.92rem; line-height: 1.45; color: var(--t-secondary); }
+.player-tools { display: flex; flex: none; align-items: center; gap: 1rem; }
+.player-devices { display: flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--line); border-radius: 999px; }
+.player-devices button, .player-close { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px; color: var(--t-secondary); transition: background-color 0.2s ease, color 0.2s ease; }
+.player-devices button:hover, .player-close:hover { color: var(--t-primary); }
+.player-devices [aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.player-devices [aria-pressed="true"]:hover { color: var(--btn-fg); }
+.player-screen { position: relative; display: grid; justify-items: center; overflow: hidden; background: var(--bg-subtle); }
+.player-screen > * { grid-area: 1 / 1; }
+.player-screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0.35; filter: blur(6px); transition: opacity 0.4s ease; }
+.player-screen.is-ready img { opacity: 0; }
+.player-screen iframe { width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transition: opacity 0.4s ease; }
+.player-screen.is-ready iframe { opacity: 1; }
+.player-screen.is-phone { padding-block: 1.25rem; }
+.player-screen.is-phone iframe { width: min(24.4rem, 94%); max-height: 52rem; border: 0.6rem solid #000; border-radius: 2.4rem; box-shadow: 0 0 0 1px var(--line-strong); }
+@media (max-width: 767px) {
+  .player-box { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .player-devices { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player[open] .player-box { animation: player-in 0.55s var(--ease-out); }
+  @keyframes player-in { from { opacity: 0; transform: translateY(2rem) scale(0.94); } }
+}

@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { DEFAULT_SITE, OFFER_IDS, isFixedPrice } from "../shared/site";
 import { en } from "../client/src/i18n/en";
-import { projects } from "../client/src/data/work";
+import { EMBED_HOSTS, projects } from "../client/src/data/work";
 import { articles, INSIGHT_PATHS } from "../client/src/data/insights";
 import { AGENT_LAUNCH_PATH, AGENT_LAUNCH_PRICES } from "../client/src/data/agent-launch";
 import { INSIGHTS_FEED_PATH, lastModified } from "../client/src/data/insights/types";
@@ -189,7 +189,7 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-5Dl41e/3GkkoYIJh2eaLs6Ijxn91wHKOBIEL84QQTfw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-5Dl41e/3GkkoYIJh2eaLs6Ijxn91wHKOBIEL84QQTfw=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; frame-src ${EMBED_HOSTS.join(" ")}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
