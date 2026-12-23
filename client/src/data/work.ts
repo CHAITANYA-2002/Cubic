@@ -33,6 +33,7 @@ export const PROJECT_SLUGS = [
   "mani-doro",
   "alsisar-haveli",
   "interviewly",
+  "yourbrand-holidays",
   "slopewatch",
   "aml-sentinel",
   "aria-frontdesk",
@@ -108,6 +109,15 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "TypeScript", "Gemini", "Whisper", "FastAPI", "Render"],
     image: "/images/work/interviewly.webp",
     liveUrl: "https://interviewly-ow35.onrender.com",
+  },
+  {
+    slug: "yourbrand-holidays",
+    name: "YourBrand Holidays — travel platform",
+    kind: "demo",
+    lines: ["websites", "apps", "ai"],
+    stack: ["React", "TypeScript", "Node API", "PostgreSQL", "Gemini", "Razorpay"],
+    image: "/images/work/yourbrand-holidays.webp",
+    liveUrl: "https://yourbrand-holidays.vercel.app",
   },
   {
     slug: "slopewatch",

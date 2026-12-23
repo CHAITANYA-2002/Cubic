@@ -210,6 +210,13 @@ export const work = {
       built: ["Three-step AI render pipeline: vision reads the room, a rulebook picks real products, then the room is cleared and furnished", "Budget-aware recommendations across eight furniture categories", "Accounts, free trial, credit packs and Razorpay payments with automatic refunds", "Admin dashboard for catalogue upload, customers, designs and billing", "Shop with search and filters, collections, FAQ and legal pages"],
       tryThis: "Upload a photo of a bedroom, choose a style and a budget, and compare the redesign with the product list.",
     },
+    "yourbrand-holidays": {
+      sector: "Travel agencies",
+      summary: "A travel platform that carries your own brand: website, AI trip planner, bookings, sales workspace and admin console. Sign in and try it yourself.",
+      problem: "A typical travel agency runs a brochure website, WhatsApp enquiries and a spreadsheet of leads as three separate things.",
+      built: ["Website with 30 sample packages, each with a day-by-day itinerary and price", "AI trip planner that writes a full itinerary you can edit", "Online booking with live seats on group tours (the payment step is switched off in the demo)", "Sales workspace where enquiries, AI plans, calls and bookings become leads", "Admin console for packages, prices, departures, offers and team", "The same platform set up for four markets: India, UAE, USA and Europe"],
+      tryThis: "On the login page press “Sign in with demo account”, then switch between Customer, Sales and Admin from the profile menu.",
+    },
     "alsisar-haveli": {
       sector: "Heritage hospitality",
       summary: "A pitch concept for an 1892 haveli hotel in Jaipur: a royal storytelling website plus one operating system for guests and every hotel department.",

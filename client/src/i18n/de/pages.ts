@@ -212,6 +212,13 @@ export const work: Dict["work"] = {
       built: ["Dreistufige KI-Render-Pipeline: Vision liest den Raum, ein Regelwerk wählt echte Produkte, dann wird der Raum geleert und eingerichtet", "Budgetgerechte Empfehlungen in acht Möbelkategorien", "Konten, Gratis-Test, Guthabenpakete und Razorpay-Zahlungen mit automatischer Erstattung", "Admin-Dashboard für Katalog-Upload, Kunden, Designs und Abrechnung", "Shop mit Suche und Filtern, Kollektionen, FAQ und Rechtsseiten"],
       tryThis: "Laden Sie ein Schlafzimmerfoto hoch, wählen Sie Stil und Budget und vergleichen Sie das Redesign mit der Produktliste.",
     },
+    "yourbrand-holidays": {
+      sector: "Reisebüros",
+      summary: "Eine Reiseplattform unter Ihrer eigenen Marke: Website, KI-Reiseplaner, Buchungen, Vertriebsbereich und Admin-Konsole. Melden Sie sich an und probieren Sie es selbst aus.",
+      problem: "Ein typisches Reisebüro betreibt eine Broschüren-Website, WhatsApp-Anfragen und eine Lead-Tabelle als drei getrennte Dinge.",
+      built: ["Website mit 30 Beispielpaketen, jeweils mit Tagesprogramm und Preis", "KI-Reiseplaner, der ein vollständiges, bearbeitbares Programm schreibt", "Online-Buchung mit Live-Plätzen bei Gruppenreisen (der Zahlungsschritt ist in der Demo abgeschaltet)", "Vertriebsbereich, in dem Anfragen, KI-Pläne, Anrufe und Buchungen zu Leads werden", "Admin-Konsole für Pakete, Preise, Abreisen, Angebote und Team", "Dieselbe Plattform für vier Märkte eingerichtet: Indien, VAE, USA und Europa"],
+      tryThis: "Klicken Sie auf der Login-Seite auf „Sign in with demo account“ und wechseln Sie dann im Profilmenü zwischen Customer, Sales und Admin.",
+    },
     "alsisar-haveli": {
       sector: "Historische Hotellerie",
       summary: "Ein Pitch-Konzept für ein Haveli-Hotel von 1892 in Jaipur: eine erzählende Website plus ein Betriebssystem für Gäste und jede Hotelabteilung.",

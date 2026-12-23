@@ -212,6 +212,13 @@ export const work: Dict["work"] = {
       built: ["तीन चरणों वाली AI render pipeline: vision कमरा पढ़ता है, rulebook असली products चुनती है, फिर कमरा ख़ाली करके सजाया जाता है", "आठ फ़र्नीचर categories में budget के हिसाब से सुझाव", "Accounts, free trial, credit packs और automatic refund के साथ Razorpay payments", "Catalogue upload, customers, designs और billing के लिए admin dashboard", "Search और filters वाली shop, collections, FAQ और legal पेज"],
       tryThis: "किसी बेडरूम की फ़ोटो डालें, style और budget चुनें, फिर redesign को product list से मिलाएँ।",
     },
+    "yourbrand-holidays": {
+      sector: "ट्रैवल एजेंसियाँ",
+      summary: "आपके अपने brand पर चलने वाला travel platform: वेबसाइट, AI trip planner, bookings, sales workspace और admin console। Sign in करके खुद चलाकर देखें।",
+      problem: "आम travel agency में brochure वेबसाइट, WhatsApp enquiries और leads की spreadsheet तीनों अलग-अलग चलते हैं।",
+      built: ["30 sample packages वाली वेबसाइट, हर एक में दिन-दर-दिन itinerary और कीमत", "AI trip planner जो पूरी itinerary लिखता है, जिसे आप बदल सकते हैं", "Online booking, group tours में live seats के साथ (demo में payment step बंद है)", "Sales workspace जहाँ enquiries, AI plans, calls और bookings leads बनते हैं", "Packages, कीमतें, departures, offers और team के लिए admin console", "यही platform चार बाज़ारों के लिए तैयार: भारत, UAE, USA और यूरोप"],
+      tryThis: "Login page पर “Sign in with demo account” दबाएँ, फिर profile menu से Customer, Sales और Admin के बीच switch करें।",
+    },
     "alsisar-haveli": {
       sector: "हेरिटेज हॉस्पिटैलिटी",
       summary: "जयपुर की 1892 की हवेली होटल के लिए pitch concept: शाही कहानी कहने वाली वेबसाइट और मेहमानों व हर विभाग के लिए एक ही operating system।",

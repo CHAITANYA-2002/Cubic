@@ -212,6 +212,13 @@ export const work: Dict["work"] = {
       built: ["Pipeline de rendu IA en trois étapes : la vision lit la pièce, un jeu de règles choisit de vrais produits, puis la pièce est vidée et meublée", "Recommandations selon le budget sur huit catégories de meubles", "Comptes, essai gratuit, packs de crédits et paiements Razorpay avec remboursement automatique", "Tableau de bord admin : import du catalogue, clients, designs et facturation", "Boutique avec recherche et filtres, collections, FAQ et pages légales"],
       tryThis: "Envoyez une photo de chambre, choisissez un style et un budget, puis comparez le rendu à la liste de produits.",
     },
+    "yourbrand-holidays": {
+      sector: "Agences de voyages",
+      summary: "Une plateforme de voyage à votre propre marque : site web, planificateur IA, réservations, espace commercial et console d’administration. Connectez-vous et essayez par vous-même.",
+      problem: "Une agence de voyages classique gère séparément un site vitrine, des demandes WhatsApp et un tableur de prospects.",
+      built: ["Site avec 30 forfaits d’exemple, chacun avec un programme jour par jour et un prix", "Planificateur IA qui rédige un itinéraire complet que vous pouvez modifier", "Réservation en ligne avec places en temps réel pour les voyages de groupe (l’étape de paiement est désactivée dans la démo)", "Espace commercial où demandes, plans IA, appels et réservations deviennent des prospects", "Console d’administration pour les forfaits, prix, départs, offres et l’équipe", "La même plateforme configurée pour quatre marchés : Inde, Émirats, États-Unis et Europe"],
+      tryThis: "Sur la page de connexion, cliquez sur « Sign in with demo account », puis passez de Customer à Sales et Admin depuis le menu du profil.",
+    },
     "alsisar-haveli": {
       sector: "Hôtellerie patrimoniale",
       summary: "Un concept de pitch pour un hôtel-haveli de 1892 à Jaipur : un site qui raconte la demeure, plus un seul système pour les clients et chaque service de l'hôtel.",
