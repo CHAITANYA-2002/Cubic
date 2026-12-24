@@ -87,17 +87,17 @@ export const agentLaunch = {
         label: "Operations on autopilot",
         price: `From ${usd(core)} per agent`,
         title: "Follow-ups that run themselves, with a person in control.",
-        text: "Agents that take repetitive communication off your team. One researches prospects, writes personal outreach and books meetings for a person to close. The other sends the right customer email at every stage, and nothing leaves without approval.",
+        text: "Agents that take repetitive communication off your team. One drafts personal outreach from facts you can check, follows up and sorts the replies for a person to close. The other sends the right customer email at every stage, and nothing leaves without approval.",
         does: ["Prospect research and fit scoring", "Personalised multi-step sequences, with every reply sorted", "Seven customer-lifecycle stages mapped end to end", "Deliverability and compliance checks, then one-click approval, before every send"],
         changes: "Your team no longer spends its day researching, writing and chasing. Every message goes out on time and approved by a person.",
         fit: "Suited to sales-led teams and to regulated businesses that cannot risk a careless email.",
         demos: [
           {
             name: "FlowOps: AI sales outreach",
-            text: "Researches, writes, follows up and books meetings.",
-            tryThis: "Press Run, approve the first drafts, then try to sneak a bad email past the Gate lab.",
-            url: "https://chaitanya-2002.github.io/client-work/sdr-email-agent-demo/sdr-client-demo.html",
-            image: "/images/work/flowops-sdr-v3.webp",
+            text: "Drafts from facts you can check. A person approves every email.",
+            tryThis: "Open the sample, approve a draft, then add a made-up number and try to approve that.",
+            url: "https://flowops-sample.vercel.app",
+            image: "/images/work/flowops-sdr-v4.webp",
           },
           {
             name: "Northwind: lifecycle email",

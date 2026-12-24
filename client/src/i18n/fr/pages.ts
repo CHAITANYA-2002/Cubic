@@ -163,10 +163,10 @@ export const work: Dict["work"] = {
     },
     "flowops-sdr": {
       sector: "Vente B2B",
-      summary: "Un commercial IA (SDR) qui étudie les prospects, rédige une prospection personnalisée, relance et décroche des rendez-vous qu'un humain se charge de conclure.",
-      problem: "Les fondateurs savent que la prospection sortante fonctionne, mais ne peuvent pas passer des heures chaque jour à rechercher, écrire et relancer.",
-      built: ["Recherche de prospects et score d'adéquation", "Séquences d'e-mails personnalisées en plusieurs étapes", "Classification des réponses : intéressé, objection, pas maintenant, recommandation", "11 contrôles de délivrabilité et de conformité avant chaque envoi"],
-      tryThis: "Cliquez sur « Run », approuvez les premiers brouillons, puis essayez de faire passer un mauvais e-mail dans le « Gate lab ».",
+      summary: "Un logiciel de prospection que l'entreprise héberge elle-même. Il rédige des e-mails à partir de faits vérifiés, attend l'accord d'une personne pour chacun et s'arrête dès que quelqu'un répond.",
+      problem: "Les fondateurs savent que la prospection fonctionne, mais un e-mail maladroit ou inventé peut leur coûter une relation.",
+      built: ["Brouillons rédigés par Claude, chaque chiffre avec sa source", "Bureau d'approbation : rien ne part sans l'accord d'une personne", "11 contrôles avant chaque envoi, refaits à la dernière seconde", "Envoie depuis la boîte mail de l'entreprise et lit les réponses", "Désinscriptions définitives, même après un nouvel import"],
+      tryThis: "Ouvrez l'exemple, approuvez un brouillon, puis ajoutez un chiffre inventé et essayez de l'approuver.",
     },
     "briefcase": {
       sector: "Juridique",

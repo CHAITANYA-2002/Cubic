@@ -161,10 +161,10 @@ export const work = {
     },
     "flowops-sdr": {
       sector: "B2B sales",
-      summary: "An AI sales development rep that researches prospects, writes personal outreach, follows up and books meetings for a human to close.",
-      problem: "Founders know outbound works but cannot spend hours a day researching, writing and following up.",
-      built: ["Prospect research and fit scoring", "Personalised multi-step email sequences", "Reply classification: interested, objection, not now, referral", "11 deliverability and compliance checks before every send"],
-      tryThis: "Press Run, approve the first drafts, then try to sneak a bad email past the Gate lab.",
+      summary: "Outreach software a company runs on its own server. It drafts emails from checked facts, waits for a person to approve each one, and stops the moment someone replies.",
+      problem: "Founders know outbound works, but one careless or made-up email can cost them a relationship.",
+      built: ["Drafts by Claude, with every number traced to a source", "Approval desk: nothing is sent without a person's yes", "11 checks before every send, run again in the last second", "Sends from the company's own mailbox and reads the replies", "Opt-outs kept for good, even after a new import"],
+      tryThis: "Open the sample, approve a draft, then add a made-up number and try to approve that.",
     },
     "briefcase": {
       sector: "Legal",

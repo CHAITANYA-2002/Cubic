@@ -163,10 +163,10 @@ export const work: Dict["work"] = {
     },
     "flowops-sdr": {
       sector: "B2B-Vertrieb",
-      summary: "Ein KI-Vertriebsmitarbeiter (SDR), der Interessenten recherchiert, persönliche Ansprachen schreibt, nachfasst und Termine bucht, die ein Mensch abschließt.",
-      problem: "Gründer wissen, dass Outbound funktioniert, können aber nicht täglich Stunden mit Recherche, Schreiben und Nachfassen verbringen.",
-      built: ["Recherche zu Interessenten und Fit-Scoring", "Personalisierte mehrstufige E-Mail-Sequenzen", "Klassifizierung von Antworten: interessiert, Einwand, nicht jetzt, Empfehlung", "11 Zustellbarkeits- und Compliance-Prüfungen vor jedem Versand"],
-      tryThis: "Klicken Sie auf „Run“, geben Sie die ersten Entwürfe frei und versuchen Sie dann, im „Gate lab“ eine schlechte E-Mail durchzuschmuggeln.",
+      summary: "Software für Kaltakquise auf dem eigenen Server. Sie schreibt E-Mails aus geprüften Fakten, wartet auf die Freigabe durch einen Menschen und stoppt, sobald jemand antwortet.",
+      problem: "Gründer wissen, dass Outbound funktioniert. Aber eine unbedachte oder erfundene E-Mail kann eine Beziehung kosten.",
+      built: ["Entwürfe von Claude, jede Zahl mit Quelle", "Freigabe-Schreibtisch: Nichts geht ohne das Ja eines Menschen raus", "11 Prüfungen vor jedem Versand, in letzter Sekunde noch einmal", "Versendet über das eigene Postfach der Firma und liest die Antworten", "Abmeldungen gelten dauerhaft, auch nach einem neuen Import"],
+      tryThis: "Öffnen Sie das Beispiel, geben Sie einen Entwurf frei, fügen Sie dann eine erfundene Zahl ein und versuchen Sie es noch einmal.",
     },
     "briefcase": {
       sector: "Recht",

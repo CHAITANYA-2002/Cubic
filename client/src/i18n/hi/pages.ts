@@ -163,10 +163,10 @@ export const work: Dict["work"] = {
     },
     "flowops-sdr": {
       sector: "B2B sales",
-      summary: "एक AI sales development rep जो prospects पर research करता है, personal outreach लिखता है, follow-up करता है और meetings बुक करता है, ताकि deal कोई इंसान close करे।",
-      problem: "Founders जानते हैं कि outbound काम करता है, पर रोज़ घंटों research, लिखने और follow-up में नहीं लगा सकते।",
-      built: ["Prospect research और fit scoring", "Personalised, कई चरणों वाले email sequences", "Replies का वर्गीकरण: interested, objection, अभी नहीं, referral", "हर send से पहले 11 deliverability और compliance जाँचें"],
-      tryThis: "“Run” दबाएँ, पहले drafts approve करें, फिर “Gate lab” में कोई ख़राब email निकालने की कोशिश करें।",
+      summary: "Outreach software जो company अपने server पर चलाती है। यह जाँचे हुए facts से emails लिखता है, हर email पर इंसान की मंज़ूरी का इंतज़ार करता है, और reply आते ही रुक जाता है।",
+      problem: "Founders जानते हैं कि outbound काम करता है, पर एक लापरवाह या मनगढ़ंत email से रिश्ता टूट सकता है।",
+      built: ["Claude के लिखे drafts, हर number का source साथ में", "Approval desk: इंसान की हाँ के बिना कुछ नहीं जाता", "हर send से पहले 11 जाँचें, आख़िरी second में दोबारा", "Company के अपने mailbox से भेजता है और replies पढ़ता है", "Unsubscribe हमेशा के लिए, नई list import करने के बाद भी"],
+      tryThis: "Sample खोलें, एक draft approve करें, फिर उसमें मनगढ़ंत number जोड़कर approve करने की कोशिश करें।",
     },
     "briefcase": {
       sector: "Legal",
