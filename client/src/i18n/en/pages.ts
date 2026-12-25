@@ -120,7 +120,7 @@ export const contact = {
 
 export const work = {
   metaTitle: "Our Work — Live Websites, Web Apps & AI Agents | CubicTech",
-  metaDescription: "Live builds by CubicTech: travel platform, AI room redesign, jewellery store, heritage hotel system, AI agents and a revenue passbook. Open each one.",
+  metaDescription: "Live builds by CubicTech: travel platform, AI room redesign, jewellery store, heritage hotel system, AI agents and a revenue dashboard. Open each one.",
   eyebrow: "Work",
   title: "Don't take our word for it. Open it.",
   subtitle: "Client builds, product demos on sample data, and our own lab projects.",
@@ -187,19 +187,19 @@ export const work = {
       built: ["Material comparison and a reusable packaging catalog", "Four-stop walkthrough of the crate return loop", "Network overview and route enquiry page"],
       tryThis: "Open “How it works” and follow a crate through the four stops.",
     },
-    "larkfield-finance": {
+    "northwind-finance": {
       sector: "Lending & finance",
       summary: "An email agent for a lender that writes the right message at every stage, from first enquiry to win-back, with a human approving each send.",
       problem: "Regulated businesses need timely customer emails but cannot risk a single non-compliant message.",
       built: ["Seven lifecycle stages mapped end to end", "10-check compliance gate before anything is sent", "One-click human approval with the reasoning shown", "Guided five-minute walkthrough for decision makers"],
       tryThis: "Start the guided client walkthrough and click through the five decisions.",
     },
-    revantis: {
+    helix: {
       sector: "Subscriptions & recurring revenue",
-      summary: "Recurring revenue kept like a bank passbook: an opening balance, each entry and a closing balance, with every figure traced to a customer.",
+      summary: "Revenue dashboard for subscription businesses: monthly revenue, what changed, renewals and a 12-month forecast, with every figure traced to a customer.",
       problem: "A line going up does not say why it moved, or which customers were behind it.",
       built: ["A page for each month: who joined, paid more, paid less or left", "Renewals for the next 60 days, with the reason to call each customer", "Who stayed after 3, 6, 9 and 12 months, and where the balance goes in a year", "Your own CSV, read in the browser and not sent anywhere"],
-      tryThis: "Open Renewals to see who needs a call first, then move the sliders in What if.",
+      tryThis: "Open Renewals to see who needs a call first, then move the sliders in Forecast.",
     },
     "mani-doro": {
       sector: "D2C retail",

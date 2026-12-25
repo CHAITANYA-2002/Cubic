@@ -16,7 +16,7 @@ import { projects } from "@/data/work";
 import { useI18n } from "@/i18n";
 
 /** Six builds that show the range; /work has every one. */
-const FEATURED = (["superfox-roam", "yourbrand-holidays", "humorah", "abharsh", "aria-frontdesk", "revantis"] as const)
+const FEATURED = (["superfox-roam", "yourbrand-holidays", "humorah", "abharsh", "aria-frontdesk", "helix"] as const)
   .map((slug) => projects.find((project) => project.slug === slug)!);
 const PRICE_TEASER = ["website", "webapp", "ai", "marketing"] as const;
 

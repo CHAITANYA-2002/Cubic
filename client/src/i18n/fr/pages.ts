@@ -189,19 +189,19 @@ export const work: Dict["work"] = {
       built: ["Comparatif des matériaux et catalogue des emballages réutilisables", "Parcours d’un bac en quatre étapes", "Présentation du réseau et page de demande pour un trajet"],
       tryThis: "Ouvrez « How it works » et suivez un bac au fil des quatre étapes.",
     },
-    "larkfield-finance": {
+    "northwind-finance": {
       sector: "Crédit et finance",
       summary: "Un agent e-mail pour un organisme de crédit qui rédige le bon message à chaque étape, de la première demande à la reconquête, avec un humain qui valide chaque envoi.",
       problem: "Les entreprises réglementées ont besoin d'e-mails clients envoyés au bon moment, mais ne peuvent pas se permettre un seul message non conforme.",
       built: ["Sept étapes du cycle de vie cartographiées de bout en bout", "Contrôle de conformité en 10 points avant tout envoi", "Validation humaine en un clic, avec le raisonnement affiché", "Visite guidée de cinq minutes pour les décideurs"],
       tryThis: "Lancez la visite guidée client et parcourez les cinq décisions.",
     },
-    revantis: {
+    helix: {
       sector: "Abonnements et revenus récurrents",
-      summary: "Les revenus récurrents tenus comme un livret bancaire : un solde d'ouverture, chaque écriture, un solde de clôture, et le client derrière chaque chiffre.",
+      summary: "Un tableau de bord des revenus pour les entreprises par abonnement : revenu mensuel, ce qui a changé, renouvellements et prévision sur 12 mois, avec le client derrière chaque chiffre.",
       problem: "Une courbe qui monte ne dit pas pourquoi elle a bougé, ni quels clients en sont la cause.",
       built: ["Une page par mois : qui est arrivé, a payé plus, a payé moins ou est parti", "Les renouvellements des 60 prochains jours, avec la raison d'appeler chaque client", "Qui est resté après 3, 6, 9 et 12 mois, et où en sera le solde dans un an", "Votre propre fichier CSV, lu dans le navigateur et envoyé nulle part"],
-      tryThis: "Ouvrez « Renewals » pour voir qui appeler en premier, puis déplacez les curseurs de « What if ».",
+      tryThis: "Ouvrez « Renewals » pour voir qui appeler en premier, puis déplacez les curseurs de « Forecast ».",
     },
     "mani-doro": {
       sector: "Retail D2C",
