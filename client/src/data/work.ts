@@ -51,7 +51,7 @@ export const PROJECT_SLUGS = [
   "abharsh",
   "packgrid",
   "northwind-finance",
-  "helix",
+  "accrova",
 ] as const;
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];
 
@@ -211,14 +211,14 @@ export const projects: Project[] = [
     embed: true,
   },
   {
-    slug: "helix",
-    name: "Helix — revenue dashboard",
+    slug: "accrova",
+    name: "Accrova — revenue and customer dashboard",
     kind: "demo",
     lines: ["apps"],
     stack: ["React", "TypeScript", "Vite"],
-    image: "/images/work/helix-dashboard.webp",
-    liveUrl: "https://chaitanya-2002.github.io/client-work/helix/",
-    tint: "#0d6e6e",
+    image: "/images/work/accrova.webp",
+    liveUrl: "https://chaitanya-2002.github.io/client-work/accrova/",
+    tint: "#4f46e5",
     tall: true,
     embed: true,
   },

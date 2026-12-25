@@ -196,12 +196,12 @@ export const work: Dict["work"] = {
       built: ["Sieben Lifecycle-Phasen durchgängig abgebildet", "Compliance-Prüfung mit 10 Checks vor jedem Versand", "Menschliche Freigabe per Klick, mit angezeigter Begründung", "Geführter Fünf-Minuten-Rundgang für Entscheider"],
       tryThis: "Starten Sie den geführten Kunden-Rundgang und klicken Sie sich durch die fünf Entscheidungen.",
     },
-    helix: {
+    accrova: {
       sector: "Abos & wiederkehrender Umsatz",
-      summary: "Umsatz-Dashboard für Abo-Unternehmen: Monatsumsatz, was sich geändert hat, Verlängerungen und eine 12-Monats-Prognose – und zu jeder Zahl der Kunde dahinter.",
+      summary: "Umsatz und Kunden an einem Ort: Kennzahlen, Vertriebs-Pipelines, Rechnungen, Posteingang, Live-Chat und Fälle – und zu jeder Zahl der Kunde dahinter.",
       problem: "Eine steigende Linie verrät nicht, warum sich der Umsatz bewegt hat und welche Kunden dahinterstehen.",
-      built: ["Eine Seite pro Monat: wer dazukam, mehr zahlte, weniger zahlte oder ging", "Verlängerungen der nächsten 60 Tage, mit dem Grund für einen Anruf", "Wer nach 3, 6, 9 und 12 Monaten noch dabei ist und wo der Saldo in einem Jahr steht", "Ihre eigene CSV-Datei, im Browser gelesen und nirgendwohin gesendet"],
-      tryThis: "Öffnen Sie „Renewals“, um zu sehen, wer zuerst einen Anruf braucht, und bewegen Sie dann die Regler unter „Forecast“.",
+      built: ["Kennzahlen, Diagramme und was sich jeden Monat geändert hat", "Vier Vertriebs-Pipelines auf einem Drag-and-drop-Board", "Abos, Rechnungen und verspätete Zahlungen, in Rupien oder Dollar", "Posteingang, Live-Chat, Fälle und Aufgaben, dazu Ihre eigene CSV-Datei"],
+      tryThis: "Ziehen Sie einen Lead über das Pipeline-Board, drücken Sie dann Strg+K und suchen Sie einen beliebigen Kunden.",
     },
     "mani-doro": {
       sector: "D2C-Handel",

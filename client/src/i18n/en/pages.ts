@@ -194,12 +194,12 @@ export const work = {
       built: ["Seven lifecycle stages mapped end to end", "10-check compliance gate before anything is sent", "One-click human approval with the reasoning shown", "Guided five-minute walkthrough for decision makers"],
       tryThis: "Start the guided client walkthrough and click through the five decisions.",
     },
-    helix: {
+    accrova: {
       sector: "Subscriptions & recurring revenue",
-      summary: "Revenue dashboard for subscription businesses: monthly revenue, what changed, renewals and a 12-month forecast, with every figure traced to a customer.",
+      summary: "Revenue and customers on one desk: key figures, sales pipelines, invoices, inbox, live chat and cases, with every figure traced to a customer.",
       problem: "A line going up does not say why it moved, or which customers were behind it.",
-      built: ["A page for each month: who joined, paid more, paid less or left", "Renewals for the next 60 days, with the reason to call each customer", "Who stayed after 3, 6, 9 and 12 months, and where the balance goes in a year", "Your own CSV, read in the browser and not sent anywhere"],
-      tryThis: "Open Renewals to see who needs a call first, then move the sliders in Forecast.",
+      built: ["Key figures, charts and what changed each month", "Four sales pipelines on a drag-and-drop board", "Subscriptions, invoices and late payments, in rupees or dollars", "Inbox, live chat, cases and tasks, plus your own CSV"],
+      tryThis: "Drag a lead across the Pipeline board, then press Ctrl+K and search for any customer.",
     },
     "mani-doro": {
       sector: "D2C retail",

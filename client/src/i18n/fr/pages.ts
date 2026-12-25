@@ -196,12 +196,12 @@ export const work: Dict["work"] = {
       built: ["Sept étapes du cycle de vie cartographiées de bout en bout", "Contrôle de conformité en 10 points avant tout envoi", "Validation humaine en un clic, avec le raisonnement affiché", "Visite guidée de cinq minutes pour les décideurs"],
       tryThis: "Lancez la visite guidée client et parcourez les cinq décisions.",
     },
-    helix: {
+    accrova: {
       sector: "Abonnements et revenus récurrents",
-      summary: "Un tableau de bord des revenus pour les entreprises par abonnement : revenu mensuel, ce qui a changé, renouvellements et prévision sur 12 mois, avec le client derrière chaque chiffre.",
+      summary: "Les revenus et les clients au même endroit : chiffres clés, pipelines de vente, factures, messagerie, chat en direct et dossiers, avec le client derrière chaque chiffre.",
       problem: "Une courbe qui monte ne dit pas pourquoi elle a bougé, ni quels clients en sont la cause.",
-      built: ["Une page par mois : qui est arrivé, a payé plus, a payé moins ou est parti", "Les renouvellements des 60 prochains jours, avec la raison d'appeler chaque client", "Qui est resté après 3, 6, 9 et 12 mois, et où en sera le solde dans un an", "Votre propre fichier CSV, lu dans le navigateur et envoyé nulle part"],
-      tryThis: "Ouvrez « Renewals » pour voir qui appeler en premier, puis déplacez les curseurs de « Forecast ».",
+      built: ["Chiffres clés, graphiques et ce qui a changé chaque mois", "Quatre pipelines de vente sur un tableau en glisser-déposer", "Abonnements, factures et paiements en retard, en roupies ou en dollars", "Messagerie, chat en direct, dossiers et tâches, plus votre propre CSV"],
+      tryThis: "Faites glisser un prospect sur le tableau Pipeline, puis appuyez sur Ctrl+K et cherchez un client.",
     },
     "mani-doro": {
       sector: "Retail D2C",

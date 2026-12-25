@@ -196,12 +196,12 @@ export const work: Dict["work"] = {
       built: ["सात lifecycle चरण, शुरू से अंत तक mapped", "कुछ भी भेजने से पहले 10 जाँचों वाला compliance gate", "कारण दिखाते हुए, एक क्लिक में इंसान की मंज़ूरी", "फ़ैसला लेने वालों के लिए पाँच मिनट का guided walkthrough"],
       tryThis: "Guided client walkthrough शुरू करें और पाँचों फ़ैसलों से होकर गुज़रें।",
     },
-    helix: {
+    accrova: {
       sector: "Subscriptions और हर महीने की आमदनी",
-      summary: "Subscription बिज़नेस के लिए revenue dashboard: हर महीने की आमदनी, क्या बदला, renewals और अगले 12 महीनों का अनुमान — और हर रकम के पीछे का ग्राहक।",
+      summary: "आमदनी और ग्राहक एक ही जगह: मुख्य आँकड़े, sales pipelines, invoices, inbox, live chat और cases — और हर रकम के पीछे का ग्राहक।",
       problem: "ऊपर जाती लाइन यह नहीं बताती कि आमदनी क्यों बदली और किन ग्राहकों की वजह से।",
-      built: ["हर महीने का एक पन्ना: कौन जुड़ा, किसने ज़्यादा या कम दिया, कौन गया", "अगले 60 दिनों के renewals, और हर ग्राहक को कॉल करने की वजह", "3, 6, 9 और 12 महीने बाद कौन बना रहा, और एक साल में बैलेंस कहाँ होगा", "आपकी अपनी CSV, जो ब्राउज़र में ही पढ़ी जाती है और कहीं भेजी नहीं जाती"],
-      tryThis: "Renewals खोलकर देखें कि पहले किसे कॉल करना है, फिर Forecast में sliders हिलाएँ।",
+      built: ["मुख्य आँकड़े, charts और हर महीने क्या बदला", "चार sales pipelines, drag-and-drop board पर", "Subscriptions, invoices और देर से आए payments, रुपये या डॉलर में", "Inbox, live chat, cases और tasks, और आपकी अपनी CSV"],
+      tryThis: "Pipeline board पर किसी lead को खींचकर आगे बढ़ाएँ, फिर Ctrl+K दबाकर कोई भी ग्राहक खोजें।",
     },
     "mani-doro": {
       sector: "D2C रिटेल",
