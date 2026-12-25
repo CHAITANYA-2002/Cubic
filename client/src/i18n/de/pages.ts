@@ -189,19 +189,19 @@ export const work: Dict["work"] = {
       built: ["Materialvergleich und Katalog für Mehrwegverpackungen", "Kreislauf eines Behälters in vier Stationen", "Netzwerkübersicht und Anfrage zu einer Route"],
       tryThis: "Öffnen Sie „How it works“ und verfolgen Sie einen Behälter über alle vier Stationen.",
     },
-    "northwind-lifecycle": {
+    "tamarind-row": {
       sector: "Kredite & Finanzen",
       summary: "Ein E-Mail-Agent für einen Kreditgeber, der in jeder Phase die passende Nachricht schreibt – von der ersten Anfrage bis zur Rückgewinnung –, wobei ein Mensch jeden Versand freigibt.",
       problem: "Regulierte Unternehmen brauchen zeitnahe Kunden-E-Mails, können sich aber keine einzige nicht konforme Nachricht leisten.",
       built: ["Sieben Lifecycle-Phasen durchgängig abgebildet", "Compliance-Prüfung mit 10 Checks vor jedem Versand", "Menschliche Freigabe per Klick, mit angezeigter Begründung", "Geführter Fünf-Minuten-Rundgang für Entscheider"],
       tryThis: "Starten Sie den geführten Kunden-Rundgang und klicken Sie sich durch die fünf Entscheidungen.",
     },
-    "helix-analytics": {
-      sector: "SaaS & Abonnements",
-      summary: "Ein Dashboard für ein Abo-Geschäft: Umsatz, Kunden, Vertriebspipeline, Rechnungen, E-Mail und Live-Chat.",
-      problem: "Gründer prüfen fünf Tools, um die Frage „Wie läuft es diesen Monat?“ zu beantworten.",
-      built: ["Umsatz- und Kundenkennzahlen mit Zeiträumen und Vergleichen", "CRM mit mehreren Pipelines und Lead-Posteingang", "Rechnungs-, Testphasen- und Abrechnungsansichten in USD und INR", "E-Mail- und Live-Chat-Betrieb in derselben App"],
-      tryThis: "Wechseln Sie Abrechnungsfilter und Währung und öffnen Sie dann „Pipeline Demo“.",
+    mahina: {
+      sector: "Abos & wiederkehrender Umsatz",
+      summary: "Wiederkehrender Umsatz, geführt wie ein Sparbuch: Anfangssaldo, jede Buchung, Endsaldo – und zu jeder Zahl der Kunde dahinter.",
+      problem: "Eine steigende Linie verrät nicht, warum sich der Umsatz bewegt hat und welche Kunden dahinterstehen.",
+      built: ["Eine Seite pro Monat: wer dazukam, mehr zahlte, weniger zahlte oder ging", "Verlängerungen der nächsten 60 Tage, mit dem Grund für einen Anruf", "Wer nach 3, 6, 9 und 12 Monaten noch dabei ist und wo der Saldo in einem Jahr steht", "Ihre eigene CSV-Datei, im Browser gelesen und nirgendwohin gesendet"],
+      tryThis: "Öffnen Sie „Renewals“, um zu sehen, wer zuerst einen Anruf braucht, und bewegen Sie dann die Regler unter „What if“.",
     },
     "mani-doro": {
       sector: "D2C-Handel",
