@@ -38,7 +38,7 @@ export const aiAgentsSmallBusiness: Article = {
           items: [
             "**Answering questions from your own material.** The assistant on this site answers only from our published pages and price list, and hands over to a person when it does not know.",
             "**Booking and rescheduling.** Our Aria demo books clinic appointments around the clock and offers cancelled slots to the waitlist.",
-            "**Drafting outreach and follow-ups** for a person to approve, as in our FlowOps SDR and Tamarind Row demos.",
+            "**Drafting outreach and follow-ups** for a person to approve, as in our FlowOps SDR and Larkfield Finance demos.",
             "**Reading documents**: contracts, invoices and forms. Briefcase reviews legal documents on the lawyer's own computer, with every quote checked against the source.",
             "**Sorting and routing**: classifying enquiries and replies so the right person sees them first.",
             "**Working from photos.** Humorah redesigns a customer's own room from a single photo and lists real furniture that fits the budget.",
@@ -69,7 +69,7 @@ export const aiAgentsSmallBusiness: Article = {
           type: "list",
           items: [
             "**Approved sources only.** The agent answers from your documents and data, and says so when it cannot.",
-            "**Checks before anything is sent.** Our SDR demo runs 11 deliverability and compliance checks before every email; the Tamarind Row demo runs a 10-check compliance gate.",
+            "**Checks before anything is sent.** Our SDR demo runs 11 deliverability and compliance checks before every email; the Larkfield Finance demo runs a 10-check compliance gate.",
             "**Human approval first.** Start with a person approving every customer-facing message. Remove the step only for message types that have proven safe.",
             "**A log of every action**, so you can see what the agent did and why.",
             "**Limits on cost and volume**, so a bug or an abusive visitor cannot run up a bill. The assistant on this site has daily caps for exactly this reason.",

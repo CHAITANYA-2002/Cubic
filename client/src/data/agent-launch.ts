@@ -100,11 +100,11 @@ export const agentLaunch = {
             image: "/images/work/flowops-sdr-v4.webp",
           },
           {
-            name: "Tamarind Row: lifecycle email",
+            name: "Larkfield Finance: lifecycle email",
             text: "The right message at every stage, approved by a person.",
             tryThis: "Start the guided client walkthrough and click through the five decisions.",
             url: "https://chaitanya-2002.github.io/client-work/finance-email-agent-demo/client-demo.html",
-            image: "/images/work/tamarind-row.webp",
+            image: "/images/work/larkfield-finance.webp",
           },
         ],
       },
@@ -119,11 +119,11 @@ export const agentLaunch = {
         fit: "Built for subscription businesses; suited to any business whose customers pay every month.",
         demos: [
           {
-            name: "Mahina: revenue passbook",
+            name: "Revantis: revenue passbook",
             text: "Every month’s revenue, entry by entry, on a made-up sample book.",
             tryThis: "Open Renewals to see who needs a call first, then move the sliders in What if.",
-            url: "https://chaitanya-2002.github.io/client-work/mahina/",
-            image: "/images/work/mahina.webp",
+            url: "https://chaitanya-2002.github.io/client-work/revantis/",
+            image: "/images/work/revantis.webp",
           },
         ],
       },

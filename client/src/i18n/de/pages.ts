@@ -189,14 +189,14 @@ export const work: Dict["work"] = {
       built: ["Materialvergleich und Katalog für Mehrwegverpackungen", "Kreislauf eines Behälters in vier Stationen", "Netzwerkübersicht und Anfrage zu einer Route"],
       tryThis: "Öffnen Sie „How it works“ und verfolgen Sie einen Behälter über alle vier Stationen.",
     },
-    "tamarind-row": {
+    "larkfield-finance": {
       sector: "Kredite & Finanzen",
       summary: "Ein E-Mail-Agent für einen Kreditgeber, der in jeder Phase die passende Nachricht schreibt – von der ersten Anfrage bis zur Rückgewinnung –, wobei ein Mensch jeden Versand freigibt.",
       problem: "Regulierte Unternehmen brauchen zeitnahe Kunden-E-Mails, können sich aber keine einzige nicht konforme Nachricht leisten.",
       built: ["Sieben Lifecycle-Phasen durchgängig abgebildet", "Compliance-Prüfung mit 10 Checks vor jedem Versand", "Menschliche Freigabe per Klick, mit angezeigter Begründung", "Geführter Fünf-Minuten-Rundgang für Entscheider"],
       tryThis: "Starten Sie den geführten Kunden-Rundgang und klicken Sie sich durch die fünf Entscheidungen.",
     },
-    mahina: {
+    revantis: {
       sector: "Abos & wiederkehrender Umsatz",
       summary: "Wiederkehrender Umsatz, geführt wie ein Sparbuch: Anfangssaldo, jede Buchung, Endsaldo – und zu jeder Zahl der Kunde dahinter.",
       problem: "Eine steigende Linie verrät nicht, warum sich der Umsatz bewegt hat und welche Kunden dahinterstehen.",

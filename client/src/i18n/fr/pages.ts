@@ -189,14 +189,14 @@ export const work: Dict["work"] = {
       built: ["Comparatif des matériaux et catalogue des emballages réutilisables", "Parcours d’un bac en quatre étapes", "Présentation du réseau et page de demande pour un trajet"],
       tryThis: "Ouvrez « How it works » et suivez un bac au fil des quatre étapes.",
     },
-    "tamarind-row": {
+    "larkfield-finance": {
       sector: "Crédit et finance",
       summary: "Un agent e-mail pour un organisme de crédit qui rédige le bon message à chaque étape, de la première demande à la reconquête, avec un humain qui valide chaque envoi.",
       problem: "Les entreprises réglementées ont besoin d'e-mails clients envoyés au bon moment, mais ne peuvent pas se permettre un seul message non conforme.",
       built: ["Sept étapes du cycle de vie cartographiées de bout en bout", "Contrôle de conformité en 10 points avant tout envoi", "Validation humaine en un clic, avec le raisonnement affiché", "Visite guidée de cinq minutes pour les décideurs"],
       tryThis: "Lancez la visite guidée client et parcourez les cinq décisions.",
     },
-    mahina: {
+    revantis: {
       sector: "Abonnements et revenus récurrents",
       summary: "Les revenus récurrents tenus comme un livret bancaire : un solde d'ouverture, chaque écriture, un solde de clôture, et le client derrière chaque chiffre.",
       problem: "Une courbe qui monte ne dit pas pourquoi elle a bougé, ni quels clients en sont la cause.",

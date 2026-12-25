@@ -187,14 +187,14 @@ export const work = {
       built: ["Material comparison and a reusable packaging catalog", "Four-stop walkthrough of the crate return loop", "Network overview and route enquiry page"],
       tryThis: "Open “How it works” and follow a crate through the four stops.",
     },
-    "tamarind-row": {
+    "larkfield-finance": {
       sector: "Lending & finance",
       summary: "An email agent for a lender that writes the right message at every stage, from first enquiry to win-back, with a human approving each send.",
       problem: "Regulated businesses need timely customer emails but cannot risk a single non-compliant message.",
       built: ["Seven lifecycle stages mapped end to end", "10-check compliance gate before anything is sent", "One-click human approval with the reasoning shown", "Guided five-minute walkthrough for decision makers"],
       tryThis: "Start the guided client walkthrough and click through the five decisions.",
     },
-    mahina: {
+    revantis: {
       sector: "Subscriptions & recurring revenue",
       summary: "Recurring revenue kept like a bank passbook: an opening balance, each entry and a closing balance, with every figure traced to a customer.",
       problem: "A line going up does not say why it moved, or which customers were behind it.",
